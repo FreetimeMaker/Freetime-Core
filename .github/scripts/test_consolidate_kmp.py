@@ -97,7 +97,9 @@ class ConsolidationTests(unittest.TestCase):
                 )
                 buffer = io.BytesIO()
                 with zipfile.ZipFile(buffer, "w") as archive:
-                    archive.writestr("content.txt", f"{module}:{platform}:{sources}")
+                    archive.writestr(
+                        zipfile.ZipInfo("content.txt"), f"{module}:{platform}:{sources}"
+                    )
                 payload = buffer.getvalue()
                 (directory / filename).write_bytes(payload)
                 file = {

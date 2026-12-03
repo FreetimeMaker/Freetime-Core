@@ -25,14 +25,20 @@ class ReleaseVersionTests(unittest.TestCase):
         script = (ROOT / "build.gradle.kts").read_text(encoding="utf-8")
         self.assertIn('.map { it.removePrefix("v") }', script)
         self.assertIn("version = releaseVersion.get()", script)
-        self.assertIn("releaseVersion.get())", script)
+        self.assertRegex(
+            script,
+            r'commandLine\(\s*pythonExecutable\.get\(\),\s*'
+            r'"\.github/scripts/consolidate_kmp_publications\.py",\s*'
+            r'releaseVersion\.get\(\)\s*,?\s*\)',
+        )
 
     def test_maven_local_uses_only_the_unified_publication(self):
         script = (ROOT / "build.gradle.kts").read_text(encoding="utf-8")
-        self.assertIn("tasks.withType<PublishToMavenLocal>().configureEach", script)
-        self.assertIn(
-            'if (name != "publishUnifiedPublicationToMavenLocal") enabled = false',
+        self.assertRegex(
             script,
+            r'tasks\.withType<PublishToMavenLocal>\(\)\.configureEach\s*\{'
+            r'[^}]*if\s*\(name != "publishUnifiedPublicationToMavenLocal"\)'
+            r'\s*enabled\s*=\s*false\s*\}',
         )
 
     def test_platform_sdk_versions_match_catalog(self):
