@@ -1,5 +1,5 @@
 [versions]
-freetime = "4.0.2"
+freetime = "4.1.0"
 compileSdk = "37"
 compileSdkMinor = "2"
 minSdk = "24"
