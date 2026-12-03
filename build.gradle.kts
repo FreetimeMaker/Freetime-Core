@@ -17,7 +17,6 @@ plugins {
 val releaseVersion = providers.gradleProperty("releaseVersion")
     .orElse(providers.environmentVariable("VERSION"))
     .orElse(libs.versions.freetime)
-    // JitPack exports VERSION=v4.0.1; Maven and the consolidator use bare SemVer.
     .map { it.removePrefix("v") }
 val pythonExecutable = providers.gradleProperty("pythonExecutable").orElse("python3")
 val libraryModules = listOf("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications")

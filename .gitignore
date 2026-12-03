@@ -17,3 +17,4 @@ local.properties
 .kotlin/
 **/build/
 **/__pycache__/
+node_modules/
