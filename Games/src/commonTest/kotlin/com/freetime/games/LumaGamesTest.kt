@@ -19,5 +19,12 @@ class LumaGamesTest {
         assertFailsWith<IllegalArgumentException> { games.forGame(" ") }
     }
 
+    @Test
+    fun rejectsIncompletePushRegistrations() {
+        assertFailsWith<IllegalArgumentException> { GamePushRegistration("", "fcm", "token") }
+        assertFailsWith<IllegalArgumentException> { GamePushRegistration("install", "", "token") }
+        assertFailsWith<IllegalArgumentException> { GamePushRegistration("install", "fcm", " ") }
+    }
+
     private class GameSelected(val gameId: String) : RuntimeException()
 }
