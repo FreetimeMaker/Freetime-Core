@@ -17,22 +17,33 @@ The root build provides `libs.plugins.kotlin.multiplatform`, `libs.plugins.andro
 import com.freetime.notifications.DesktopFreetimeNotifications
 import java.nio.file.Path
 
-val notifications = DesktopFreetimeNotifications(
-    storageDirectory = Path.of(System.getProperty("user.home"), ".my-app", "notifications"),
-    installedVersionName = "1.2.0",
-    installedVersionCode = 12, // Required for meaningful F-Droid comparisons.
-    appName = "My App",
-)
+val notifications =
+    DesktopFreetimeNotifications(
+        storageDirectory =
+            Path.of(
+                System.getProperty("user.home"),
+                ".my-app",
+                "notifications",
+            ),
+        installedVersionName = "1.2.0",
+        installedVersionCode =
+            12, // Required for meaningful F-Droid comparisons.
+        appName = "My App",
+    )
 
 // From an application-owned coroutine; no Android resource icon is needed.
 notifications.initialize {
     github("your-owner", "your-app")
     developerMessages("Desktop")
 }
+
 val result = notifications.checkNow()
-// On subsequent launches, use notifications.resume() to load stored configuration.
-// notifications.stop() clears configuration but retains IDs and category overrides.
-// notifications.shutdown() releases polling/tray resources, preserving configuration.
+// On subsequent launches, use notifications.resume() to load stored
+// configuration.
+// notifications.stop() clears configuration but retains IDs and category
+// overrides.
+// notifications.shutdown() releases polling/tray resources, preserving
+// configuration.
 // close() is the blocking alternative for non-AWT threads only.
 ```
 
@@ -85,7 +96,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 class MyApplication : Application() {
-    private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val applicationScope =
+        CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onCreate() {
         super.onCreate()
@@ -102,23 +114,28 @@ class MyApplication : Application() {
 
                 category(
                     NotificationCategory.UPDATES,
-                    options = NotificationChannelOptions(
-                        name = getString(R.string.channel_updates),
-                        description = getString(R.string.channel_updates_description),
-                        importance = 3,
-                    ),
+                    options =
+                        NotificationChannelOptions(
+                            name = getString(R.string.channel_updates),
+                            description =
+                                getString(R.string.channel_updates_description),
+                            importance = 3,
+                        ),
                 )
                 category(
                     NotificationCategory.CHANGELOGS,
-                    options = NotificationChannelOptions(
-                        name = getString(R.string.channel_changelogs),
-                    ),
+                    options =
+                        NotificationChannelOptions(
+                            name = getString(R.string.channel_changelogs),
+                        ),
                 )
                 category(
                     NotificationCategory.DEVELOPER_MESSAGES,
-                    options = NotificationChannelOptions(
-                        name = getString(R.string.channel_developer_messages),
-                    ),
+                    options =
+                        NotificationChannelOptions(
+                            name =
+                                getString(R.string.channel_developer_messages),
+                        ),
                 )
             }
         }
@@ -170,18 +187,22 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.freetime.notifications.FreetimeNotifications
 
 class MainActivity : ComponentActivity() {
-    private val notificationPermission = registerForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { granted ->
-        if (granted) FreetimeNotifications.requestCheck(this)
-    }
+    private val notificationPermission =
+        registerForActivityResult(
+            ActivityResultContracts.RequestPermission(),
+        ) { granted ->
+            if (granted) FreetimeNotifications.requestCheck(this)
+        }
 
     // Call from the host's notification opt-in button, not from Application.
     fun enableNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            !FreetimeNotifications.hasPermission(this)
+        if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                !FreetimeNotifications.hasPermission(this)
         ) {
-            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            notificationPermission.launch(
+                Manifest.permission.POST_NOTIFICATIONS,
+            )
         } else if (FreetimeNotifications.hasPermission(this)) {
             FreetimeNotifications.requestCheck(this)
         }
@@ -233,11 +254,16 @@ Use these suspending APIs from a coroutine for app-level toggles:
 
 ```kotlin
 FreetimeNotifications.setCategoryEnabled(
-    context, NotificationCategory.DEVELOPER_MESSAGES, enabled = false,
+    context,
+    NotificationCategory.DEVELOPER_MESSAGES,
+    enabled = false,
 )
-val enabled = FreetimeNotifications.isCategoryEnabled(
-    context, NotificationCategory.DEVELOPER_MESSAGES,
-)
+
+val enabled =
+    FreetimeNotifications.isCategoryEnabled(
+        context,
+        NotificationCategory.DEVELOPER_MESSAGES,
+    )
 ```
 
 A user override persists across later `initialize` calls and takes precedence over DSL category defaults. Disabling a category also cancels its currently posted notifications; scheduling is updated based on enabled sources/categories. An app toggle cannot bypass Android permission or channel settings.

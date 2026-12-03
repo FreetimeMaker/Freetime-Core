@@ -19,8 +19,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Signatures verified against the published material3-android 1.5.0-rc01 sources.
-// Selection, navigation, nested-scroll connections and whole-surface visibility belong to callers.
+// Signatures verified against the published material3-android 1.5.0-rc01
+// sources.
+// Selection, navigation, nested-scroll connections and whole-surface visibility
+// belong to callers.
 // Insets are consumed by the native component, not again by the glass surface.
 
 @Composable
@@ -42,10 +44,11 @@ fun LiquidGlassTopAppBar(
             expandedHeight = expandedHeight,
             windowInsets = windowInsets,
             scrollBehavior = scrollBehavior,
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = Color.Transparent,
-            ),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
         )
     }
 }
@@ -69,10 +72,11 @@ fun LiquidGlassCenterAlignedTopAppBar(
             expandedHeight = expandedHeight,
             windowInsets = windowInsets,
             scrollBehavior = scrollBehavior,
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = Color.Transparent,
-            ),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
         )
     }
 }
@@ -98,10 +102,11 @@ fun LiquidGlassMediumTopAppBar(
             expandedHeight = expandedHeight,
             windowInsets = windowInsets,
             scrollBehavior = scrollBehavior,
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = Color.Transparent,
-            ),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
         )
     }
 }
@@ -127,10 +132,11 @@ fun LiquidGlassLargeTopAppBar(
             expandedHeight = expandedHeight,
             windowInsets = windowInsets,
             scrollBehavior = scrollBehavior,
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = Color.Transparent,
-            ),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
         )
     }
 }
@@ -178,7 +184,8 @@ fun LiquidGlassShortNavigationBar(
     modifier: Modifier = Modifier,
     shape: Shape = RectangleShape,
     windowInsets: WindowInsets = ShortNavigationBarDefaults.windowInsets,
-    arrangement: ShortNavigationBarArrangement = ShortNavigationBarDefaults.arrangement,
+    arrangement: ShortNavigationBarArrangement =
+        ShortNavigationBarDefaults.arrangement,
     content: @Composable () -> Unit,
 ) {
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
@@ -211,7 +218,10 @@ fun LiquidGlassNavigationRail(
     }
 }
 
-/** Place in a caller-owned ModalNavigationDrawer; pass its state for predictive back support. */
+/**
+ * Place in a caller-owned ModalNavigationDrawer; pass its state for predictive
+ * back support.
+ */
 @Composable
 fun LiquidGlassNavigationDrawerSheet(
     modifier: Modifier = Modifier,
@@ -221,7 +231,8 @@ fun LiquidGlassNavigationDrawerSheet(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
-        // This is a real modal sheet, not a replacement for the caller's drawer host or state.
+        // This is a real modal sheet, not a replacement for the caller's drawer
+        // host or state.
         ModalDrawerSheet(
             drawerState = drawerState,
             drawerShape = shape,
@@ -266,7 +277,10 @@ fun LiquidGlassSecondaryTabRow(
     }
 }
 
-/** Apply hide/scroll positioning to [modifier] so the glass moves with the entire toolbar. */
+/**
+ * Apply hide/scroll positioning to [modifier] so the glass moves with the
+ * entire toolbar.
+ */
 @Composable
 fun LiquidGlassHorizontalFloatingToolbar(
     expanded: Boolean,
@@ -281,10 +295,11 @@ fun LiquidGlassHorizontalFloatingToolbar(
         HorizontalFloatingToolbar(
             expanded = expanded,
             shape = shape,
-            colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
-                toolbarContainerColor = Color.Transparent,
-                toolbarContentColor = MaterialTheme.colorScheme.onSurface,
-            ),
+            colors =
+                FloatingToolbarDefaults.standardFloatingToolbarColors(
+                    toolbarContainerColor = Color.Transparent,
+                    toolbarContentColor = MaterialTheme.colorScheme.onSurface,
+                ),
             contentPadding = contentPadding,
             leadingContent = leadingContent,
             trailingContent = trailingContent,
@@ -295,7 +310,10 @@ fun LiquidGlassHorizontalFloatingToolbar(
     }
 }
 
-/** A null [progress] uses the native indeterminate indicator; otherwise progress stays caller-owned. */
+/**
+ * A null [progress] uses the native indeterminate indicator; otherwise progress
+ * stays caller-owned.
+ */
 @Composable
 fun LiquidGlassLoadingIndicator(
     modifier: Modifier = Modifier,

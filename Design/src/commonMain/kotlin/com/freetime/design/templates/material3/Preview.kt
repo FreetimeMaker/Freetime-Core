@@ -12,8 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Preview(name = "Material 3 · Light", showBackground = true)
 @Composable
@@ -34,12 +34,19 @@ private fun ThemeSample() {
             Text("Material 3", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(16.dp))
             Card {
-                Text("App-owned colors, typography and shapes", Modifier.padding(16.dp))
+                Text(
+                    "App-owned colors, typography and shapes",
+                    Modifier.padding(16.dp),
+                )
             }
             Spacer(Modifier.height(16.dp))
             Button(onClick = {}) { Text("Continue") }
             Spacer(Modifier.height(16.dp))
-            TextField(value = "Example", onValueChange = {}, label = { Text("Name") })
+            TextField(
+                value = "Example",
+                onValueChange = {},
+                label = { Text("Name") },
+            )
         }
     }
 }

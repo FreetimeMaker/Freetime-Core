@@ -9,9 +9,10 @@ kotlin {
     androidLibrary {
         namespace = "com.freetime.design"
         compileSdk {
-            version = release(libs.versions.compileSdk.get().toInt()) {
-                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
-            }
+            version =
+                release(libs.versions.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+                }
         }
         minSdk = libs.versions.minSdk.get().toInt()
     }
@@ -22,7 +23,8 @@ kotlin {
         commonMain.dependencies {
             api(compose.ui)
             api(compose.foundation)
-            // Expressive APIs require a newer Material 3 than Compose's bundled default.
+            // Expressive APIs require a newer Material 3 than Compose's bundled
+            // default.
             api(libs.compose.material3)
             implementation(compose.components.uiToolingPreview)
             api(libs.kyant.backdrop)
@@ -33,7 +35,8 @@ kotlin {
 
 val checkTemplates by tasks.registering {
     group = "verification"
-    description = "Compiles all theme templates, previews and Freetime adapters for Android and desktop."
+    description =
+        "Compiles all theme templates, previews and Freetime adapters for Android and desktop."
     dependsOn("compileAndroidMain", "compileKotlinDesktop")
 }
 

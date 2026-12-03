@@ -7,9 +7,14 @@ class NotificationConfigurationBuilder {
     var maxNotificationsPerCheck: Int = 5
     private val sources = mutableListOf<NotificationSource>()
     private val enabled = NotificationCategory.entries.toMutableSet()
-    private val channels = mutableMapOf<NotificationCategory, NotificationChannelOptions>()
+    private val channels =
+        mutableMapOf<NotificationCategory, NotificationChannelOptions>()
 
-    fun github(owner: String, repository: String, includePrereleases: Boolean = false) {
+    fun github(
+        owner: String,
+        repository: String,
+        includePrereleases: Boolean = false,
+    ) {
         sources += GitHubReleaseSource(owner, repository, includePrereleases)
     }
 
@@ -21,15 +26,27 @@ class NotificationConfigurationBuilder {
         sources += DeveloperBlogSource(categories.toSet())
     }
 
-    fun source(source: NotificationSource) { sources += source }
+    fun source(source: NotificationSource) {
+        sources += source
+    }
 
-    fun category(category: NotificationCategory, enabled: Boolean = true, options: NotificationChannelOptions? = null) {
+    fun category(
+        category: NotificationCategory,
+        enabled: Boolean = true,
+        options: NotificationChannelOptions? = null,
+    ) {
         if (enabled) this.enabled += category else this.enabled -= category
         options?.let { channels[category] = it }
     }
 
-    fun build() = NotificationConfiguration(
-        smallIcon, sources.toList(), checkIntervalMinutes, enabled.toSet(), channels.toMap(),
-        notifyOnFirstCheck, maxNotificationsPerCheck,
-    )
+    fun build() =
+        NotificationConfiguration(
+            smallIcon,
+            sources.toList(),
+            checkIntervalMinutes,
+            enabled.toSet(),
+            channels.toMap(),
+            notifyOnFirstCheck,
+            maxNotificationsPerCheck,
+        )
 }

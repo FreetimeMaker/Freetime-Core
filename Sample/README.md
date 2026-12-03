@@ -16,8 +16,11 @@ Root settings map the projects to existing folders (other library mappings are o
 
 ```kotlin
 include(":Core", ":Sample", ":Sample-android")
+
 project(":Core").projectDir = file("Core")
+
 project(":Sample").projectDir = file("Sample")
+
 project(":Sample-android").projectDir = file("Sample/androidApp")
 ```
 

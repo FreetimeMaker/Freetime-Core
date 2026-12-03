@@ -19,11 +19,12 @@ Add `https://repo.free-time.me/maven/` to your repositories. See the root [insta
 The application name is mandatory:
 
 ```kotlin
-val warning = rememberFreetimeWarnState(
-    context = context,
-    appName = "GeoWeather",
-    versionCode = BuildConfig.VERSION_CODE.toLong(),
-)
+val warning =
+    rememberFreetimeWarnState(
+        context = context,
+        appName = "GeoWeather",
+        versionCode = BuildConfig.VERSION_CODE.toLong(),
+    )
 
 FreetimeWarn(
     state = warning,
@@ -44,10 +45,11 @@ A missing `appName` does not compile and a blank runtime value is rejected.
 ## Custom text
 
 ```kotlin
-val content = FreetimeWarnContent(
-    title = "Distribution notice",
-    message = { appName -> "Current information affecting $appName." },
-)
+val content =
+    FreetimeWarnContent(
+        title = "Distribution notice",
+        message = { appName -> "Current information affecting $appName." },
+    )
 
 FreetimeWarn(
     state = warning,
@@ -63,10 +65,12 @@ The state, frequency handling, and all dialog UI live in `commonMain`. Shared ca
 no longer need a Context:
 
 ```kotlin
-val warning = rememberFreetimeWarnState(
-    appName = "My app",
-    versionCode = 42L,
-)
+val warning =
+    rememberFreetimeWarnState(
+        appName = "My app",
+        versionCode = 42L,
+    )
+
 FreetimeWarn(state = warning)
 ```
 

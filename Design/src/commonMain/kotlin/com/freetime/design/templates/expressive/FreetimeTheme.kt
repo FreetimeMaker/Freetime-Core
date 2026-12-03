@@ -15,7 +15,10 @@ fun FreetimeTheme(
 ) {
     AppTheme(darkTheme = darkTheme, dynamicColor = dynamicColor) {
         CompositionLocalProvider(LocalIsDarkTheme provides darkTheme) {
-            ProvideFloatingBottomNavigationGlass(enabled = false, content = content)
+            ProvideFloatingBottomNavigationGlass(
+                enabled = false,
+                content = content,
+            )
         }
     }
 }

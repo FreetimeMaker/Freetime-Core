@@ -9,7 +9,10 @@ class LumaStoreClientTest {
     @Test
     fun listUsesServerFiltersAndParsesCatalog() = runBlocking {
         val client = LumaStoreClient { path ->
-            assertEquals("/apps?search=A%26B%20Tools&category=tools&platform=android", path)
+            assertEquals(
+                "/apps?search=A%26B%20Tools&category=tools&platform=android",
+                path,
+            )
             """[{"id":"app-id","name":"Tools","package_name":"com.example.tools",
                 "short_description":"Utilities","category":null,"version_code":4000000000,
                 "download_url":null,"download_count":42,"future_field":true}]"""
@@ -28,7 +31,8 @@ class LumaStoreClientTest {
     fun detailsAndRatingsUseEncodedIds() = runBlocking {
         val client = LumaStoreClient { path ->
             when (path) {
-                "/apps/a%2Fb?platform=android" -> """{"id":"a/b","name":"Example"}"""
+                "/apps/a%2Fb?platform=android" ->
+                    """{"id":"a/b","name":"Example"}"""
                 "/apps/a%2Fb/ratings" -> """{"average":4.5,"count":8}"""
                 else -> error("Unexpected request: $path")
             }

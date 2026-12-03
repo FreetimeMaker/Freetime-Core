@@ -23,11 +23,12 @@ Add `https://repo.free-time.me/maven/` to your repositories. See the root [insta
 ```kotlin
 val name = FreetimeCore.appName(context)
 
-val app = FreetimeAppInfo(
-    packageName = context.packageName,
-    versionName = BuildConfig.VERSION_NAME,
-    versionCode = BuildConfig.VERSION_CODE.toLong(),
-)
+val app =
+    FreetimeAppInfo(
+        packageName = context.packageName,
+        versionName = BuildConfig.VERSION_NAME,
+        versionCode = BuildConfig.VERSION_CODE.toLong(),
+    )
 ```
 
 The module intentionally stays small. It does not require Luma Store, authentication, Compose, Material 3 or a Freetime backend. UI belongs in the separate `Design` module.

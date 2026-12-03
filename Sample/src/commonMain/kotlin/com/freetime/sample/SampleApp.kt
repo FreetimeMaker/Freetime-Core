@@ -1,4 +1,6 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
 
 package com.freetime.sample
 
@@ -49,18 +51,20 @@ import com.freetime.browser.FreetimeBrowserScreen
 import com.freetime.browser.rememberBrowserLauncher
 import com.freetime.core.FreetimeCore
 import com.freetime.design.AppTheme
-import com.freetime.design.FloatingBottomNavigationGlassRoot
-import com.freetime.design.ThemeMode
 import com.freetime.design.FloatingBottomNavigationBar
+import com.freetime.design.FloatingBottomNavigationGlassRoot
 import com.freetime.design.FloatingBottomNavigationItem
+import com.freetime.design.ThemeMode
 import com.freetime.donations.DonationTarget
-import com.freetime.donations.rememberDonationLauncher
 import com.freetime.donations.FreetimeDonationScreen
+import com.freetime.donations.rememberDonationLauncher
 import kotlinx.coroutines.launch
 
 @Composable
 fun SampleApp() {
-    var floatingBottomNavigationGlassEnabled by remember { mutableStateOf(true) }
+    var floatingBottomNavigationGlassEnabled by remember {
+        mutableStateOf(true)
+    }
     var selectedTab by remember { mutableIntStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -73,20 +77,22 @@ fun SampleApp() {
         themeMode = ThemeMode.AUTO_TIME,
         lightHour = 7,
         darkHour = 19,
-        floatingBottomNavigationGlassEnabled = floatingBottomNavigationGlassEnabled,
+        floatingBottomNavigationGlassEnabled =
+            floatingBottomNavigationGlassEnabled,
     ) {
         FloatingBottomNavigationGlassRoot(
             modifier = Modifier.fillMaxSize(),
             source = {
                 Box(
-                    Modifier
-                        .fillMaxSize()
+                    Modifier.fillMaxSize()
                         .background(
                             Brush.verticalGradient(
                                 listOf(
                                     MaterialTheme.colorScheme.background,
-                                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
-                                    MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f),
+                                    MaterialTheme.colorScheme.primaryContainer
+                                        .copy(alpha = 0.35f),
+                                    MaterialTheme.colorScheme.tertiaryContainer
+                                        .copy(alpha = 0.25f),
                                 ),
                             ),
                         ),
@@ -98,10 +104,12 @@ fun SampleApp() {
                 snackbarHost = { SnackbarHost(snackbarHostState) },
                 topBar = {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
-                            .padding(horizontal = 18.dp, vertical = 14.dp),
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .background(
+                                    MaterialTheme.colorScheme.surfaceContainer,
+                                )
+                                .padding(horizontal = 18.dp, vertical = 14.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(
@@ -115,63 +123,94 @@ fun SampleApp() {
                     }
                 },
                 bottomBar = {
-                    val barItems = listOf(
-                        FloatingBottomNavigationItem(
-                            label = "Design",
-                            icon = { Icon(Icons.Default.Home, contentDescription = "Design") },
-                        ),
-                        FloatingBottomNavigationItem(
-                            label = "Settings",
-                            icon = { Icon(Icons.Default.Settings, contentDescription = "Settings") },
-                        ),
-                        FloatingBottomNavigationItem(
-                            label = "Donate",
-                            icon = { Icon(Icons.Default.Add, contentDescription = "Donate") },
-                        ),
-                    )
+                    val barItems =
+                        listOf(
+                            FloatingBottomNavigationItem(
+                                label = "Design",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Home,
+                                        contentDescription = "Design",
+                                    )
+                                },
+                            ),
+                            FloatingBottomNavigationItem(
+                                label = "Settings",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Settings,
+                                        contentDescription = "Settings",
+                                    )
+                                },
+                            ),
+                            FloatingBottomNavigationItem(
+                                label = "Donate",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Add,
+                                        contentDescription = "Donate",
+                                    )
+                                },
+                            ),
+                        )
 
                     FloatingBottomNavigationBar(
                         items = barItems,
-                        selectedItemIndex = when (selectedTab) {
-                            0 -> 0
-                            1 -> 1
-                            3 -> 2
-                            else -> 0
-                        },
-                        onItemSelected = { position ->
-                            selectedTab = when (position) {
+                        selectedItemIndex =
+                            when (selectedTab) {
                                 0 -> 0
                                 1 -> 1
-                                else -> 3
-                            }
+                                3 -> 2
+                                else -> 0
+                            },
+                        onItemSelected = { position ->
+                            selectedTab =
+                                when (position) {
+                                    0 -> 0
+                                    1 -> 1
+                                    else -> 3
+                                }
                         },
-                        searchItem = FloatingBottomNavigationItem(
-                            label = "Browser",
-                            icon = { Icon(Icons.Default.Search, contentDescription = "Browser") },
-                        ),
+                        searchItem =
+                            FloatingBottomNavigationItem(
+                                label = "Browser",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Search,
+                                        contentDescription = "Browser",
+                                    )
+                                },
+                            ),
                         searchSelected = selectedTab == 2,
                         onSearchSelected = { selectedTab = 2 },
                     )
                 },
             ) { innerPadding ->
                 when (selectedTab) {
-                    0 -> DesignSample(
-                        modifier = Modifier.padding(innerPadding),
-                        showMessage = showMessage,
-                    )
-                    1 -> SettingsSample(
-                        modifier = Modifier.padding(innerPadding),
-                        floatingBottomNavigationGlassEnabled = floatingBottomNavigationGlassEnabled,
-                        onFloatingBottomNavigationGlassEnabledChange = { floatingBottomNavigationGlassEnabled = it },
-                    )
-                    2 -> BrowserSample(
-                        modifier = Modifier.padding(innerPadding),
-                        showMessage = showMessage,
-                    )
-                    else -> DonationSample(
-                        modifier = Modifier.padding(innerPadding),
-                        showMessage = showMessage,
-                    )
+                    0 ->
+                        DesignSample(
+                            modifier = Modifier.padding(innerPadding),
+                            showMessage = showMessage,
+                        )
+                    1 ->
+                        SettingsSample(
+                            modifier = Modifier.padding(innerPadding),
+                            floatingBottomNavigationGlassEnabled =
+                                floatingBottomNavigationGlassEnabled,
+                            onFloatingBottomNavigationGlassEnabledChange = {
+                                floatingBottomNavigationGlassEnabled = it
+                            },
+                        )
+                    2 ->
+                        BrowserSample(
+                            modifier = Modifier.padding(innerPadding),
+                            showMessage = showMessage,
+                        )
+                    else ->
+                        DonationSample(
+                            modifier = Modifier.padding(innerPadding),
+                            showMessage = showMessage,
+                        )
                 }
             }
         }
@@ -186,7 +225,8 @@ private fun ExpressiveButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = ButtonDefaults.MediumContainerHeight),
+        modifier =
+            modifier.heightIn(min = ButtonDefaults.MediumContainerHeight),
         contentPadding = ButtonDefaults.MediumContentPadding,
     ) {
         Text(text)
@@ -207,7 +247,10 @@ private fun DesignSample(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Material 3 Expressive", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "Material 3 Expressive",
+            style = MaterialTheme.typography.headlineMedium,
+        )
         Text(
             "Normal surfaces use Material 3 Expressive. Liquid Glass is reserved for the floating bottom navigation.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -233,7 +276,10 @@ private fun DesignSample(
             placeholder = { Text("Material 3 Expressive…") },
         )
 
-        ExpressiveButton("Show message", { showMessage("Hello from Material 3 Expressive") })
+        ExpressiveButton(
+            "Show message",
+            { showMessage("Hello from Material 3 Expressive") },
+        )
     }
 }
 
@@ -250,7 +296,10 @@ private fun SettingsSample(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Global appearance", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "Global appearance",
+            style = MaterialTheme.typography.headlineMedium,
+        )
 
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -260,7 +309,10 @@ private fun SettingsSample(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Bottom navigation Liquid Glass", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Bottom navigation Liquid Glass",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Text(
                         "Only the floating bottom navigation uses Liquid Glass.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -269,7 +321,8 @@ private fun SettingsSample(
                 Spacer(Modifier.width(16.dp))
                 Switch(
                     checked = floatingBottomNavigationGlassEnabled,
-                    onCheckedChange = onFloatingBottomNavigationGlassEnabledChange,
+                    onCheckedChange =
+                        onFloatingBottomNavigationGlassEnabledChange,
                 )
             }
         }
@@ -300,10 +353,11 @@ private fun BrowserSample(
 
     val browser = rememberBrowserLauncher()
     val url = "https://free-time.me"
-    val options = BrowserOptions(
-        mode = BrowserMode.EXTERNAL,
-        allowedHosts = setOf("free-time.me"),
-    )
+    val options =
+        BrowserOptions(
+            mode = BrowserMode.EXTERNAL,
+            allowedHosts = setOf("free-time.me"),
+        )
 
     Column(
         modifier
@@ -317,10 +371,14 @@ private fun BrowserSample(
 
         ExpressiveButton("Open in-app browser", { showInAppBrowser = true })
 
-        ExpressiveButton("Open website", {
-            browser.open(url, options)
-                .onFailure { showMessage(it.message ?: "Could not open URL") }
-        })
+        ExpressiveButton(
+            "Open website",
+            {
+                browser.open(url, options).onFailure {
+                    showMessage(it.message ?: "Could not open URL")
+                }
+            },
+        )
     }
 }
 
@@ -334,10 +392,15 @@ private fun DonationSample(
     val donations = rememberDonationLauncher()
 
     FreetimeDonationScreen(
-        targets = listOf(
-            DonationTarget.Link("Support page", "https://free-time.me"),
-            DonationTarget.Wallet("Example wallet", "LTC", "ltc1qexampleaddress"),
-        ),
+        targets =
+            listOf(
+                DonationTarget.Link("Support page", "https://free-time.me"),
+                DonationTarget.Wallet(
+                    "Example wallet",
+                    "LTC",
+                    "ltc1qexampleaddress",
+                ),
+            ),
         onLinkClick = {
             browser.open(
                 it.url,
@@ -345,12 +408,14 @@ private fun DonationSample(
             )
         },
         onWalletClick = {
-            donations.openWallet(it)
-                .onFailure { error -> showMessage(error.message ?: "No wallet app found") }
+            donations.openWallet(it).onFailure { error ->
+                showMessage(error.message ?: "No wallet app found")
+            }
         },
         onCopyWallet = {
-            donations.copyWallet(it)
-                .onSuccess { showMessage("Wallet address copied") }
+            donations.copyWallet(it).onSuccess {
+                showMessage("Wallet address copied")
+            }
         },
         onShowQr = { showMessage("QR payload: " + it.qrPayload) },
         modifier = modifier.fillMaxSize(),

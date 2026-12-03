@@ -9,7 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
-/** Opaque Material navigation: only the supplied selection callback runs on a tap. */
+/**
+ * Opaque Material navigation: only the supplied selection callback runs on a
+ * tap.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MaterialNavigation(

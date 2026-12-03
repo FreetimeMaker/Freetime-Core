@@ -39,13 +39,17 @@ fun FreetimeBrowserScreen(
     onClose: () -> Unit = {},
     onExternalNavigation: ((String) -> Unit)? = null,
 ) {
-    var state by remember(initialUrl) { mutableStateOf(FreetimeBrowserState(initialUrl)) }
+    var state by
+        remember(initialUrl) {
+            mutableStateOf(FreetimeBrowserState(initialUrl))
+        }
     var back by remember { mutableStateOf<() -> Unit>({}) }
 
     Column(modifier.fillMaxSize()) {
         Surface(tonalElevation = 2.dp) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+                Modifier.fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextButton(
@@ -63,12 +67,24 @@ fun FreetimeBrowserScreen(
                 )
 
                 if (state.loading) {
-                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                    CircularProgressIndicator(
+                        Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                    )
                 }
             }
         }
 
-        BrowserContent(initialUrl, Modifier.weight(1f).fillMaxWidth(), options, javaScriptEnabled, state, { state = it }, { back = it }, onExternalNavigation)
+        BrowserContent(
+            initialUrl,
+            Modifier.weight(1f).fillMaxWidth(),
+            options,
+            javaScriptEnabled,
+            state,
+            { state = it },
+            { back = it },
+            onExternalNavigation,
+        )
     }
 }
 
@@ -82,8 +98,16 @@ fun interface BrowserLauncher {
     ): Result<Unit> = routeBrowserUrl(url, options, openInApp, ::openExternal)
 }
 
-@Composable
-expect fun rememberBrowserLauncher(): BrowserLauncher
+@Composable expect fun rememberBrowserLauncher(): BrowserLauncher
 
 @Composable
-internal expect fun BrowserContent(initialUrl: String, modifier: Modifier, options: BrowserOptions, javaScriptEnabled: Boolean, state: FreetimeBrowserState, onState: (FreetimeBrowserState) -> Unit, onBackHandler: (() -> Unit) -> Unit, onExternalNavigation: ((String) -> Unit)?)
+internal expect fun BrowserContent(
+    initialUrl: String,
+    modifier: Modifier,
+    options: BrowserOptions,
+    javaScriptEnabled: Boolean,
+    state: FreetimeBrowserState,
+    onState: (FreetimeBrowserState) -> Unit,
+    onBackHandler: (() -> Unit) -> Unit,
+    onExternalNavigation: ((String) -> Unit)?,
+)

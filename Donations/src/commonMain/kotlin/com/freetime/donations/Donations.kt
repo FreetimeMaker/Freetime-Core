@@ -85,9 +85,7 @@ fun FreetimeDonationScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
+                    modifier = Modifier.fillMaxWidth().padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
@@ -113,7 +111,8 @@ fun FreetimeDonationScreen(
                                 maxLines = 4,
                             )
                             Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                horizontalArrangement =
+                                    Arrangement.spacedBy(8.dp),
                             ) {
                                 DonationAction("Use") {
                                     onWalletClick(target)

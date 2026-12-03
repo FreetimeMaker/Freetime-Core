@@ -9,14 +9,19 @@ import java.util.Locale
 import java.util.TimeZone
 
 @Composable
-internal actual fun platformDynamicColorScheme(darkTheme: Boolean): ColorScheme? = null
+internal actual fun platformDynamicColorScheme(
+    darkTheme: Boolean,
+): ColorScheme? = null
 
-internal actual fun platformCurrentHour(): Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+internal actual fun platformCurrentHour(): Int =
+    Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
 
 internal actual fun platformDateLabel(millis: Long): String =
-    SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).apply {
-        timeZone = TimeZone.getTimeZone("UTC")
-    }.format(Date(millis))
+    SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
+        .apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
+        .format(Date(millis))
 
 internal actual fun platformTimeLabel(hour: Int, minute: Int): String =
     String.format(Locale.getDefault(), "%02d:%02d", hour, minute)

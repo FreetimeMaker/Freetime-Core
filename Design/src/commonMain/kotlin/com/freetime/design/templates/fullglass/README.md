@@ -33,9 +33,15 @@ FreetimeTheme {
     LiquidGlassRoot(
         source = {
             Box(
-                Modifier.fillMaxSize().background(
-                    Brush.linearGradient(listOf(colors.primaryContainer, colors.tertiaryContainer))
-                )
+                Modifier.fillMaxSize()
+                    .background(
+                        Brush.linearGradient(
+                            listOf(
+                                colors.primaryContainer,
+                                colors.tertiaryContainer,
+                            ),
+                        ),
+                    ),
             )
         },
     ) {
@@ -46,7 +52,10 @@ FreetimeTheme {
             LiquidGlassSwitch(
                 checked = checked,
                 onCheckedChange = { checked = it },
-                controlModifier = Modifier.semantics { contentDescription = "Enable feature" },
+                controlModifier =
+                    Modifier.semantics {
+                        contentDescription = "Enable feature"
+                    },
             )
         }
     }

@@ -1,9 +1,9 @@
 package com.freetime.core
 
-
 /**
- * Small, dependency-light entry point shared by all Freetime multiplatform libraries.
- * Apps stay independent: no Luma Store installation or Freetime account is required.
+ * Small, dependency-light entry point shared by all Freetime multiplatform
+ * libraries. Apps stay independent: no Luma Store installation or Freetime
+ * account is required.
  */
 expect object FreetimeCore {
     val SDK_NAME: String
@@ -18,5 +18,6 @@ data class FreetimeAppInfo(
 
 sealed interface FreetimeResult<out T> {
     data class Success<T>(val value: T) : FreetimeResult<T>
+
     data class Error(val throwable: Throwable) : FreetimeResult<Nothing>
 }

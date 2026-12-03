@@ -88,7 +88,8 @@ The navigation follows SimpMusic's current Android geometry and interaction: a 6
 
 ```kotlin
 AppTheme(
-    floatingBottomNavigationGlassEnabled = settings.floatingBottomNavigationGlassEnabled,
+    floatingBottomNavigationGlassEnabled =
+        settings.floatingBottomNavigationGlassEnabled,
 ) {
     FloatingBottomNavigationGlassRoot(
         source = { AppBackground() },

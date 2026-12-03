@@ -166,7 +166,9 @@ The navigation-only setting is provided through `LocalFloatingBottomNavigationGl
 Apps that already own their Material theme can provide only the glass setting:
 
 ```kotlin
-ProvideFloatingBottomNavigationGlass(enabled = settings.floatingBottomNavigationGlassEnabled) {
+ProvideFloatingBottomNavigationGlass(
+    enabled = settings.floatingBottomNavigationGlassEnabled,
+) {
     AppContent()
 }
 ```
@@ -197,17 +199,18 @@ On Android, configuration and bounded per-source/per-category deduplication pers
 Donation targets remain host-controlled:
 
 ```kotlin
-val targets = listOf(
-    DonationTarget.Link(
-        label = "OpenCollective",
-        url = "https://opencollective.com/example",
-    ),
-    DonationTarget.Wallet(
-        label = "Bitcoin",
-        currency = "BTC",
-        address = "wallet-address",
-    ),
-)
+val targets =
+    listOf(
+        DonationTarget.Link(
+            label = "OpenCollective",
+            url = "https://opencollective.com/example",
+        ),
+        DonationTarget.Wallet(
+            label = "Bitcoin",
+            currency = "BTC",
+            address = "wallet-address",
+        ),
+    )
 ```
 
 The host decides how links, wallets, clipboard actions and QR payloads are handled.
@@ -217,11 +220,12 @@ The host decides how links, wallets, clipboard actions and QR payloads are handl
 Create a warning state with a required application name:
 
 ```kotlin
-val warning = rememberFreetimeWarnState(
-    context = context,
-    appName = "GeoWeather",
-    versionCode = BuildConfig.VERSION_CODE.toLong(),
-)
+val warning =
+    rememberFreetimeWarnState(
+        context = context,
+        appName = "GeoWeather",
+        versionCode = BuildConfig.VERSION_CODE.toLong(),
+    )
 
 FreetimeWarn(
     state = warning,

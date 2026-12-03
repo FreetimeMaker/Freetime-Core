@@ -66,6 +66,7 @@ For shared Compose callbacks on either platform:
 
 ```kotlin
 val launcher = rememberBrowserLauncher()
+
 // Inside an event callback; inspect the Result to present errors:
 launcher.openExternal("https://example.org")
 ```

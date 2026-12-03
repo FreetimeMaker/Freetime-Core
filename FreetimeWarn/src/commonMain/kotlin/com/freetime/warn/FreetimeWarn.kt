@@ -29,7 +29,8 @@ data class FreetimeWarnContent(
     val acknowledgeLabel: String = "I understand",
 )
 
-class FreetimeWarnState internal constructor(
+class FreetimeWarnState
+internal constructor(
     private val preferences: WarningPreferences,
     val appName: String,
     private val versionCode: Long,
@@ -42,12 +43,13 @@ class FreetimeWarnState internal constructor(
     var visible by mutableStateOf(shouldShow())
         private set
 
-    private fun shouldShow(): Boolean = when (frequency) {
-        FreetimeWarnFrequency.ALWAYS -> true
-        FreetimeWarnFrequency.ONCE -> !preferences.getBoolean(key, false)
-        FreetimeWarnFrequency.ONCE_PER_VERSION ->
-            preferences.getLong(key, Long.MIN_VALUE) != versionCode
-    }
+    private fun shouldShow(): Boolean =
+        when (frequency) {
+            FreetimeWarnFrequency.ALWAYS -> true
+            FreetimeWarnFrequency.ONCE -> !preferences.getBoolean(key, false)
+            FreetimeWarnFrequency.ONCE_PER_VERSION ->
+                preferences.getLong(key, Long.MIN_VALUE) != versionCode
+        }
 
     fun show() {
         visible = true
@@ -60,8 +62,7 @@ class FreetimeWarnState internal constructor(
     fun acknowledge() {
         when (frequency) {
             FreetimeWarnFrequency.ALWAYS -> Unit
-            FreetimeWarnFrequency.ONCE ->
-                preferences.putBoolean(key, true)
+            FreetimeWarnFrequency.ONCE -> preferences.putBoolean(key, true)
             FreetimeWarnFrequency.ONCE_PER_VERSION ->
                 preferences.putLong(key, versionCode)
         }
@@ -82,7 +83,9 @@ fun rememberFreetimeWarnState(
     warningId: String = "android-distribution-notice",
     frequency: FreetimeWarnFrequency = FreetimeWarnFrequency.ONCE_PER_VERSION,
 ): FreetimeWarnState {
-    require(appName.isNotBlank()) { "FreetimeWarn requires a non-blank appName." }
+    require(appName.isNotBlank()) {
+        "FreetimeWarn requires a non-blank appName."
+    }
     return remember(preferences, appName, versionCode, warningId, frequency) {
         FreetimeWarnState(
             preferences = preferences,
@@ -103,7 +106,9 @@ fun FreetimeWarnDialog(
     onLearnMore: (() -> Unit)? = null,
     content: FreetimeWarnContent = FreetimeWarnContent(),
 ) {
-    require(appName.isNotBlank()) { "FreetimeWarn requires a non-blank appName." }
+    require(appName.isNotBlank()) {
+        "FreetimeWarn requires a non-blank appName."
+    }
     if (!visible) return
 
     AlertDialog(
@@ -123,15 +128,16 @@ fun FreetimeWarnDialog(
                 )
             }
         },
-        dismissButton = if (onLearnMore != null) {
-            {
-                TextButton(onClick = onLearnMore) {
-                    Text(content.detailsLabel)
+        dismissButton =
+            if (onLearnMore != null) {
+                {
+                    TextButton(onClick = onLearnMore) {
+                        Text(content.detailsLabel)
+                    }
                 }
-            }
-        } else {
-            null
-        },
+            } else {
+                null
+            },
         confirmButton = {
             TextButton(onClick = onAcknowledge) {
                 Text(content.acknowledgeLabel)
@@ -156,14 +162,20 @@ fun FreetimeWarn(
     )
 }
 
-/** Storage failures propagate so a failed acknowledgement is never silently treated as saved. */
+/**
+ * Storage failures propagate so a failed acknowledgement is never silently
+ * treated as saved.
+ */
 interface WarningPreferences {
     fun getBoolean(key: String, default: Boolean): Boolean
+
     fun getLong(key: String, default: Long): Long
+
     fun putBoolean(key: String, value: Boolean)
+
     fun putLong(key: String, value: Long)
+
     fun remove(key: String)
 }
 
-@Composable
-expect fun rememberWarningPreferences(): WarningPreferences
+@Composable expect fun rememberWarningPreferences(): WarningPreferences

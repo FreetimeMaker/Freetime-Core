@@ -17,17 +17,18 @@ The module uses `:Core`, `:Browser`, and the Material 3 implementation exported 
 ## Donation targets
 
 ```kotlin
-val targets = listOf(
-    DonationTarget.Link(
-        label = "OpenCollective",
-        url = "https://opencollective.com/example",
-    ),
-    DonationTarget.Wallet(
-        label = "Bitcoin",
-        currency = "BTC",
-        address = "wallet-address",
-    ),
-)
+val targets =
+    listOf(
+        DonationTarget.Link(
+            label = "OpenCollective",
+            url = "https://opencollective.com/example",
+        ),
+        DonationTarget.Wallet(
+            label = "Bitcoin",
+            currency = "BTC",
+            address = "wallet-address",
+        ),
+    )
 ```
 
 ## Screen
@@ -53,8 +54,10 @@ host-supplied, as before. Shared Compose code obtains real platform actions with
 
 ```kotlin
 val launcher = rememberDonationLauncher()
+
 // From event callbacks; handle failures in the returned Result:
 launcher.copyWallet(wallet)
+
 launcher.openWallet(wallet)
 ```
 

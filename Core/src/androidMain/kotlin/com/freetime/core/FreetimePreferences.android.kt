@@ -3,23 +3,41 @@ package com.freetime.core
 import android.content.Context
 import android.content.SharedPreferences
 
-actual class FreetimePreferences private constructor(
+actual class FreetimePreferences
+private constructor(
     private val preferences: SharedPreferences,
 ) {
-    actual fun read(): FreetimePreferencesState = FreetimePreferencesState(
-        themeMode = enumValueOrDefault(preferences.getString(KEY_THEME, null), FreetimeStoredThemeMode.AUTO_TIME),
-        browserMode = enumValueOrDefault(preferences.getString(KEY_BROWSER, null), FreetimeStoredBrowserMode.EXTERNAL),
-        darkHour = preferences.getInt(KEY_DARK_HOUR, 19).coerceIn(0, 23),
-        lightHour = preferences.getInt(KEY_LIGHT_HOUR, 7).coerceIn(0, 23),
-        reduceMotion = preferences.getBoolean(KEY_REDUCE_MOTION, false),
-        reduceTransparency = preferences.getBoolean(KEY_REDUCE_TRANSPARENCY, false),
-        highContrast = preferences.getBoolean(KEY_HIGH_CONTRAST, false),
-        floatingBottomNavigationGlassEnabled = preferences.getBoolean(KEY_FLOATING_BOTTOM_NAVIGATION_GLASS, true),
-    )
+    actual fun read(): FreetimePreferencesState =
+        FreetimePreferencesState(
+            themeMode =
+                enumValueOrDefault(
+                    preferences.getString(KEY_THEME, null),
+                    FreetimeStoredThemeMode.AUTO_TIME,
+                ),
+            browserMode =
+                enumValueOrDefault(
+                    preferences.getString(KEY_BROWSER, null),
+                    FreetimeStoredBrowserMode.EXTERNAL,
+                ),
+            darkHour = preferences.getInt(KEY_DARK_HOUR, 19).coerceIn(0, 23),
+            lightHour = preferences.getInt(KEY_LIGHT_HOUR, 7).coerceIn(0, 23),
+            reduceMotion = preferences.getBoolean(KEY_REDUCE_MOTION, false),
+            reduceTransparency =
+                preferences.getBoolean(KEY_REDUCE_TRANSPARENCY, false),
+            highContrast = preferences.getBoolean(KEY_HIGH_CONTRAST, false),
+            floatingBottomNavigationGlassEnabled =
+                preferences.getBoolean(
+                    KEY_FLOATING_BOTTOM_NAVIGATION_GLASS,
+                    true,
+                ),
+        )
 
-    actual fun update(transform: (FreetimePreferencesState) -> FreetimePreferencesState): FreetimePreferencesState {
+    actual fun update(
+        transform: (FreetimePreferencesState) -> FreetimePreferencesState,
+    ): FreetimePreferencesState {
         val state = transform(read())
-        preferences.edit()
+        preferences
+            .edit()
             .putString(KEY_THEME, state.themeMode.name)
             .putString(KEY_BROWSER, state.browserMode.name)
             .putInt(KEY_DARK_HOUR, state.darkHour.coerceIn(0, 23))
@@ -27,7 +45,10 @@ actual class FreetimePreferences private constructor(
             .putBoolean(KEY_REDUCE_MOTION, state.reduceMotion)
             .putBoolean(KEY_REDUCE_TRANSPARENCY, state.reduceTransparency)
             .putBoolean(KEY_HIGH_CONTRAST, state.highContrast)
-            .putBoolean(KEY_FLOATING_BOTTOM_NAVIGATION_GLASS, state.floatingBottomNavigationGlassEnabled)
+            .putBoolean(
+                KEY_FLOATING_BOTTOM_NAVIGATION_GLASS,
+                state.floatingBottomNavigationGlassEnabled,
+            )
             .apply()
         return state
     }
@@ -43,12 +64,20 @@ actual class FreetimePreferences private constructor(
         private const val KEY_REDUCE_MOTION = "reduce_motion"
         private const val KEY_REDUCE_TRANSPARENCY = "reduce_transparency"
         private const val KEY_HIGH_CONTRAST = "high_contrast"
-        private const val KEY_FLOATING_BOTTOM_NAVIGATION_GLASS = "floating_bottom_navigation_glass_enabled"
+        private const val KEY_FLOATING_BOTTOM_NAVIGATION_GLASS =
+            "floating_bottom_navigation_glass_enabled"
 
         fun from(context: Context, name: String = FILE): FreetimePreferences =
-            FreetimePreferences(context.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE))
+            FreetimePreferences(
+                context.applicationContext.getSharedPreferences(
+                    name,
+                    Context.MODE_PRIVATE,
+                ),
+            )
 
-        private inline fun <reified T : Enum<T>> enumValueOrDefault(value: String?, default: T): T =
-            enumValues<T>().firstOrNull { it.name == value } ?: default
+        private inline fun <reified T : Enum<T>> enumValueOrDefault(
+            value: String?,
+            default: T,
+        ): T = enumValues<T>().firstOrNull { it.name == value } ?: default
     }
 }

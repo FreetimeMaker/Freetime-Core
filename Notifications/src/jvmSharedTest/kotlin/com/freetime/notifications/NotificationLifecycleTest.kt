@@ -9,24 +9,34 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class NotificationLifecycleTest {
-    @Test fun lifecycleChangesDoNotWaitForTheNetworkLock() = runBlocking {
+    @Test
+    fun lifecycleChangesDoNotWaitForTheNetworkLock() = runBlocking {
         val active = Job()
         NotificationRuntime.checkMutex.lock()
         try {
-            val original = NotificationRuntime.mutex.withLock {
-                NotificationRuntime.activeCheck = active
-                NotificationRuntime.generation
-            }
+            val original =
+                NotificationRuntime.mutex.withLock {
+                    NotificationRuntime.activeCheck = active
+                    NotificationRuntime.generation
+                }
             withTimeout(1_000) {
-                NotificationRuntime.mutex.withLock { NotificationRuntime.invalidate() }
+                NotificationRuntime.mutex.withLock {
+                    NotificationRuntime.invalidate()
+                }
             }
             assertTrue(active.isCancelled)
             NotificationRuntime.mutex.withLock {
-                assertThrows(CancellationException::class.java) { NotificationRuntime.requireCurrent(original) }
-                NotificationRuntime.requireCurrent(NotificationRuntime.generation)
+                assertThrows(CancellationException::class.java) {
+                    NotificationRuntime.requireCurrent(original)
+                }
+                NotificationRuntime.requireCurrent(
+                    NotificationRuntime.generation,
+                )
             }
         } finally {
-            NotificationRuntime.mutex.withLock { NotificationRuntime.activeCheck = null }
+            NotificationRuntime.mutex.withLock {
+                NotificationRuntime.activeCheck = null
+            }
             NotificationRuntime.checkMutex.unlock()
         }
     }

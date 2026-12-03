@@ -15,16 +15,21 @@ class FreetimeCoreTest {
     @Test
     fun successPreservesAppInfo() {
         val info = FreetimeAppInfo("com.example.app", "4.0.1", 4_000_000_000L)
-        val result: FreetimeResult<FreetimeAppInfo> = FreetimeResult.Success(info)
+        val result: FreetimeResult<FreetimeAppInfo> =
+            FreetimeResult.Success(info)
 
-        assertSame(info, assertIs<FreetimeResult.Success<FreetimeAppInfo>>(result).value)
+        assertSame(
+            info,
+            assertIs<FreetimeResult.Success<FreetimeAppInfo>>(result).value,
+        )
         assertEquals(4_000_000_000L, result.value.versionCode)
     }
 
     @Test
     fun errorPreservesOriginalThrowableForAnyResultType() {
         val cause = IllegalStateException("Unavailable")
-        val result: FreetimeResult<FreetimeAppInfo> = FreetimeResult.Error(cause)
+        val result: FreetimeResult<FreetimeAppInfo> =
+            FreetimeResult.Error(cause)
 
         assertSame(cause, assertIs<FreetimeResult.Error>(result).throwable)
     }

@@ -28,7 +28,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
-/** Native Material click, focus, ripple and disabled behavior over a glass-filled container. */
+/**
+ * Native Material click, focus, ripple and disabled behavior over a
+ * glass-filled container.
+ */
 @Composable
 fun LiquidGlassButton(
     onClick: () -> Unit,
@@ -38,10 +41,19 @@ fun LiquidGlassButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
-        Button(onClick, enabled = enabled, shape = shape,
-            colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurface, disabledContainerColor = Color.Transparent),
-            elevation = null, content = content)
+        Button(
+            onClick,
+            enabled = enabled,
+            shape = shape,
+            colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    disabledContainerColor = Color.Transparent,
+                ),
+            elevation = null,
+            content = content,
+        )
     }
 }
 
@@ -52,10 +64,22 @@ fun LiquidGlassElevatedButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
-    LiquidGlassSurface(modifier, ButtonDefaults.elevatedShape, PaddingValues(0.dp)) {
-        ElevatedButton(onClick, enabled = enabled,
-            colors = ButtonDefaults.elevatedButtonColors(containerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent), elevation = null, content = content)
+    LiquidGlassSurface(
+        modifier,
+        ButtonDefaults.elevatedShape,
+        PaddingValues(0.dp),
+    ) {
+        ElevatedButton(
+            onClick,
+            enabled = enabled,
+            colors =
+                ButtonDefaults.elevatedButtonColors(
+                    containerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                ),
+            elevation = null,
+            content = content,
+        )
     }
 }
 
@@ -66,10 +90,22 @@ fun LiquidGlassFilledTonalButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
-    LiquidGlassSurface(modifier, ButtonDefaults.filledTonalShape, PaddingValues(0.dp)) {
-        FilledTonalButton(onClick, enabled = enabled,
-            colors = ButtonDefaults.filledTonalButtonColors(containerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent), elevation = null, content = content)
+    LiquidGlassSurface(
+        modifier,
+        ButtonDefaults.filledTonalShape,
+        PaddingValues(0.dp),
+    ) {
+        FilledTonalButton(
+            onClick,
+            enabled = enabled,
+            colors =
+                ButtonDefaults.filledTonalButtonColors(
+                    containerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                ),
+            elevation = null,
+            content = content,
+        )
     }
 }
 
@@ -80,10 +116,21 @@ fun LiquidGlassOutlinedButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
-    LiquidGlassSurface(modifier, ButtonDefaults.outlinedShape, PaddingValues(0.dp)) {
-        OutlinedButton(onClick, enabled = enabled,
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent), content = content)
+    LiquidGlassSurface(
+        modifier,
+        ButtonDefaults.outlinedShape,
+        PaddingValues(0.dp),
+    ) {
+        OutlinedButton(
+            onClick,
+            enabled = enabled,
+            colors =
+                ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -94,12 +141,19 @@ fun LiquidGlassTextButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
-    LiquidGlassSurface(modifier, ButtonDefaults.textShape, PaddingValues(0.dp)) {
+    LiquidGlassSurface(
+        modifier,
+        ButtonDefaults.textShape,
+        PaddingValues(0.dp),
+    ) {
         TextButton(onClick, enabled = enabled, content = content)
     }
 }
 
-/** Name the icon with its contentDescription; only the native icon button is interactive. */
+/**
+ * Name the icon with its contentDescription; only the native icon button is
+ * interactive.
+ */
 @Composable
 fun LiquidGlassIconButton(
     onClick: () -> Unit,
@@ -121,7 +175,12 @@ fun LiquidGlassIconToggleButton(
     content: @Composable () -> Unit,
 ) {
     LiquidGlassSurface(modifier, CircleShape, PaddingValues(0.dp)) {
-        IconToggleButton(checked, onCheckedChange, enabled = enabled, content = content)
+        IconToggleButton(
+            checked,
+            onCheckedChange,
+            enabled = enabled,
+            content = content,
+        )
     }
 }
 
@@ -131,12 +190,24 @@ fun LiquidGlassFloatingActionButton(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    LiquidGlassSurface(modifier, RoundedCornerShape(16.dp), PaddingValues(0.dp)) {
-        FloatingActionButton(onClick, containerColor = Color.Transparent,
+    LiquidGlassSurface(
+        modifier,
+        RoundedCornerShape(16.dp),
+        PaddingValues(0.dp),
+    ) {
+        FloatingActionButton(
+            onClick,
+            containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp,
-                pressedElevation = 0.dp, focusedElevation = 0.dp, hoveredElevation = 0.dp),
-            content = content)
+            elevation =
+                FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    focusedElevation = 0.dp,
+                    hoveredElevation = 0.dp,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -146,12 +217,24 @@ fun LiquidGlassSmallFloatingActionButton(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    LiquidGlassSurface(modifier, RoundedCornerShape(12.dp), PaddingValues(0.dp)) {
-        SmallFloatingActionButton(onClick, containerColor = Color.Transparent,
+    LiquidGlassSurface(
+        modifier,
+        RoundedCornerShape(12.dp),
+        PaddingValues(0.dp),
+    ) {
+        SmallFloatingActionButton(
+            onClick,
+            containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp,
-                pressedElevation = 0.dp, focusedElevation = 0.dp, hoveredElevation = 0.dp),
-            content = content)
+            elevation =
+                FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    focusedElevation = 0.dp,
+                    hoveredElevation = 0.dp,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -161,12 +244,24 @@ fun LiquidGlassLargeFloatingActionButton(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    LiquidGlassSurface(modifier, RoundedCornerShape(28.dp), PaddingValues(0.dp)) {
-        LargeFloatingActionButton(onClick, containerColor = Color.Transparent,
+    LiquidGlassSurface(
+        modifier,
+        RoundedCornerShape(28.dp),
+        PaddingValues(0.dp),
+    ) {
+        LargeFloatingActionButton(
+            onClick,
+            containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp,
-                pressedElevation = 0.dp, focusedElevation = 0.dp, hoveredElevation = 0.dp),
-            content = content)
+            elevation =
+                FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    focusedElevation = 0.dp,
+                    hoveredElevation = 0.dp,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -176,16 +271,31 @@ fun LiquidGlassExtendedFloatingActionButton(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit,
 ) {
-    LiquidGlassSurface(modifier, RoundedCornerShape(16.dp), PaddingValues(0.dp)) {
-        ExtendedFloatingActionButton(onClick, containerColor = Color.Transparent,
+    LiquidGlassSurface(
+        modifier,
+        RoundedCornerShape(16.dp),
+        PaddingValues(0.dp),
+    ) {
+        ExtendedFloatingActionButton(
+            onClick,
+            containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp,
-                pressedElevation = 0.dp, focusedElevation = 0.dp, hoveredElevation = 0.dp),
-            content = content)
+            elevation =
+                FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    focusedElevation = 0.dp,
+                    hoveredElevation = 0.dp,
+                ),
+            content = content,
+        )
     }
 }
 
-/** Optional click uses the native Card overload; no second overlapping click target is installed. */
+/**
+ * Optional click uses the native Card overload; no second overlapping click
+ * target is installed.
+ */
 @Composable
 fun LiquidGlassCard(
     modifier: Modifier = Modifier,
@@ -196,20 +306,46 @@ fun LiquidGlassCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
-        val colors = CardDefaults.cardColors(containerColor = Color.Transparent,
-            disabledContainerColor = Color.Transparent)
-        val elevation = CardDefaults.cardElevation(defaultElevation = 0.dp, pressedElevation = 0.dp,
-            focusedElevation = 0.dp, hoveredElevation = 0.dp, draggedElevation = 0.dp, disabledElevation = 0.dp)
+        val colors =
+            CardDefaults.cardColors(
+                containerColor = Color.Transparent,
+                disabledContainerColor = Color.Transparent,
+            )
+        val elevation =
+            CardDefaults.cardElevation(
+                defaultElevation = 0.dp,
+                pressedElevation = 0.dp,
+                focusedElevation = 0.dp,
+                hoveredElevation = 0.dp,
+                draggedElevation = 0.dp,
+                disabledElevation = 0.dp,
+            )
         if (onClick == null) {
-            Card(shape = shape, colors = colors, elevation = elevation, border = border, content = content)
+            Card(
+                shape = shape,
+                colors = colors,
+                elevation = elevation,
+                border = border,
+                content = content,
+            )
         } else {
-            Card(onClick = onClick, enabled = enabled, shape = shape, colors = colors,
-                elevation = elevation, border = border, content = content)
+            Card(
+                onClick = onClick,
+                enabled = enabled,
+                shape = shape,
+                colors = colors,
+                elevation = elevation,
+                border = border,
+                content = content,
+            )
         }
     }
 }
 
-/** Elevated and outlined variants keep glass rather than adding an opaque Material card fill. */
+/**
+ * Elevated and outlined variants keep glass rather than adding an opaque
+ * Material card fill.
+ */
 @Composable
 fun LiquidGlassElevatedCard(
     modifier: Modifier = Modifier,
@@ -224,5 +360,11 @@ fun LiquidGlassOutlinedCard(
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
-) = LiquidGlassCard(modifier, onClick, enabled,
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), content = content)
+) =
+    LiquidGlassCard(
+        modifier,
+        onClick,
+        enabled,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        content = content,
+    )

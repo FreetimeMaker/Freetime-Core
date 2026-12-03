@@ -45,9 +45,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Slot-label overload; the existing String-label overload is unchanged. State and IME actions are
- * caller-owned. Only container fills become transparent; Material indicators, error and disabled
- * foregrounds stay visible. [modifier] belongs to the glass, [controlModifier] to the native field.
+ * Slot-label overload; the existing String-label overload is unchanged. State
+ * and IME actions are caller-owned. Only container fills become transparent;
+ * Material indicators, error and disabled foregrounds stay visible. [modifier]
+ * belongs to the glass, [controlModifier] to the native field.
  */
 @Composable
 fun LiquidGlassTextField(
@@ -77,19 +78,37 @@ fun LiquidGlassTextField(
 ) {
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
         TextField(
-            value = value, onValueChange = onValueChange, modifier = controlModifier,
-            enabled = enabled, readOnly = readOnly, textStyle = textStyle, label = label,
-            placeholder = placeholder, leadingIcon = leadingIcon, trailingIcon = trailingIcon,
-            prefix = prefix, suffix = suffix, supportingText = supportingText, isError = isError,
-            visualTransformation = visualTransformation, keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions, singleLine = singleLine, maxLines = maxLines,
-            minLines = minLines, interactionSource = interactionSource, shape = shape,
+            value = value,
+            onValueChange = onValueChange,
+            modifier = controlModifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            label = label,
+            placeholder = placeholder,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            prefix = prefix,
+            suffix = suffix,
+            supportingText = supportingText,
+            isError = isError,
+            visualTransformation = visualTransformation,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            singleLine = singleLine,
+            maxLines = maxLines,
+            minLines = minLines,
+            interactionSource = interactionSource,
+            shape = shape,
             colors = transparentInputContainers(TextFieldDefaults.colors()),
         )
     }
 }
 
-/** Native outlined field: its outline, including focus/error paint and label cutout, is retained. */
+/**
+ * Native outlined field: its outline, including focus/error paint and label
+ * cutout, is retained.
+ */
 @Composable
 fun LiquidGlassOutlinedTextField(
     value: String,
@@ -118,27 +137,45 @@ fun LiquidGlassOutlinedTextField(
 ) {
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
         OutlinedTextField(
-            value = value, onValueChange = onValueChange, modifier = controlModifier,
-            enabled = enabled, readOnly = readOnly, textStyle = textStyle, label = label,
-            placeholder = placeholder, leadingIcon = leadingIcon, trailingIcon = trailingIcon,
-            prefix = prefix, suffix = suffix, supportingText = supportingText, isError = isError,
-            visualTransformation = visualTransformation, keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions, singleLine = singleLine, maxLines = maxLines,
-            minLines = minLines, interactionSource = interactionSource, shape = shape,
-            colors = transparentInputContainers(OutlinedTextFieldDefaults.colors()),
+            value = value,
+            onValueChange = onValueChange,
+            modifier = controlModifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            label = label,
+            placeholder = placeholder,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            prefix = prefix,
+            suffix = suffix,
+            supportingText = supportingText,
+            isError = isError,
+            visualTransformation = visualTransformation,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            singleLine = singleLine,
+            maxLines = maxLines,
+            minLines = minLines,
+            interactionSource = interactionSource,
+            shape = shape,
+            colors =
+                transparentInputContainers(OutlinedTextFieldDefaults.colors()),
         )
     }
 }
 
 /**
- * Native in-composition expanding SearchBar, not a text-field imitation or a dialog. The caller
- * owns [state] and [expanded], handles [onExpandedChange], and decides whether [onSearch] collapses
- * results. Material owns focus, IME Search, back handling and expansion animation. Leave room in
- * the parent for expansion; glass cannot escape parent constraints or sample another window.
+ * Native in-composition expanding SearchBar, not a text-field imitation or a
+ * dialog. The caller owns [state] and [expanded], handles [onExpandedChange],
+ * and decides whether [onSearch] collapses results. Material owns focus, IME
+ * Search, back handling and expansion animation. Leave room in the parent for
+ * expansion; glass cannot escape parent constraints or sample another window.
  *
- * Uses the compatibility expanded API deliberately: it keeps results in this window. Its native
- * state-based InputField supports [readOnly] but has no isError or custom keyboard-actions/options
- * parameters. Use the general text-field wrappers when those controls are needed.
+ * Uses the compatibility expanded API deliberately: it keeps results in this
+ * window. Its native state-based InputField supports [readOnly] but has no
+ * isError or custom keyboard-actions/options parameters. Use the general
+ * text-field wrappers when those controls are needed.
  */
 @Composable
 fun LiquidGlassSearchBar(
@@ -158,33 +195,50 @@ fun LiquidGlassSearchBar(
     windowInsets: WindowInsets = SearchBarDefaults.windowInsets,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = if (expanded) RectangleShape else SearchBarDefaults.inputFieldShape
-    val inputColors = transparentInputContainers(SearchBarDefaults.inputFieldColors())
+    val shape =
+        if (expanded) RectangleShape else SearchBarDefaults.inputFieldShape
+    val inputColors =
+        transparentInputContainers(SearchBarDefaults.inputFieldColors())
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
         SearchBar(
             inputField = {
                 SearchBarDefaults.InputField(
-                    state = state, onSearch = onSearch, expanded = expanded,
-                    onExpandedChange = onExpandedChange, modifier = inputModifier,
-                    enabled = enabled, readOnly = readOnly, placeholder = placeholder,
-                    leadingIcon = leadingIcon, trailingIcon = trailingIcon,
-                    interactionSource = interactionSource, colors = inputColors,
+                    state = state,
+                    onSearch = onSearch,
+                    expanded = expanded,
+                    onExpandedChange = onExpandedChange,
+                    modifier = inputModifier,
+                    enabled = enabled,
+                    readOnly = readOnly,
+                    placeholder = placeholder,
+                    leadingIcon = leadingIcon,
+                    trailingIcon = trailingIcon,
+                    interactionSource = interactionSource,
+                    colors = inputColors,
                 )
             },
-            expanded = expanded, onExpandedChange = onExpandedChange, modifier = controlModifier,
+            expanded = expanded,
+            onExpandedChange = onExpandedChange,
+            modifier = controlModifier,
             shape = shape,
-            colors = SearchBarDefaults.colors(containerColor = Color.Transparent,
-                inputFieldColors = inputColors),
-            tonalElevation = 0.dp, shadowElevation = 0.dp, windowInsets = windowInsets,
+            colors =
+                SearchBarDefaults.colors(
+                    containerColor = Color.Transparent,
+                    inputFieldColors = inputColors,
+                ),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
+            windowInsets = windowInsets,
             content = content,
         )
     }
 }
 
 /**
- * Native docked results panel in the same composition. State/expansion are caller-owned, and
- * [onSearch] does not implicitly collapse it. The same native InputField API limits as
- * [LiquidGlassSearchBar] apply. Parent constraints must accommodate the expanded results panel.
+ * Native docked results panel in the same composition. State/expansion are
+ * caller-owned, and [onSearch] does not implicitly collapse it. The same native
+ * InputField API limits as [LiquidGlassSearchBar] apply. Parent constraints
+ * must accommodate the expanded results panel.
  */
 @Composable
 fun LiquidGlassDockedSearchBar(
@@ -204,28 +258,46 @@ fun LiquidGlassDockedSearchBar(
     shape: Shape = SearchBarDefaults.dockedShape,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val inputColors = transparentInputContainers(SearchBarDefaults.inputFieldColors())
+    val inputColors =
+        transparentInputContainers(SearchBarDefaults.inputFieldColors())
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
         DockedSearchBar(
             inputField = {
                 SearchBarDefaults.InputField(
-                    state = state, onSearch = onSearch, expanded = expanded,
-                    onExpandedChange = onExpandedChange, modifier = inputModifier,
-                    enabled = enabled, readOnly = readOnly, placeholder = placeholder,
-                    leadingIcon = leadingIcon, trailingIcon = trailingIcon,
-                    interactionSource = interactionSource, colors = inputColors,
+                    state = state,
+                    onSearch = onSearch,
+                    expanded = expanded,
+                    onExpandedChange = onExpandedChange,
+                    modifier = inputModifier,
+                    enabled = enabled,
+                    readOnly = readOnly,
+                    placeholder = placeholder,
+                    leadingIcon = leadingIcon,
+                    trailingIcon = trailingIcon,
+                    interactionSource = interactionSource,
+                    colors = inputColors,
                 )
             },
-            expanded = expanded, onExpandedChange = onExpandedChange, modifier = controlModifier,
+            expanded = expanded,
+            onExpandedChange = onExpandedChange,
+            modifier = controlModifier,
             shape = shape,
-            colors = SearchBarDefaults.colors(containerColor = Color.Transparent,
-                inputFieldColors = inputColors),
-            tonalElevation = 0.dp, shadowElevation = 0.dp, content = content,
+            colors =
+                SearchBarDefaults.colors(
+                    containerColor = Color.Transparent,
+                    inputFieldColors = inputColors,
+                ),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
+            content = content,
         )
     }
 }
 
-/** Native non-interactive ListItem slots and typography; add interaction on [controlModifier]. */
+/**
+ * Native non-interactive ListItem slots and typography; add interaction on
+ * [controlModifier].
+ */
 @Composable
 fun LiquidGlassListItem(
     headlineContent: @Composable () -> Unit,
@@ -239,16 +311,24 @@ fun LiquidGlassListItem(
 ) {
     LiquidGlassSurface(modifier, shape, PaddingValues(0.dp)) {
         ListItem(
-            headlineContent = headlineContent, modifier = controlModifier,
-            overlineContent = overlineContent, supportingContent = supportingContent,
-            leadingContent = leadingContent, trailingContent = trailingContent,
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            tonalElevation = 0.dp, shadowElevation = 0.dp,
+            headlineContent = headlineContent,
+            modifier = controlModifier,
+            overlineContent = overlineContent,
+            supportingContent = supportingContent,
+            leadingContent = leadingContent,
+            trailingContent = trailingContent,
+            colors =
+                ListItemDefaults.colors(containerColor = Color.Transparent),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
         )
     }
 }
 
-/** Native dot/count geometry. Callers supply accessible badge text/description as appropriate. */
+/**
+ * Native dot/count geometry. Callers supply accessible badge text/description
+ * as appropriate.
+ */
 @Composable
 fun LiquidGlassBadge(
     modifier: Modifier = Modifier,
@@ -257,12 +337,19 @@ fun LiquidGlassBadge(
     content: @Composable (RowScope.() -> Unit)? = null,
 ) {
     LiquidGlassSurface(modifier, RoundedCornerShape(50), PaddingValues(0.dp)) {
-        Badge(modifier = controlModifier, containerColor = Color.Transparent,
-            contentColor = contentColor, content = content)
+        Badge(
+            modifier = controlModifier,
+            containerColor = Color.Transparent,
+            contentColor = contentColor,
+            content = content,
+        )
     }
 }
 
-/** No enclosing clipped surface: native badge placement may extend beyond the anchor's bounds. */
+/**
+ * No enclosing clipped surface: native badge placement may extend beyond the
+ * anchor's bounds.
+ */
 @Composable
 fun LiquidGlassBadgedBox(
     badge: @Composable BoxScope.() -> Unit,
@@ -272,7 +359,10 @@ fun LiquidGlassBadgedBox(
     BadgedBox(badge = badge, modifier = modifier, content = content)
 }
 
-/** Zero-padding rectangular glass strip with a real visible native divider; default height is 1dp. */
+/**
+ * Zero-padding rectangular glass strip with a real visible native divider;
+ * default height is 1dp.
+ */
 @Composable
 fun LiquidGlassHorizontalDivider(
     modifier: Modifier = Modifier,
@@ -284,7 +374,10 @@ fun LiquidGlassHorizontalDivider(
     }
 }
 
-/** Default width is 1dp. Constrain height in [modifier] (or use a parent with intrinsic height). */
+/**
+ * Default width is 1dp. Constrain height in [modifier] (or use a parent with
+ * intrinsic height).
+ */
 @Composable
 fun LiquidGlassVerticalDivider(
     modifier: Modifier = Modifier,
@@ -297,9 +390,11 @@ fun LiquidGlassVerticalDivider(
 }
 
 /**
- * Native time editor with caller-owned [state], using Material time input colors. The selected AM/PM fill and foregrounds remain Material; the
- * unselected period fill and field containers are transparent. Native TimeInput exposes no enabled,
- * readOnly, isError or keyboard configuration parameters; this wrapper does not simulate them.
+ * Native time editor with caller-owned [state], using Material time input
+ * colors. The selected AM/PM fill and foregrounds remain Material; the
+ * unselected period fill and field containers are transparent. Native TimeInput
+ * exposes no enabled, readOnly, isError or keyboard configuration parameters;
+ * this wrapper does not simulate them.
  */
 @Composable
 fun LiquidGlassTimeInput(
@@ -311,19 +406,27 @@ fun LiquidGlassTimeInput(
 ) {
     LiquidGlassSurface(modifier, shape, contentPadding) {
         TimeInput(
-            state = state, modifier = controlModifier,
-            colors = TimeInputDefaults.colors(
-                containerColor = Color.Transparent,
-                periodSelectorContainerColor = Color.Transparent,
-                timeTextFieldColors = transparentInputContainers(TimeInputDefaults.colors().timeTextFieldColors),
-            ),
+            state = state,
+            modifier = controlModifier,
+            colors =
+                TimeInputDefaults.colors(
+                    containerColor = Color.Transparent,
+                    periodSelectorContainerColor = Color.Transparent,
+                    timeTextFieldColors =
+                        transparentInputContainers(
+                            TimeInputDefaults.colors().timeTextFieldColors,
+                        ),
+                ),
         )
     }
 }
 
-private fun transparentInputContainers(colors: TextFieldColors): TextFieldColors = colors.copy(
-    focusedContainerColor = Color.Transparent,
-    unfocusedContainerColor = Color.Transparent,
-    disabledContainerColor = Color.Transparent,
-    errorContainerColor = Color.Transparent,
-)
+private fun transparentInputContainers(
+    colors: TextFieldColors,
+): TextFieldColors =
+    colors.copy(
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent,
+        disabledContainerColor = Color.Transparent,
+        errorContainerColor = Color.Transparent,
+    )

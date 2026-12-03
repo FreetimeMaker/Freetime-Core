@@ -20,12 +20,12 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
@@ -48,11 +48,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -79,15 +79,15 @@ import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
+import kotlin.coroutines.coroutineContext
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.math.sign
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
-import kotlin.math.roundToInt
-import kotlin.math.sign
-import kotlin.coroutines.coroutineContext
 
 private val LocalFloatingBottomNavigationBackdrop =
     staticCompositionLocalOf<LayerBackdrop?> { null }
@@ -108,8 +108,8 @@ data class FloatingBottomNavigationItem(
 /**
  * Backdrop host for the floating bottom navigation.
  *
- * Normal content remains Material 3 Expressive. Only [FloatingBottomNavigationBar]
- * reads the recorded backdrop.
+ * Normal content remains Material 3 Expressive. Only
+ * [FloatingBottomNavigationBar] reads the recorded backdrop.
  */
 @Composable
 fun FloatingBottomNavigationGlassRoot(
@@ -120,13 +120,15 @@ fun FloatingBottomNavigationGlassRoot(
 ) {
     val backdrop = rememberLayerBackdrop()
 
-    CompositionLocalProvider(LocalFloatingBottomNavigationBackdrop provides backdrop) {
+    CompositionLocalProvider(
+        LocalFloatingBottomNavigationBackdrop provides backdrop,
+    ) {
         Box(modifier.fillMaxSize()) {
             Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .background(backgroundColor)
-                    .layerBackdrop(backdrop),
+                modifier =
+                    Modifier.matchParentSize()
+                        .background(backgroundColor)
+                        .layerBackdrop(backdrop),
                 content = source,
             )
             Box(
@@ -138,9 +140,9 @@ fun FloatingBottomNavigationGlassRoot(
 }
 
 /**
- * Floating Liquid Glass navigation styled after SimpMusic's current Android bar:
- * 64dp capsule, 56dp sliding frosted indicator, up-to-96dp tabs, a 6dp inset,
- * and a separate 56dp circular search action with a 12dp gap.
+ * Floating Liquid Glass navigation styled after SimpMusic's current Android
+ * bar: 64dp capsule, 56dp sliding frosted indicator, up-to-96dp tabs, a 6dp
+ * inset, and a separate 56dp circular search action with a 12dp gap.
  */
 @Composable
 fun FloatingBottomNavigationBar(
@@ -155,7 +157,8 @@ fun FloatingBottomNavigationBar(
     if (items.isEmpty()) return
 
     val backdrop = LocalFloatingBottomNavigationBackdrop.current
-    val glassEnabled = LocalFloatingBottomNavigationGlassEnabled.current && backdrop != null
+    val glassEnabled =
+        LocalFloatingBottomNavigationGlassEnabled.current && backdrop != null
     val isDark = LocalIsDarkTheme.current
     val layer = rememberGraphicsLayer()
     val barPress = rememberNavigationGlassPress()
@@ -168,23 +171,34 @@ fun FloatingBottomNavigationBar(
         while (isActive) {
             var average = luminance.value
             try {
-                average = withContext(Dispatchers.Default) {
-                    val image = layer.toImageBitmap()
-                    if (image.width <= 0 || image.height <= 0) {
-                        return@withContext average
+                average =
+                    withContext(Dispatchers.Default) {
+                        val image = layer.toImageBitmap()
+                        if (image.width <= 0 || image.height <= 0) {
+                            return@withContext average
+                        }
+                        val pixels = image.toPixelMap()
+                        var sum = 0.0
+                        repeat(25) { index ->
+                            val x =
+                                ((index % 5 + 0.5f) * image.width / 5)
+                                    .toInt()
+                                    .coerceAtMost(image.width - 1)
+                            val y =
+                                ((index / 5 + 0.5f) * image.height / 5)
+                                    .toInt()
+                                    .coerceAtMost(image.height - 1)
+                            val color = pixels[x, y]
+                            sum +=
+                                0.2126 * color.red +
+                                    0.7152 * color.green +
+                                    0.0722 * color.blue
+                        }
+                        (sum / 25.0).toFloat().coerceIn(0.3f, 0.8f)
                     }
-                    val pixels = image.toPixelMap()
-                    var sum = 0.0
-                    repeat(25) { index ->
-                        val x = ((index % 5 + 0.5f) * image.width / 5).toInt().coerceAtMost(image.width - 1)
-                        val y = ((index / 5 + 0.5f) * image.height / 5).toInt().coerceAtMost(image.height - 1)
-                        val color = pixels[x, y]
-                        sum += 0.2126 * color.red + 0.7152 * color.green + 0.0722 * color.blue
-                    }
-                    (sum / 25.0).toFloat().coerceIn(0.3f, 0.8f)
-                }
             } catch (_: Throwable) {
-                // Keep the previous value if the graphics layer has not produced a frame yet.
+                // Keep the previous value if the graphics layer has not
+                // produced a frame yet.
             }
             luminance.animateTo(average, tween(500))
             delay(1_000L)
@@ -192,18 +206,17 @@ fun FloatingBottomNavigationBar(
     }
 
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(WindowInsets.navigationBars.asPaddingValues())
-            .padding(bottom = 8.dp)
-            .imePadding(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(WindowInsets.navigationBars.asPaddingValues())
+                .padding(bottom = 8.dp)
+                .imePadding(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
@@ -254,18 +267,22 @@ private fun FloatingNavigationCapsule(
 ) {
     val density = LocalDensity.current
     val count = items.size
-    val tabWidth = ((availableWidth - NavigationInset * 2) / count).coerceAtMost(NavigationTabWidth)
+    val tabWidth =
+        ((availableWidth - NavigationInset * 2) / count).coerceAtMost(
+            NavigationTabWidth,
+        )
     val tabWidthPx = with(density) { tabWidth.toPx() }
     val insetPx = with(density) { NavigationInset.toPx() }
     val dragThresholdPx = with(density) { 8.dp.toPx() }
     val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val scope = rememberCoroutineScope()
-    val motion = remember(count) {
-        NavigationIndicatorMotion(
-            initialIndex = selectedItemIndex.coerceIn(0, count - 1),
-            maxIndex = count - 1,
-        )
-    }
+    val motion =
+        remember(count) {
+            NavigationIndicatorMotion(
+                initialIndex = selectedItemIndex.coerceIn(0, count - 1),
+                maxIndex = count - 1,
+            )
+        }
 
     LaunchedEffect(selectedItemIndex, count) {
         if (selectedItemIndex in 0 until count) {
@@ -274,135 +291,155 @@ private fun FloatingNavigationCapsule(
     }
 
     Box(
-        modifier = Modifier
-            .height(NavigationBarHeight)
-            .width(tabWidth * count + NavigationInset * 2)
-            .pointerInput(press) { observeNavigationPress(press) },
+        modifier =
+            Modifier.height(NavigationBarHeight)
+                .width(tabWidth * count + NavigationInset * 2)
+                .pointerInput(press) { observeNavigationPress(press) },
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(
-            modifier = Modifier
-                .matchParentSize()
-                .navigationGlass(
-                    enabled = glassEnabled,
-                    isDark = isDark,
-                    backdrop = backdrop,
-                    layer = layer,
-                    luminance = luminance,
-                    shape = NavigationCapsuleShape,
-                    press = press,
-                ),
+            modifier =
+                Modifier.matchParentSize()
+                    .navigationGlass(
+                        enabled = glassEnabled,
+                        isDark = isDark,
+                        backdrop = backdrop,
+                        layer = layer,
+                        luminance = luminance,
+                        shape = NavigationCapsuleShape,
+                        press = press,
+                    ),
         )
 
         val indicatorPress = motion.pressProgress
         val indicatorVelocity = motion.velocity
 
         Box(
-            modifier = Modifier
-                .width(tabWidth)
-                .height(NavigationIndicatorHeight)
-                .graphicsLayer {
-                    // An invalid tab index leaves selection to the separate search button.
-                                        alpha = if (selectedItemIndex in items.indices) 1f else 0f
-                                        val value = if (ltr) motion.position else (count - 1) - motion.position
-                    translationX = value * tabWidthPx + insetPx
+            modifier =
+                Modifier.width(tabWidth)
+                    .height(NavigationIndicatorHeight)
+                    .graphicsLayer {
+                        // An invalid tab index leaves selection to the separate
+                        // search button.
+                        alpha =
+                            if (selectedItemIndex in items.indices) 1f else 0f
+                        val value =
+                            if (ltr) motion.position
+                            else (count - 1) - motion.position
+                        translationX = value * tabWidthPx + insetPx
 
-                    val velocityWarp = (indicatorVelocity / 10f).coerceIn(-0.2f, 0.2f)
-                    scaleX = motion.scale / (1f - velocityWarp * 0.75f)
-                    scaleY = motion.scale * (1f - velocityWarp * 0.25f)
+                        val velocityWarp =
+                            (indicatorVelocity / 10f).coerceIn(-0.2f, 0.2f)
+                        scaleX = motion.scale / (1f - velocityWarp * 0.75f)
+                        scaleY = motion.scale * (1f - velocityWarp * 0.25f)
 
-                    // Keep the composited selection layer capsule-shaped while it
-                    // scales and stretches. Without this, Android can expose the
-                    // rectangular offscreen layer as a grey square.
-                    shape = NavigationCapsuleShape
-                    clip = true
-                }
-                .selectionGlass(
-                    enabled = glassEnabled,
-                    isDark = isDark,
-                    backdrop = backdrop,
-                    luminance = luminance,
-                    pressProgress = indicatorPress,
-                ),
+                        // Keep the composited selection layer capsule-shaped
+                        // while it
+                        // scales and stretches. Without this, Android can
+                        // expose the
+                        // rectangular offscreen layer as a grey square.
+                        shape = NavigationCapsuleShape
+                        clip = true
+                    }
+                    .selectionGlass(
+                        enabled = glassEnabled,
+                        isDark = isDark,
+                        backdrop = backdrop,
+                        luminance = luminance,
+                        pressProgress = indicatorPress,
+                    ),
         )
 
         Row(
-            modifier = Modifier
-                .matchParentSize()
-                .padding(horizontal = NavigationInset)
-                .pointerInput(motion, tabWidthPx, ltr) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        motion.press(scope)
+            modifier =
+                Modifier.matchParentSize()
+                    .padding(horizontal = NavigationInset)
+                    .pointerInput(motion, tabWidthPx, ltr) {
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            motion.press(scope)
 
-                        var pointer = down.id
-                        var previous = down.position
-                        var totalDrag = 0f
-                        var dragging = false
+                            var pointer = down.id
+                            var previous = down.position
+                            var totalDrag = 0f
+                            var dragging = false
 
-                        while (true) {
-                            val event = awaitPointerEvent()
-                            val change = event.changes.fastFirstOrNull { it.id == pointer } ?: break
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change =
+                                    event.changes.fastFirstOrNull {
+                                        it.id == pointer
+                                    } ?: break
 
-                            if (!change.pressed) {
-                                if (dragging) {
-                                    val target = motion.nearestIndex()
-                                    motion.release(scope, target)
-                                    onItemSelected(target)
-                                } else {
-                                    motion.release(scope, motion.nearestIndex())
+                                if (!change.pressed) {
+                                    if (dragging) {
+                                        val target = motion.nearestIndex()
+                                        motion.release(scope, target)
+                                        onItemSelected(target)
+                                    } else {
+                                        motion.release(
+                                            scope,
+                                            motion.nearestIndex(),
+                                        )
+                                    }
+                                    break
                                 }
-                                break
-                            }
 
-                            val delta = change.position.x - previous.x
-                            previous = change.position
-                            totalDrag += delta
+                                val delta = change.position.x - previous.x
+                                previous = change.position
+                                totalDrag += delta
 
-                            if (!dragging && abs(totalDrag) >= dragThresholdPx) {
-                                dragging = true
-                            }
+                                if (
+                                    !dragging &&
+                                        abs(totalDrag) >= dragThresholdPx
+                                ) {
+                                    dragging = true
+                                }
 
-                            if (dragging && delta != 0f) {
-                                change.consume()
-                                motion.dragBy(
-                                    scope = scope,
-                                    deltaPx = delta,
-                                    tabWidthPx = tabWidthPx,
-                                    direction = if (ltr) 1f else -1f,
-                                )
+                                if (dragging && delta != 0f) {
+                                    change.consume()
+                                    motion.dragBy(
+                                        scope = scope,
+                                        deltaPx = delta,
+                                        tabWidthPx = tabWidthPx,
+                                        direction = if (ltr) 1f else -1f,
+                                    )
+                                }
+                                pointer = change.id
                             }
-                            pointer = change.id
                         }
-                    }
-                },
+                    },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             items.forEachIndexed { index, item ->
                 val selected = index == selectedItemIndex
-                val contentColor = if (selected) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                }
+                val contentColor =
+                    if (selected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    }
 
                 Column(
-                    modifier = Modifier
-                        .width(tabWidth)
-                        .fillMaxHeight()
-                        .clip(NavigationCapsuleShape)
-                        .clickable(
-                            interactionSource = null,
-                            indication = null,
-                            role = Role.Tab,
-                        ) {
-                            motion.animateTo(scope, index)
-                            onItemSelected(index)
-                        },
-                    verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                    modifier =
+                        Modifier.width(tabWidth)
+                            .fillMaxHeight()
+                            .clip(NavigationCapsuleShape)
+                            .clickable(
+                                interactionSource = null,
+                                indication = null,
+                                role = Role.Tab,
+                            ) {
+                                motion.animateTo(scope, index)
+                                onItemSelected(index)
+                            },
+                    verticalArrangement =
+                        Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    CompositionLocalProvider(LocalContentColor provides contentColor) {
+                    CompositionLocalProvider(
+                        LocalContentColor provides contentColor,
+                    ) {
                         item.icon()
                         Text(
                             text = item.label,
@@ -429,27 +466,29 @@ private fun FloatingNavigationSearchButton(
     luminance: Float,
     press: NavigationGlassPress,
 ) {
-    val color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+    val color =
+        if (selected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.onSurface
 
     Box(
-        modifier = Modifier
-            .size(SearchButtonSize)
-            .navigationGlass(
-                enabled = glassEnabled,
-                isDark = isDark,
-                backdrop = backdrop,
-                layer = layer,
-                luminance = luminance,
-                shape = CircleShape,
-                press = press,
-            )
-            .pointerInput(press) { observeNavigationPress(press) }
-            .clickable(
-                interactionSource = null,
-                indication = null,
-                role = Role.Button,
-                onClick = onClick,
-            ),
+        modifier =
+            Modifier.size(SearchButtonSize)
+                .navigationGlass(
+                    enabled = glassEnabled,
+                    isDark = isDark,
+                    backdrop = backdrop,
+                    layer = layer,
+                    luminance = luminance,
+                    shape = CircleShape,
+                    press = press,
+                )
+                .pointerInput(press) { observeNavigationPress(press) }
+                .clickable(
+                    interactionSource = null,
+                    indication = null,
+                    role = Role.Button,
+                    onClick = onClick,
+                ),
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(LocalContentColor provides color) {
@@ -470,7 +509,11 @@ private fun Modifier.navigationGlass(
 ): Modifier {
     if (!enabled || backdrop == null) {
         return clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.8f))
+            .background(
+                MaterialTheme.colorScheme.surfaceContainerHighest.copy(
+                    alpha = 0.8f,
+                ),
+            )
     }
 
     val progress = press.progress
@@ -505,23 +548,28 @@ private fun Modifier.navigationGlass(
             layer.record { drawBackdropContent() }
         },
         onDrawSurface = {
-            val scrim = lerp(
-                0.12f,
-                0.50f,
-                ((luminance - 0.3f) / 0.5f).coerceIn(0f, 1f),
+            val scrim =
+                lerp(
+                    0.12f,
+                    0.50f,
+                    ((luminance - 0.3f) / 0.5f).coerceIn(0f, 1f),
+                )
+            drawRect(
+                (if (isDark) Color.Black else Color.White).copy(alpha = scrim),
             )
-            drawRect((if (isDark) Color.Black else Color.White).copy(alpha = scrim))
 
             if (progress > 0f) {
                 drawRect(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            Color.White.copy(alpha = 0.18f * progress),
-                            Color.Transparent,
+                    brush =
+                        Brush.radialGradient(
+                            colors =
+                                listOf(
+                                    Color.White.copy(alpha = 0.18f * progress),
+                                    Color.Transparent,
+                                ),
+                            center = press.position,
+                            radius = size.minDimension * 1.2f,
                         ),
-                        center = press.position,
-                        radius = size.minDimension * 1.2f,
-                    ),
                     blendMode = BlendMode.Plus,
                 )
             }
@@ -544,52 +592,56 @@ private fun Modifier.selectionGlass(
 ): Modifier {
     if (!enabled || backdrop == null) {
         return clip(NavigationCapsuleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f))
+            .background(
+                MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f),
+            )
     }
 
     return clip(NavigationCapsuleShape)
         .drawBackdrop(
-        backdrop = backdrop,
-        shape = { NavigationCapsuleShape },
-        effects = {
-            val normalized = (luminance * 2f - 1f).let { sign(it) * it * it }
-            vibrancy()
-            colorControls(
-                brightness = 0.05f,
-                contrast = 1f,
-                saturation = 1.5f,
-            )
-            blur(
-                (if (normalized > 0f) {
-                    lerp(8.dp.toPx(), 16.dp.toPx(), normalized)
-                } else {
-                    lerp(8.dp.toPx(), 2.dp.toPx(), -normalized)
-                }) + 20.dp.toPx(),
-            )
-            lens(
-                10.dp.toPx() * pressProgress,
-                14.dp.toPx() * pressProgress,
-                chromaticAberration = true,
-            )
-        },
-        highlight = { Highlight.Default.copy(alpha = 0.6f) },
-        shadow = { Shadow(radius = 4.dp, alpha = 0.4f) },
-        innerShadow = {
-            InnerShadow(
-                radius = 8.dp * pressProgress,
-                alpha = pressProgress,
-            )
-        },
-        onDrawSurface = {
-            val normalized = ((luminance - 0.3f) / 0.5f).coerceIn(0f, 1f)
-            val alpha = if (isDark) {
-                lerp(0.22f, 0.55f, normalized)
-            } else {
-                lerp(0.06f, 0.14f, normalized)
-            }
-            drawRect(Color.Black.copy(alpha = alpha))
-        },
-    )
+            backdrop = backdrop,
+            shape = { NavigationCapsuleShape },
+            effects = {
+                val normalized =
+                    (luminance * 2f - 1f).let { sign(it) * it * it }
+                vibrancy()
+                colorControls(
+                    brightness = 0.05f,
+                    contrast = 1f,
+                    saturation = 1.5f,
+                )
+                blur(
+                    (if (normalized > 0f) {
+                        lerp(8.dp.toPx(), 16.dp.toPx(), normalized)
+                    } else {
+                        lerp(8.dp.toPx(), 2.dp.toPx(), -normalized)
+                    }) + 20.dp.toPx(),
+                )
+                lens(
+                    10.dp.toPx() * pressProgress,
+                    14.dp.toPx() * pressProgress,
+                    chromaticAberration = true,
+                )
+            },
+            highlight = { Highlight.Default.copy(alpha = 0.6f) },
+            shadow = { Shadow(radius = 4.dp, alpha = 0.4f) },
+            innerShadow = {
+                InnerShadow(
+                    radius = 8.dp * pressProgress,
+                    alpha = pressProgress,
+                )
+            },
+            onDrawSurface = {
+                val normalized = ((luminance - 0.3f) / 0.5f).coerceIn(0f, 1f)
+                val alpha =
+                    if (isDark) {
+                        lerp(0.22f, 0.55f, normalized)
+                    } else {
+                        lerp(0.06f, 0.14f, normalized)
+                    }
+                drawRect(Color.Black.copy(alpha = alpha))
+            },
+        )
 }
 
 private class NavigationGlassPress {
@@ -605,11 +657,12 @@ private class NavigationGlassPress {
         scope.launch {
             animation.animateTo(
                 targetValue = 1f,
-                animationSpec = spring(
-                    dampingRatio = 0.5f,
-                    stiffness = 300f,
-                    visibilityThreshold = 0.001f,
-                ),
+                animationSpec =
+                    spring(
+                        dampingRatio = 0.5f,
+                        stiffness = 300f,
+                        visibilityThreshold = 0.001f,
+                    ),
             )
         }
     }
@@ -622,44 +675,55 @@ private class NavigationGlassPress {
         scope.launch {
             animation.animateTo(
                 targetValue = 0f,
-                animationSpec = spring(
-                    dampingRatio = 0.5f,
-                    stiffness = 300f,
-                    visibilityThreshold = 0.001f,
-                ),
+                animationSpec =
+                    spring(
+                        dampingRatio = 0.5f,
+                        stiffness = 300f,
+                        visibilityThreshold = 0.001f,
+                    ),
             )
         }
     }
 }
 
 @Composable
-private fun rememberNavigationGlassPress(): NavigationGlassPress =
-    remember { NavigationGlassPress() }
+private fun rememberNavigationGlassPress(): NavigationGlassPress = remember {
+    NavigationGlassPress()
+}
 
 private suspend fun PointerInputScope.observeNavigationPress(
     press: NavigationGlassPress,
 ) {
     val scope = kotlinx.coroutines.CoroutineScope(coroutineContext)
     awaitEachGesture {
-        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        awaitFirstDown(
+            requireUnconsumed = false,
+            pass = PointerEventPass.Initial,
+        )
         val down = awaitFirstDown(requireUnconsumed = false)
         press.down(scope, down.position)
         press.move(down.position)
 
-        val up = dragNavigationPointer(down.id) { change ->
-            press.move(change.position)
-        }
+        val up =
+            dragNavigationPointer(down.id) { change ->
+                press.move(change.position)
+            }
 
         press.up(scope)
         if (up != null) press.move(up.position)
     }
 }
 
-private suspend inline fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.dragNavigationPointer(
+private suspend inline fun androidx.compose.ui.input.pointer.AwaitPointerEventScope
+    .dragNavigationPointer(
     pointerId: PointerId,
     onMove: (PointerInputChange) -> Unit,
 ): PointerInputChange? {
-    if (currentEvent.changes.fastFirstOrNull { it.id == pointerId }?.pressed != true) return null
+    if (
+        currentEvent.changes.fastFirstOrNull { it.id == pointerId }?.pressed !=
+            true
+    )
+        return null
 
     var pointer = pointerId
     while (true) {
@@ -671,13 +735,15 @@ private suspend inline fun androidx.compose.ui.input.pointer.AwaitPointerEventSc
     }
 }
 
-private suspend inline fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.awaitNavigationDragOrUp(
+private suspend inline fun androidx.compose.ui.input.pointer.AwaitPointerEventScope
+    .awaitNavigationDragOrUp(
     pointerId: PointerId,
 ): PointerInputChange? {
     var pointer = pointerId
     while (true) {
         val event = awaitPointerEvent()
-        val change = event.changes.fastFirstOrNull { it.id == pointer } ?: return null
+        val change =
+            event.changes.fastFirstOrNull { it.id == pointer } ?: return null
         if (change.changedToUpIgnoreConsumed()) {
             val other = event.changes.fastFirstOrNull { it.pressed }
             if (other == null) return change
@@ -717,8 +783,11 @@ private class NavigationIndicatorMotion(
         if (tabWidthPx <= 0f) return
         val deltaTabs = deltaPx / tabWidthPx * direction
         velocity = deltaTabs * 10f
-        val target = (positionAnimation.value + deltaTabs)
-            .coerceIn(0f, maxIndex.toFloat())
+        val target =
+            (positionAnimation.value + deltaTabs).coerceIn(
+                0f,
+                maxIndex.toFloat(),
+            )
         scope.launch {
             positionAnimation.snapTo(target)
         }
@@ -730,11 +799,12 @@ private class NavigationIndicatorMotion(
     suspend fun animateTo(index: Int) {
         positionAnimation.animateTo(
             targetValue = index.coerceIn(0, maxIndex).toFloat(),
-            animationSpec = spring(
-                dampingRatio = 1f,
-                stiffness = Spring.StiffnessHigh,
-                visibilityThreshold = 0.001f,
-            ),
+            animationSpec =
+                spring(
+                    dampingRatio = 1f,
+                    stiffness = Spring.StiffnessHigh,
+                    visibilityThreshold = 0.001f,
+                ),
         )
         velocity = 0f
     }

@@ -1,4 +1,7 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
 
 package com.freetime.design
 
@@ -34,7 +37,9 @@ val LocalIsDarkTheme = staticCompositionLocalOf { true }
  *
  * No other Material 3 Expressive surface reads this value.
  */
-val LocalFloatingBottomNavigationGlassEnabled = staticCompositionLocalOf { true }
+val LocalFloatingBottomNavigationGlassEnabled = staticCompositionLocalOf {
+    true
+}
 
 @Composable
 fun rememberDarkTheme(
@@ -45,9 +50,10 @@ fun rememberDarkTheme(
     val systemDark = isSystemInDarkTheme()
     val safeLightHour = lightHour.coerceIn(0, 23)
     val safeDarkHour = darkHour.coerceIn(0, 23)
-    var currentHour by remember(themeMode, safeLightHour, safeDarkHour) {
-        mutableIntStateOf(platformCurrentHour())
-    }
+    var currentHour by
+        remember(themeMode, safeLightHour, safeDarkHour) {
+            mutableIntStateOf(platformCurrentHour())
+        }
 
     LaunchedEffect(themeMode, safeLightHour, safeDarkHour) {
         if (themeMode != ThemeMode.AUTO_TIME) return@LaunchedEffect
@@ -60,7 +66,8 @@ fun rememberDarkTheme(
     return when (themeMode) {
         ThemeMode.SYSTEM -> systemDark
         ThemeMode.LIGHT -> false
-        ThemeMode.DARK, ThemeMode.OLED -> true
+        ThemeMode.DARK,
+        ThemeMode.OLED -> true
         ThemeMode.AUTO_TIME -> {
             if (safeLightHour == safeDarkHour) {
                 systemDark
@@ -93,17 +100,19 @@ fun AppTheme(
 ) {
     val isDark = rememberDarkTheme(themeMode, lightHour, darkHour)
 
-    val baseScheme = (if (dynamicColor) platformDynamicColorScheme(isDark) else null)
-        ?: if (isDark) darkColorScheme() else lightColorScheme()
+    val baseScheme =
+        (if (dynamicColor) platformDynamicColorScheme(isDark) else null)
+            ?: if (isDark) darkColorScheme() else lightColorScheme()
 
-    val colorScheme = if (themeMode == ThemeMode.OLED) {
-        baseScheme.copy(
-            background = Color.Black,
-            surface = Color.Black,
-        )
-    } else {
-        baseScheme
-    }
+    val colorScheme =
+        if (themeMode == ThemeMode.OLED) {
+            baseScheme.copy(
+                background = Color.Black,
+                surface = Color.Black,
+            )
+        } else {
+            baseScheme
+        }
 
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
@@ -111,17 +120,24 @@ fun AppTheme(
     ) {
         CompositionLocalProvider(
             LocalIsDarkTheme provides isDark,
-            LocalFloatingBottomNavigationGlassEnabled provides floatingBottomNavigationGlassEnabled,
+            LocalFloatingBottomNavigationGlassEnabled provides
+                floatingBottomNavigationGlassEnabled,
             content = content,
         )
     }
 }
 
-/** Use this when an app owns its MaterialTheme but still wants the floating-nav glass toggle. */
+/**
+ * Use this when an app owns its MaterialTheme but still wants the floating-nav
+ * glass toggle.
+ */
 @Composable
 fun ProvideFloatingBottomNavigationGlass(
     enabled: Boolean,
     content: @Composable () -> Unit,
 ) {
-    CompositionLocalProvider(LocalFloatingBottomNavigationGlassEnabled provides enabled, content = content)
+    CompositionLocalProvider(
+        LocalFloatingBottomNavigationGlassEnabled provides enabled,
+        content = content,
+    )
 }

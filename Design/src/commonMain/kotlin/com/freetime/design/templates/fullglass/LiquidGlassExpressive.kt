@@ -1,16 +1,19 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
 
 package com.freetime.design.templates.fullglass
 
 import androidx.compose.foundation.gestures.TargetedFlingBehavior
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
@@ -47,12 +50,14 @@ import androidx.compose.ui.unit.dp
  */
 
 /**
- * Native expressive group DSL over glass. Supply the native overflow indicator using its menu
- * state; the native group handles overflow. The DSL is deliberately not a composable RowScope.
- * Items retain their own Material paint; custom items can choose transparent native colors and
- * share an interaction source with ButtonGroupScope.animateWidth for native press expansion.
- * [verticalAlignment] aligns the group in its available height; this Material version does not
- * expose per-item vertical alignment. [modifier], [shape] and [contentPadding] configure the parent.
+ * Native expressive group DSL over glass. Supply the native overflow indicator
+ * using its menu state; the native group handles overflow. The DSL is
+ * deliberately not a composable RowScope. Items retain their own Material
+ * paint; custom items can choose transparent native colors and share an
+ * interaction source with ButtonGroupScope.animateWidth for native press
+ * expansion. [verticalAlignment] aligns the group in its available height; this
+ * Material version does not expose per-item vertical alignment. [modifier],
+ * [shape] and [contentPadding] configure the parent.
  */
 @Composable
 fun LiquidGlassButtonGroup(
@@ -61,7 +66,8 @@ fun LiquidGlassButtonGroup(
     shape: Shape = RoundedCornerShape(28.dp),
     contentPadding: PaddingValues = PaddingValues(0.dp),
     expandedRatio: Float = ButtonGroupDefaults.ExpandedRatio,
-    horizontalArrangement: Arrangement.Horizontal = ButtonGroupDefaults.HorizontalArrangement,
+    horizontalArrangement: Arrangement.Horizontal =
+        ButtonGroupDefaults.HorizontalArrangement,
     verticalAlignment: Alignment.Vertical = Alignment.Top,
     content: ButtonGroupScope.() -> Unit,
 ) {
@@ -77,11 +83,12 @@ fun LiquidGlassButtonGroup(
 }
 
 /**
- * Native split layout over a glass parent. Supply real leading and trailing controls (for example
- * SplitButtonDefaults.LeadingButton/TrailingButton); they own clicks, checked state and semantics.
- * The layout has no container colors: child controls keep their own paint unless the caller
- * explicitly supplies transparent colors. This does not install another click target.
- * [modifier], [shape] and [contentPadding] configure the glass parent only.
+ * Native split layout over a glass parent. Supply real leading and trailing
+ * controls (for example SplitButtonDefaults.LeadingButton/TrailingButton); they
+ * own clicks, checked state and semantics. The layout has no container colors:
+ * child controls keep their own paint unless the caller explicitly supplies
+ * transparent colors. This does not install another click target. [modifier],
+ * [shape] and [contentPadding] configure the glass parent only.
  */
 @Composable
 fun LiquidGlassSplitButton(
@@ -102,9 +109,10 @@ fun LiquidGlassSplitButton(
 }
 
 /**
- * Native determinate wavy indicator over glass; pass null [progress] for native indeterminate
- * animation. Native indicator/track paint and accessibility semantics are retained. No gestures
- * are added. [modifier], [shape] and [contentPadding] configure the glass parent only.
+ * Native determinate wavy indicator over glass; pass null [progress] for native
+ * indeterminate animation. Native indicator/track paint and accessibility
+ * semantics are retained. No gestures are added. [modifier], [shape] and
+ * [contentPadding] configure the glass parent only.
  */
 @Composable
 fun LiquidGlassLinearWavyProgressIndicator(
@@ -119,15 +127,20 @@ fun LiquidGlassLinearWavyProgressIndicator(
         if (progress == null) {
             LinearWavyProgressIndicator(color = color, trackColor = trackColor)
         } else {
-            LinearWavyProgressIndicator(progress = progress, color = color, trackColor = trackColor)
+            LinearWavyProgressIndicator(
+                progress = progress,
+                color = color,
+                trackColor = trackColor,
+            )
         }
     }
 }
 
 /**
- * Native circular wavy indicator, retaining its own indicator/track paint and semantics.
- * Null [progress] selects the native indeterminate animation; no progress state is simulated.
- * [modifier], [shape] and [contentPadding] configure the glass parent only.
+ * Native circular wavy indicator, retaining its own indicator/track paint and
+ * semantics. Null [progress] selects the native indeterminate animation; no
+ * progress state is simulated. [modifier], [shape] and [contentPadding]
+ * configure the glass parent only.
  */
 @Composable
 fun LiquidGlassCircularWavyProgressIndicator(
@@ -140,18 +153,26 @@ fun LiquidGlassCircularWavyProgressIndicator(
 ) {
     LiquidGlassSurface(modifier, shape, contentPadding) {
         if (progress == null) {
-            CircularWavyProgressIndicator(color = color, trackColor = trackColor)
+            CircularWavyProgressIndicator(
+                color = color,
+                trackColor = trackColor,
+            )
         } else {
-            CircularWavyProgressIndicator(progress = progress, color = color, trackColor = trackColor)
+            CircularWavyProgressIndicator(
+                progress = progress,
+                color = color,
+                trackColor = trackColor,
+            )
         }
     }
 }
 
 /**
- * Native multi-browse carousel with caller-owned [state] and native item scope (including masking
- * modifiers). The carousel has no container paint; items retain whatever paint the caller supplies.
- * Give [carouselModifier] a bounded height appropriate to the items. [modifier], [shape] and
- * [contentPadding] configure the glass parent; [carouselContentPadding] configures the viewport.
+ * Native multi-browse carousel with caller-owned [state] and native item scope
+ * (including masking modifiers). The carousel has no container paint; items
+ * retain whatever paint the caller supplies. Give [carouselModifier] a bounded
+ * height appropriate to the items. [modifier], [shape] and [contentPadding]
+ * configure the glass parent; [carouselContentPadding] configures the viewport.
  */
 @Composable
 fun LiquidGlassHorizontalMultiBrowseCarousel(
@@ -162,7 +183,8 @@ fun LiquidGlassHorizontalMultiBrowseCarousel(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     carouselModifier: Modifier = Modifier,
     itemSpacing: Dp = 0.dp,
-    flingBehavior: TargetedFlingBehavior = CarouselDefaults.singleAdvanceFlingBehavior(state),
+    flingBehavior: TargetedFlingBehavior =
+        CarouselDefaults.singleAdvanceFlingBehavior(state),
     userScrollEnabled: Boolean = true,
     carouselContentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable CarouselItemScope.(itemIndex: Int) -> Unit,
@@ -182,10 +204,12 @@ fun LiquidGlassHorizontalMultiBrowseCarousel(
 }
 
 /**
- * Native uncontained carousel with caller-owned [state], scrolling and scoped item masking.
- * "Uncontained" describes native item layout; the outer glass [shape] still clips its viewport.
- * Items retain their own paint. Give [carouselModifier] a bounded height appropriate to the items.
- * [contentPadding] pads the glass parent, while [carouselContentPadding] pads the native viewport.
+ * Native uncontained carousel with caller-owned [state], scrolling and scoped
+ * item masking. "Uncontained" describes native item layout; the outer glass
+ * [shape] still clips its viewport. Items retain their own paint. Give
+ * [carouselModifier] a bounded height appropriate to the items.
+ * [contentPadding] pads the glass parent, while [carouselContentPadding] pads
+ * the native viewport.
  */
 @Composable
 fun LiquidGlassHorizontalUncontainedCarousel(
@@ -196,7 +220,8 @@ fun LiquidGlassHorizontalUncontainedCarousel(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     carouselModifier: Modifier = Modifier,
     itemSpacing: Dp = 0.dp,
-    flingBehavior: TargetedFlingBehavior = CarouselDefaults.noSnapFlingBehavior(),
+    flingBehavior: TargetedFlingBehavior =
+        CarouselDefaults.noSnapFlingBehavior(),
     userScrollEnabled: Boolean = true,
     carouselContentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable CarouselItemScope.(itemIndex: Int) -> Unit,
@@ -216,11 +241,13 @@ fun LiquidGlassHorizontalUncontainedCarousel(
 }
 
 /**
- * Native expanding vertical toolbar with a transparent container and no native shadow over glass.
- * Caller owns [expanded] and child interactions; native accessibility expansion behavior remains.
- * Slots retain their own paint. The stationary glass parent does not follow a native scroll offset,
- * so this adapter intentionally does not accept scrollBehavior. [modifier], [shape] and
- * [contentPadding] configure the glass parent; [toolbarContentPadding] pads the native toolbar.
+ * Native expanding vertical toolbar with a transparent container and no native
+ * shadow over glass. Caller owns [expanded] and child interactions; native
+ * accessibility expansion behavior remains. Slots retain their own paint. The
+ * stationary glass parent does not follow a native scroll offset, so this
+ * adapter intentionally does not accept scrollBehavior. [modifier], [shape] and
+ * [contentPadding] configure the glass parent; [toolbarContentPadding] pads the
+ * native toolbar.
  */
 @Composable
 fun LiquidGlassVerticalFloatingToolbar(
@@ -228,7 +255,8 @@ fun LiquidGlassVerticalFloatingToolbar(
     modifier: Modifier = Modifier,
     shape: Shape = FloatingToolbarDefaults.ContainerShape,
     contentPadding: PaddingValues = PaddingValues(0.dp),
-    toolbarContentPadding: PaddingValues = FloatingToolbarDefaults.ContentPadding,
+    toolbarContentPadding: PaddingValues =
+        FloatingToolbarDefaults.ContentPadding,
     leadingContent: @Composable (ColumnScope.() -> Unit)? = null,
     trailingContent: @Composable (ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
@@ -236,10 +264,11 @@ fun LiquidGlassVerticalFloatingToolbar(
     LiquidGlassSurface(modifier, shape, contentPadding) {
         VerticalFloatingToolbar(
             expanded = expanded,
-            colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
-                toolbarContainerColor = Color.Transparent,
-                toolbarContentColor = MaterialTheme.colorScheme.onSurface,
-            ),
+            colors =
+                FloatingToolbarDefaults.standardFloatingToolbarColors(
+                    toolbarContainerColor = Color.Transparent,
+                    toolbarContentColor = MaterialTheme.colorScheme.onSurface,
+                ),
             shape = shape,
             contentPadding = toolbarContentPadding,
             leadingContent = leadingContent,
@@ -252,11 +281,13 @@ fun LiquidGlassVerticalFloatingToolbar(
 }
 
 /**
- * Native ToggleButton with caller-owned checked state, native semantics, ripple and shape animation.
- * All native container states are transparent, with no native elevation. Native foreground paint
- * remains; checked content uses primary and unchecked content uses onSurface. Provide an icon or
- * label that also communicates selection without relying on color alone. [shape] clips the glass
- * parent, not the native animated button shape; [contentPadding] pads that parent only.
+ * Native ToggleButton with caller-owned checked state, native semantics, ripple
+ * and shape animation. All native container states are transparent, with no
+ * native elevation. Native foreground paint remains; checked content uses
+ * primary and unchecked content uses onSurface. Provide an icon or label that
+ * also communicates selection without relying on color alone. [shape] clips the
+ * glass parent, not the native animated button shape; [contentPadding] pads
+ * that parent only.
  */
 @Composable
 fun LiquidGlassToggleButton(
@@ -275,13 +306,14 @@ fun LiquidGlassToggleButton(
             checked = checked,
             onCheckedChange = onCheckedChange,
             enabled = enabled,
-            colors = ToggleButtonDefaults.colors(
-                containerColor = Color.Transparent,
-                checkedContainerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                checkedContentColor = MaterialTheme.colorScheme.primary,
-            ),
+            colors =
+                ToggleButtonDefaults.colors(
+                    containerColor = Color.Transparent,
+                    checkedContainerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    checkedContentColor = MaterialTheme.colorScheme.primary,
+                ),
             elevation = null,
             interactionSource = interactionSource,
             content = {

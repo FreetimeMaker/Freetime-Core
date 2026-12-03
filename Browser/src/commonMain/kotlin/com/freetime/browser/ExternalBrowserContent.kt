@@ -9,17 +9,36 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun ExternalBrowserContent(initialUrl: String, modifier: Modifier, options: BrowserOptions, javaScriptEnabled: Boolean, state: FreetimeBrowserState, onState: (FreetimeBrowserState) -> Unit, onBackHandler: (() -> Unit) -> Unit, onExternalNavigation: ((String) -> Unit)?) {
+internal fun ExternalBrowserContent(
+    initialUrl: String,
+    modifier: Modifier,
+    options: BrowserOptions,
+    javaScriptEnabled: Boolean,
+    state: FreetimeBrowserState,
+    onState: (FreetimeBrowserState) -> Unit,
+    onBackHandler: (() -> Unit) -> Unit,
+    onExternalNavigation: ((String) -> Unit)?,
+) {
     var error by remember(initialUrl) { mutableStateOf<String?>(null) }
     val allowed = FreetimeBrowser.isAllowed(initialUrl, options)
-    LaunchedEffect(initialUrl, options) { onState(FreetimeBrowserState(initialUrl, loading = false)) }
+    LaunchedEffect(initialUrl, options) {
+        onState(FreetimeBrowserState(initialUrl, loading = false))
+    }
     Column(modifier.padding(16.dp)) {
         Text("Web pages open in your system browser on desktop.")
         Text(initialUrl)
         if (!allowed) Text("This URL is not allowed by BrowserOptions.")
-        TextButton(enabled = allowed, onClick = {
-            error = FreetimeBrowser.openExternal(initialUrl).exceptionOrNull()?.let { it.message ?: it.toString() }
-        }) { Text("Open in browser") }
+        TextButton(
+            enabled = allowed,
+            onClick = {
+                error =
+                    FreetimeBrowser.openExternal(initialUrl)
+                        .exceptionOrNull()
+                        ?.let { it.message ?: it.toString() }
+            },
+        ) {
+            Text("Open in browser")
+        }
         error?.let { Text(it) }
     }
 }

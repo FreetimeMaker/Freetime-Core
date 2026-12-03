@@ -11,17 +11,24 @@ import androidx.compose.ui.unit.dp
 
 expect object FreetimeDonationActions {
     fun copyWallet(wallet: DonationTarget.Wallet): Result<Unit>
+
     fun openWallet(wallet: DonationTarget.Wallet): Result<Unit>
 }
 
 fun walletUriString(wallet: DonationTarget.Wallet): String {
-    val scheme = when (val currency = wallet.currency.trim().lowercase()) {
-        "btc", "bitcoin" -> "bitcoin"
-        "ltc", "litecoin" -> "litecoin"
-        "eth", "ethereum" -> "ethereum"
-        else -> currency
+    val scheme =
+        when (val currency = wallet.currency.trim().lowercase()) {
+            "btc",
+            "bitcoin" -> "bitcoin"
+            "ltc",
+            "litecoin" -> "litecoin"
+            "eth",
+            "ethereum" -> "ethereum"
+            else -> currency
+        }
+    require(scheme.matches(Regex("[a-z][a-z0-9+.-]*"))) {
+        "Invalid wallet URI scheme"
     }
-    require(scheme.matches(Regex("[a-z][a-z0-9+.-]*"))) { "Invalid wallet URI scheme" }
     return "$scheme:${wallet.address}"
 }
 
@@ -57,5 +64,4 @@ class DonationLauncher(
     val openWallet: (DonationTarget.Wallet) -> Result<Unit>,
 )
 
-@Composable
-expect fun rememberDonationLauncher(): DonationLauncher
+@Composable expect fun rememberDonationLauncher(): DonationLauncher

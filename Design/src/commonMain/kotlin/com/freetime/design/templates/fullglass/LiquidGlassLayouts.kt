@@ -1,5 +1,6 @@
 package com.freetime.design.templates.fullglass
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -25,10 +26,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
-import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
+import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,10 +38,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Layout adapter, not a viewport-sized optical wrapper. Native Scaffold owns measurement and inset
- * handling; supply glass bars, snackbars and FABs through its slots under [LiquidGlassRoot]. Apply
- * and consume the supplied padding in the body just as with Material Scaffold.
- * These layouts stay inline: the cross-window [LiquidGlassOverlaySurface] fallback is not needed.
+ * Layout adapter, not a viewport-sized optical wrapper. Native Scaffold owns
+ * measurement and inset handling; supply glass bars, snackbars and FABs through
+ * its slots under [LiquidGlassRoot]. Apply and consume the supplied padding in
+ * the body just as with Material Scaffold. These layouts stay inline: the
+ * cross-window [LiquidGlassOverlaySurface] fallback is not needed.
  */
 @Composable
 fun LiquidGlassScaffold(
@@ -69,11 +70,12 @@ fun LiquidGlassScaffold(
 }
 
 /**
- * Native persistent-sheet layout adapter with an optical wrapper only around the inline sheet.
- * The caller owns [scaffoldState]; native anchors, nested scrolling and peek-height padding remain
- * intact. The native handle slot retains its expand/collapse actions and accessibility semantics;
- * callers can supply a glass handle surface there as well.
- * Unlike a modal sheet this shares [LiquidGlassRoot]'s window and must not isolate its backdrop.
+ * Native persistent-sheet layout adapter with an optical wrapper only around
+ * the inline sheet. The caller owns [scaffoldState]; native anchors, nested
+ * scrolling and peek-height padding remain intact. The native handle slot
+ * retains its expand/collapse actions and accessibility semantics; callers can
+ * supply a glass handle surface there as well. Unlike a modal sheet this shares
+ * [LiquidGlassRoot]'s window and must not isolate its backdrop.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,9 +87,13 @@ fun LiquidGlassBottomSheetScaffold(
     sheetMaxWidth: Dp = BottomSheetDefaults.SheetMaxWidth,
     sheetShape: Shape = BottomSheetDefaults.ExpandedShape,
     sheetSwipeEnabled: Boolean = true,
-    sheetDragHandle: (@Composable () -> Unit)? = { BottomSheetDefaults.DragHandle() },
+    sheetDragHandle: (@Composable () -> Unit)? = {
+        BottomSheetDefaults.DragHandle()
+    },
     topBar: (@Composable () -> Unit)? = null,
-    snackbarHost: @Composable (SnackbarHostState) -> Unit = { SnackbarHost(it) },
+    snackbarHost: @Composable (SnackbarHostState) -> Unit = {
+        SnackbarHost(it)
+    },
     content: @Composable (PaddingValues) -> Unit,
 ) {
     BottomSheetScaffold(
@@ -107,7 +113,11 @@ fun LiquidGlassBottomSheetScaffold(
         containerColor = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
         sheetContent = {
-            LiquidGlassSurface(Modifier.fillMaxWidth(), sheetShape, PaddingValues(0.dp)) {
+            LiquidGlassSurface(
+                Modifier.fillMaxWidth(),
+                sheetShape,
+                PaddingValues(0.dp),
+            ) {
                 Column(content = sheetContent)
             }
         },
@@ -116,9 +126,10 @@ fun LiquidGlassBottomSheetScaffold(
 }
 
 /**
- * Layout adapter retaining native drag, direction and dismissal semantics with caller-owned state
- * and background. Only the moving content is optically wrapped; the background is left untouched.
- * [onDismiss] must perform the caller's action (and reset state if the item remains in composition).
+ * Layout adapter retaining native drag, direction and dismissal semantics with
+ * caller-owned state and background. Only the moving content is optically
+ * wrapped; the background is left untouched. [onDismiss] must perform the
+ * caller's action (and reset state if the item remains in composition).
  */
 @Composable
 fun LiquidGlassSwipeToDismissBox(
@@ -149,11 +160,12 @@ fun LiquidGlassSwipeToDismissBox(
 }
 
 /**
- * Native nested-scroll layout adapter, not a glass wrapper around the scrolling viewport. Native
- * IndicatorBox owns indicator translation and clipping; only its surface is glass. The default
- * indicator is a determinate Material ring while pulling and indeterminate while refreshing.
- * Supply [indicatorContent] for other visuals without replacing the native gesture machinery.
- * [state], [isRefreshing] and [onRefresh] are all caller-owned; use a scrollable body.
+ * Native nested-scroll layout adapter, not a glass wrapper around the scrolling
+ * viewport. Native IndicatorBox owns indicator translation and clipping; only
+ * its surface is glass. The default indicator is a determinate Material ring
+ * while pulling and indeterminate while refreshing. Supply [indicatorContent]
+ * for other visuals without replacing the native gesture machinery. [state],
+ * [isRefreshing] and [onRefresh] are all caller-owned; use a scrollable body.
  */
 @Composable
 fun LiquidGlassPullToRefreshBox(
@@ -178,13 +190,14 @@ fun LiquidGlassPullToRefreshBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
-        modifier = modifier.pullToRefresh(
-            state = state,
-            isRefreshing = isRefreshing,
-            onRefresh = onRefresh,
-            enabled = enabled,
-            threshold = threshold,
-        ),
+        modifier =
+            modifier.pullToRefresh(
+                state = state,
+                isRefreshing = isRefreshing,
+                onRefresh = onRefresh,
+                enabled = enabled,
+                threshold = threshold,
+            ),
         contentAlignment = contentAlignment,
     ) {
         content()
@@ -202,7 +215,8 @@ fun LiquidGlassPullToRefreshBox(
                 PaddingValues(0.dp),
             ) {
                 androidx.compose.foundation.layout.Box(
-                    Modifier.fillMaxSize(), contentAlignment = Alignment.Center,
+                    Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
                     content = indicatorContent,
                 )
             }

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -37,23 +36,30 @@ import com.freetime.design.FloatingBottomNavigationItem
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 
-/** Background and glass are siblings: recording the glass into its own source creates feedback. */
+/**
+ * Background and glass are siblings: recording the glass into its own source
+ * creates feedback.
+ */
 @Composable
 fun FullGlassScreen(
     title: String,
     expressive: Boolean = false,
     modifier: Modifier = Modifier,
-    navigationBar: (@Composable (selectedIndex: Int, onItemSelected: (Int) -> Unit) -> Unit)? = null,
+    navigationBar:
+        (@Composable
+        (selectedIndex: Int, onItemSelected: (Int) -> Unit) -> Unit)? =
+        null,
 ) {
     val backdrop = rememberLayerBackdrop()
     val scheme = MaterialTheme.colorScheme
     val density = LocalDensity.current
     var navigationHeightPx by remember { mutableIntStateOf(0) }
-    val bottomPadding = if (navigationHeightPx > 0) {
-        with(density) { navigationHeightPx.toDp() } + 16.dp
-    } else {
-        112.dp
-    }
+    val bottomPadding =
+        if (navigationHeightPx > 0) {
+            with(density) { navigationHeightPx.toDp() } + 16.dp
+        } else {
+            112.dp
+        }
     var selected by rememberSaveable { mutableIntStateOf(0) }
     var name by rememberSaveable { mutableStateOf("") }
     var notifications by rememberSaveable { mutableStateOf(true) }
@@ -62,16 +68,40 @@ fun FullGlassScreen(
         modifier = modifier,
         source = {
             Canvas(Modifier.fillMaxSize().layerBackdrop(backdrop)) {
-                drawRect(Brush.linearGradient(listOf(scheme.primaryContainer, scheme.background, scheme.tertiaryContainer)))
+                drawRect(
+                    Brush.linearGradient(
+                        listOf(
+                            scheme.primaryContainer,
+                            scheme.background,
+                            scheme.tertiaryContainer,
+                        ),
+                    ),
+                )
                 drawCircle(
-                    brush = Brush.radialGradient(listOf(scheme.primary.copy(alpha = 0.55f), scheme.primary.copy(alpha = 0f)),
-                        center = Offset(size.width * 0.15f, size.height * 0.2f), radius = size.width * 0.9f),
+                    brush =
+                        Brush.radialGradient(
+                            listOf(
+                                scheme.primary.copy(alpha = 0.55f),
+                                scheme.primary.copy(alpha = 0f),
+                            ),
+                            center =
+                                Offset(size.width * 0.15f, size.height * 0.2f),
+                            radius = size.width * 0.9f,
+                        ),
                     radius = size.width * 0.9f,
                     center = Offset(size.width * 0.15f, size.height * 0.2f),
                 )
                 drawCircle(
-                    brush = Brush.radialGradient(listOf(scheme.tertiary.copy(alpha = 0.45f), scheme.tertiary.copy(alpha = 0f)),
-                        center = Offset(size.width * 0.9f, size.height * 0.8f), radius = size.width * 0.8f),
+                    brush =
+                        Brush.radialGradient(
+                            listOf(
+                                scheme.tertiary.copy(alpha = 0.45f),
+                                scheme.tertiary.copy(alpha = 0f),
+                            ),
+                            center =
+                                Offset(size.width * 0.9f, size.height * 0.8f),
+                            radius = size.width * 0.8f,
+                        ),
                     radius = size.width * 0.8f,
                     center = Offset(size.width * 0.9f, size.height * 0.8f),
                 )
@@ -80,56 +110,103 @@ fun FullGlassScreen(
     ) {
         CompositionLocalProvider(LocalPageBackdrop provides backdrop) {
             Column(
-                modifier = Modifier.fillMaxSize().safeDrawingPadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = bottomPadding),
-                verticalArrangement = Arrangement.spacedBy(if (expressive) 24.dp else 16.dp),
+                modifier =
+                    Modifier.fillMaxSize()
+                        .safeDrawingPadding()
+                        .verticalScroll(rememberScrollState())
+                        .padding(
+                            start = 20.dp,
+                            end = 20.dp,
+                            top = 16.dp,
+                            bottom = bottomPadding,
+                        ),
+                verticalArrangement =
+                    Arrangement.spacedBy(if (expressive) 24.dp else 16.dp),
             ) {
                 LiquidGlassSurface(Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(title, style = MaterialTheme.typography.headlineMedium)
-                        Text("A complete glass workspace", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            title,
+                            style = MaterialTheme.typography.headlineMedium,
+                        )
+                        Text(
+                            "A complete glass workspace",
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
                     }
                 }
                 LiquidGlassSurface(Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("Make room for your ideas", style = if (expressive)
-                            MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall)
-                        Text("Refracting surfaces, soft light and a clear focus. All panels share the same colorful backdrop.")
-                        LiquidGlassButton(if (saved) "Saved" else "Save workspace", onClick = { saved = !saved })
+                        Text(
+                            "Make room for your ideas",
+                            style =
+                                if (expressive)
+                                    MaterialTheme.typography.displaySmall
+                                else MaterialTheme.typography.headlineSmall,
+                        )
+                        Text(
+                            "Refracting surfaces, soft light and a clear focus. All panels share the same colorful backdrop.",
+                        )
+                        LiquidGlassButton(
+                            if (saved) "Saved" else "Save workspace",
+                            onClick = { saved = !saved },
+                        )
                     }
                 }
-                LiquidGlassTextField(name, { name = it }, "Workspace name", Modifier.fillMaxWidth())
+                LiquidGlassTextField(
+                    name,
+                    { name = it },
+                    "Workspace name",
+                    Modifier.fillMaxWidth(),
+                )
                 LiquidGlassSurface(Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text("Preferences", style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            "Preferences",
+                            style = MaterialTheme.typography.titleLarge,
+                        )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Notifications", Modifier.weight(1f))
                             LiquidGlassSwitch(
-                                                            checked = notifications,
-                                                            onCheckedChange = { notifications = it },
-                                                            controlModifier = Modifier.semantics { contentDescription = "Notifications" },
-                                                        )
+                                checked = notifications,
+                                onCheckedChange = { notifications = it },
+                                controlModifier =
+                                    Modifier.semantics {
+                                        contentDescription = "Notifications"
+                                    },
+                            )
                         }
-                        Text("Navigation below only highlights your selection. It never changes this workspace.",
-                            style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            "Navigation below only highlights your selection. It never changes this workspace.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                     }
                 }
             }
         }
-        Box(Modifier.align(Alignment.BottomCenter).onSizeChanged { navigationHeightPx = it.height }) {
+        Box(
+            Modifier.align(Alignment.BottomCenter).onSizeChanged {
+                navigationHeightPx = it.height
+            },
+        ) {
             if (navigationBar != null) {
                 navigationBar(selected) { selected = it }
             } else {
                 FloatingBottomNavigationBar(
-                    items = listOf(
-                        FloatingBottomNavigationItem("Home") { Text("H") },
-                        FloatingBottomNavigationItem("Favorites") { Text("F") },
-                        FloatingBottomNavigationItem("Profile") { Text("P") },
-                    ),
+                    items =
+                        listOf(
+                            FloatingBottomNavigationItem("Home") { Text("H") },
+                            FloatingBottomNavigationItem("Favorites") {
+                                Text("F")
+                            },
+                            FloatingBottomNavigationItem("Profile") {
+                                Text("P")
+                            },
+                        ),
                     selectedItemIndex = selected,
                     onItemSelected = { selected = it },
-                    searchItem = FloatingBottomNavigationItem("Search") { Text("S") },
+                    searchItem =
+                        FloatingBottomNavigationItem("Search") { Text("S") },
                     onSearchSelected = { selected = -1 },
                     searchSelected = selected == -1,
                 )

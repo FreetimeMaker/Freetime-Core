@@ -2,3 +2,9 @@ node_modules/
 site/
 .docmd/
 package-lock.json
+
+
+# Gradle-generated sources and caches
+**/build/
+.gradle/
+.kotlin/

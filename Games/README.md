@@ -17,6 +17,7 @@ Load the inbox when the player opens it or when the game returns to the foregrou
 ```kotlin
 val game = LumaGames(backend).forGame(gameId)
 val firstPage = game.notifications()
+
 // After the player opens a message:
 game.markNotificationRead(openedNotification.id)
 ```

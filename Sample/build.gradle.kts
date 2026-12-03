@@ -9,9 +9,10 @@ kotlin {
     androidLibrary {
         namespace = "com.freetime.sample.shared"
         compileSdk {
-            version = release(libs.versions.compileSdk.get().toInt()) {
-                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
-            }
+            version =
+                release(libs.versions.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+                }
         }
         minSdk = libs.versions.minSdk.get().toInt()
     }
@@ -29,7 +30,9 @@ kotlin {
             implementation(compose.material3)
             implementation(compose.materialIconsExtended)
         }
-        getByName("desktopMain").dependencies { implementation(compose.desktop.currentOs) }
+        getByName("desktopMain").dependencies {
+            implementation(compose.desktop.currentOs)
+        }
     }
 }
 

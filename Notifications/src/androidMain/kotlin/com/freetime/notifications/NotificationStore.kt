@@ -11,7 +11,8 @@ import androidx.datastore.preferences.preferencesDataStore
 import java.security.MessageDigest
 import kotlinx.coroutines.flow.first
 
-private val Context.notificationDataStore by preferencesDataStore(name = "freetime_notifications")
+private val Context.notificationDataStore by
+    preferencesDataStore(name = "freetime_notifications")
 
 internal class NotificationStore(context: Context) : NotificationStateStore {
     private val app = context.applicationContext
@@ -29,12 +30,16 @@ internal class NotificationStore(context: Context) : NotificationStateStore {
     }
 
     override suspend fun saveConfiguration(config: NotificationConfiguration) {
-        val resourceName = try {
-            requireIconType(config.smallIcon)
-            app.resources.getResourceName(config.smallIcon)
-        } catch (error: Resources.NotFoundException) {
-            throw IllegalArgumentException("Notification icon resource does not exist", error)
-        }
+        val resourceName =
+            try {
+                requireIconType(config.smallIcon)
+                app.resources.getResourceName(config.smallIcon)
+            } catch (error: Resources.NotFoundException) {
+                throw IllegalArgumentException(
+                    "Notification icon resource does not exist",
+                    error,
+                )
+            }
         val encoded = NotificationConfigurationCodec.encode(config)
         dataStore.edit {
             it[configurationKey] = encoded
@@ -49,7 +54,8 @@ internal class NotificationStore(context: Context) : NotificationStateStore {
         }
     }
 
-    // Resolve the persisted full resource name because numeric IDs can change after an app update.
+    // Resolve the persisted full resource name because numeric IDs can change
+    // after an app update.
     @SuppressLint("DiscouragedApi")
     private fun resolveIcon(resourceName: String): Int {
         val icon = app.resources.getIdentifier(resourceName, null, null)
@@ -59,7 +65,10 @@ internal class NotificationStore(context: Context) : NotificationStateStore {
         try {
             requireIconType(icon)
         } catch (error: Resources.NotFoundException) {
-            throw IllegalArgumentException("Notification icon resource does not exist", error)
+            throw IllegalArgumentException(
+                "Notification icon resource does not exist",
+                error,
+            )
         }
         return icon
     }
@@ -74,13 +83,21 @@ internal class NotificationStore(context: Context) : NotificationStateStore {
     override suspend fun isCategoryEnabled(
         category: NotificationCategory,
         config: NotificationConfiguration,
-    ): Boolean = dataStore.data.first()[categoryKey(category)] ?: (category in config.enabledCategories)
+    ): Boolean =
+        dataStore.data.first()[categoryKey(category)]
+            ?: (category in config.enabledCategories)
 
-    override suspend fun setCategoryEnabled(category: NotificationCategory, enabled: Boolean) {
+    override suspend fun setCategoryEnabled(
+        category: NotificationCategory,
+        enabled: Boolean,
+    ) {
         dataStore.edit { it[categoryKey(category)] = enabled }
     }
 
-    /** Null means never polled; a stored empty set is a successful empty baseline. */
+    /**
+     * Null means never polled; a stored empty set is a successful empty
+     * baseline.
+     */
     override suspend fun seenIds(sourceId: String): Set<String>? =
         dataStore.data.first()[seenKey(sourceId)]?.toSet()
 
@@ -92,11 +109,15 @@ internal class NotificationStore(context: Context) : NotificationStateStore {
     private fun categoryKey(category: NotificationCategory) =
         booleanPreferencesKey("category_${category.name}")
 
-    private fun seenKey(sourceId: String) = stringSetPreferencesKey(
-        "seen_" + MessageDigest.getInstance("SHA-256")
-            .digest(sourceId.toByteArray(Charsets.UTF_8))
-            .joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') },
-    )
+    private fun seenKey(sourceId: String) =
+        stringSetPreferencesKey(
+            "seen_" +
+                MessageDigest.getInstance("SHA-256")
+                    .digest(sourceId.toByteArray(Charsets.UTF_8))
+                    .joinToString("") {
+                        (it.toInt() and 0xff).toString(16).padStart(2, '0')
+                    },
+        )
 
     private companion object {
         val configurationKey = stringPreferencesKey("configuration")

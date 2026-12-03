@@ -13,10 +13,13 @@ import com.freetime.updater.checkInstalledApp
 
 suspend fun checkForUpdate(context: android.content.Context, storeId: String) {
     when (val result = LumaUpdater().checkInstalledApp(context, storeId)) {
-        is UpdateCheck.Available -> println("New version: ${result.versionName ?: result.versionCode}")
+        is UpdateCheck.Available ->
+            println("New version: ${result.versionName ?: result.versionCode}")
         is UpdateCheck.UpToDate -> println("No newer version")
-        UpdateCheck.PackageMismatch -> println("Store entry does not identify this app")
-        UpdateCheck.MissingVersionCode -> println("Store entry has no usable version code")
+        UpdateCheck.PackageMismatch ->
+            println("Store entry does not identify this app")
+        UpdateCheck.MissingVersionCode ->
+            println("Store entry has no usable version code")
     }
 }
 ```
@@ -34,7 +37,8 @@ val updater = AppUpdater { appId ->
     require(appId == "example-android")
     AndroidRelease("com.example.app", versionCode, versionName)
 }
-val result = updater.check("example-android", "com.example.app", installedVersionCode)
+val result =
+    updater.check("example-android", "com.example.app", installedVersionCode)
 ```
 
 Import `AppUpdater` and `AndroidRelease` from `com.freetime.updater`. The source can also fetch its metadata in the suspending callback. Supply the release's actual Android package name and numeric version code, not a display version or Git tag. On Android you can use `updater.checkInstalledApp(context, appId)` instead of passing the installed version yourself. `LumaUpdater()` remains available as the ready-to-use Luma Store adapter.

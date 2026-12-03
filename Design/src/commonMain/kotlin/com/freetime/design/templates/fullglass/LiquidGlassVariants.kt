@@ -22,8 +22,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupPositionProvider
 
-// Native signatures verified against the published material3-android 1.5.0-rc01 sources.
-// Hosts, state, selection callbacks and nested-scroll connections remain caller-owned.
+// Native signatures verified against the published material3-android 1.5.0-rc01
+// sources.
+// Hosts, state, selection callbacks and nested-scroll connections remain
+// caller-owned.
 
 @Composable
 fun LiquidGlassMediumFlexibleTopAppBar(
@@ -34,11 +36,12 @@ fun LiquidGlassMediumFlexibleTopAppBar(
     actions: @Composable RowScope.() -> Unit = {},
     titleHorizontalAlignment: Alignment.Horizontal = Alignment.Start,
     collapsedHeight: Dp = TopAppBarDefaults.MediumAppBarCollapsedHeight,
-    expandedHeight: Dp = if (subtitle != null) {
-        TopAppBarDefaults.MediumFlexibleAppBarWithSubtitleExpandedHeight
-    } else {
-        TopAppBarDefaults.MediumFlexibleAppBarWithoutSubtitleExpandedHeight
-    },
+    expandedHeight: Dp =
+        if (subtitle != null) {
+            TopAppBarDefaults.MediumFlexibleAppBarWithSubtitleExpandedHeight
+        } else {
+            TopAppBarDefaults.MediumFlexibleAppBarWithoutSubtitleExpandedHeight
+        },
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     scrollBehavior: TopAppBarScrollBehavior? = null,
     shape: Shape = RectangleShape,
@@ -54,10 +57,11 @@ fun LiquidGlassMediumFlexibleTopAppBar(
             expandedHeight = expandedHeight,
             windowInsets = windowInsets,
             scrollBehavior = scrollBehavior,
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = Color.Transparent,
-            ),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
         )
     }
 }
@@ -71,11 +75,12 @@ fun LiquidGlassLargeFlexibleTopAppBar(
     actions: @Composable RowScope.() -> Unit = {},
     titleHorizontalAlignment: Alignment.Horizontal = Alignment.Start,
     collapsedHeight: Dp = TopAppBarDefaults.LargeAppBarCollapsedHeight,
-    expandedHeight: Dp = if (subtitle != null) {
-        TopAppBarDefaults.LargeFlexibleAppBarWithSubtitleExpandedHeight
-    } else {
-        TopAppBarDefaults.LargeFlexibleAppBarWithoutSubtitleExpandedHeight
-    },
+    expandedHeight: Dp =
+        if (subtitle != null) {
+            TopAppBarDefaults.LargeFlexibleAppBarWithSubtitleExpandedHeight
+        } else {
+            TopAppBarDefaults.LargeFlexibleAppBarWithoutSubtitleExpandedHeight
+        },
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     scrollBehavior: TopAppBarScrollBehavior? = null,
     shape: Shape = RectangleShape,
@@ -91,10 +96,11 @@ fun LiquidGlassLargeFlexibleTopAppBar(
             expandedHeight = expandedHeight,
             windowInsets = windowInsets,
             scrollBehavior = scrollBehavior,
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = Color.Transparent,
-            ),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
         )
     }
 }
@@ -110,7 +116,10 @@ fun LiquidGlassPrimaryScrollableTabRow(
     minTabWidth: Dp = TabRowDefaults.ScrollableTabRowMinTabWidth,
     indicator: @Composable TabIndicatorScope.() -> Unit = {
         TabRowDefaults.PrimaryIndicator(
-            Modifier.tabIndicatorOffset(selectedTabIndex, matchContentSize = true),
+            Modifier.tabIndicatorOffset(
+                selectedTabIndex,
+                matchContentSize = true,
+            ),
             width = Dp.Unspecified,
         )
     },
@@ -143,7 +152,10 @@ fun LiquidGlassSecondaryScrollableTabRow(
     minTabWidth: Dp = TabRowDefaults.ScrollableTabRowMinTabWidth,
     indicator: @Composable TabIndicatorScope.() -> Unit = {
         TabRowDefaults.SecondaryIndicator(
-            Modifier.tabIndicatorOffset(selectedTabIndex, matchContentSize = false),
+            Modifier.tabIndicatorOffset(
+                selectedTabIndex,
+                matchContentSize = false,
+            ),
         )
     },
     divider: @Composable () -> Unit = { HorizontalDivider() },
@@ -179,10 +191,11 @@ fun LiquidGlassWideNavigationRail(
         WideNavigationRail(
             state = state,
             shape = shape,
-            colors = WideNavigationRailDefaults.colors(
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            ),
+            colors =
+                WideNavigationRailDefaults.colors(
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ),
             header = header,
             windowInsets = windowInsets,
             arrangement = arrangement,
@@ -211,7 +224,10 @@ fun LiquidGlassPermanentDrawerSheet(
     }
 }
 
-/** Pass the host DismissibleNavigationDrawer's state to retain native back handling. */
+/**
+ * Pass the host DismissibleNavigationDrawer's state to retain native back
+ * handling.
+ */
 @Composable
 fun LiquidGlassDismissibleDrawerSheet(
     drawerState: DrawerState,
@@ -233,7 +249,10 @@ fun LiquidGlassDismissibleDrawerSheet(
     }
 }
 
-/** Native popup and interaction behavior; no page backdrop is sampled across windows. */
+/**
+ * Native popup and interaction behavior; no page backdrop is sampled across
+ * windows.
+ */
 @Composable
 fun LiquidGlassRichTooltip(
     state: TooltipState,
@@ -241,9 +260,10 @@ fun LiquidGlassRichTooltip(
     modifier: Modifier = Modifier,
     title: (@Composable () -> Unit)? = null,
     action: (@Composable () -> Unit)? = null,
-    positionProvider: PopupPositionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-        TooltipAnchorPosition.Above,
-    ),
+    positionProvider: PopupPositionProvider =
+        TooltipDefaults.rememberTooltipPositionProvider(
+            TooltipAnchorPosition.Above,
+        ),
     onDismissRequest: (() -> Unit)? = null,
     focusable: Boolean = false,
     enableUserInput: Boolean = true,
@@ -260,19 +280,27 @@ fun LiquidGlassRichTooltip(
         enableUserInput = enableUserInput,
         hasAction = action != null,
         tooltip = {
-            // No caret: the opaque fallback and native tooltip share one clipped outline.
-            LiquidGlassOverlaySurface(shape = shape, contentPadding = PaddingValues(0.dp)) {
+            // No caret: the opaque fallback and native tooltip share one
+            // clipped outline.
+            LiquidGlassOverlaySurface(
+                shape = shape,
+                contentPadding = PaddingValues(0.dp),
+            ) {
                 RichTooltip(
                     title = title,
                     action = action,
                     maxWidth = maxWidth,
                     shape = shape,
-                    colors = TooltipDefaults.richTooltipColors(
-                        containerColor = Color.Transparent,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface,
-                        actionContentColor = MaterialTheme.colorScheme.primary,
-                    ),
+                    colors =
+                        TooltipDefaults.richTooltipColors(
+                            containerColor = Color.Transparent,
+                            contentColor =
+                                MaterialTheme.colorScheme.onSurfaceVariant,
+                            titleContentColor =
+                                MaterialTheme.colorScheme.onSurface,
+                            actionContentColor =
+                                MaterialTheme.colorScheme.primary,
+                        ),
                     tonalElevation = 0.dp,
                     shadowElevation = 0.dp,
                     text = text,

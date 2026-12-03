@@ -15,7 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** Native icon variants with glass replacing container paint; name the icon in [content]. */
+/**
+ * Native icon variants with glass replacing container paint; name the icon in
+ * [content].
+ */
 @Composable
 fun LiquidGlassFilledIconButton(
     onClick: () -> Unit,
@@ -24,10 +27,17 @@ fun LiquidGlassFilledIconButton(
     content: @Composable () -> Unit,
 ) {
     LiquidGlassSurface(modifier, CircleShape, PaddingValues(0.dp)) {
-        FilledIconButton(onClick, enabled = enabled,
-            colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurface, disabledContainerColor = Color.Transparent),
-            content = content)
+        FilledIconButton(
+            onClick,
+            enabled = enabled,
+            colors =
+                IconButtonDefaults.filledIconButtonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    disabledContainerColor = Color.Transparent,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -39,10 +49,17 @@ fun LiquidGlassFilledTonalIconButton(
     content: @Composable () -> Unit,
 ) {
     LiquidGlassSurface(modifier, CircleShape, PaddingValues(0.dp)) {
-        FilledTonalIconButton(onClick, enabled = enabled,
-            colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurface, disabledContainerColor = Color.Transparent),
-            content = content)
+        FilledTonalIconButton(
+            onClick,
+            enabled = enabled,
+            colors =
+                IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    disabledContainerColor = Color.Transparent,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -58,7 +75,10 @@ fun LiquidGlassOutlinedIconButton(
     }
 }
 
-/** Checked content keeps a distinct native role color and toggle semantics, not an opaque fill. */
+/**
+ * Checked content keeps a distinct native role color and toggle semantics, not
+ * an opaque fill.
+ */
 @Composable
 fun LiquidGlassFilledIconToggleButton(
     checked: Boolean,
@@ -68,11 +88,20 @@ fun LiquidGlassFilledIconToggleButton(
     content: @Composable () -> Unit,
 ) {
     LiquidGlassSurface(modifier, CircleShape, PaddingValues(0.dp)) {
-        FilledIconToggleButton(checked, onCheckedChange, enabled = enabled,
-            colors = IconButtonDefaults.filledIconToggleButtonColors(
-                containerColor = Color.Transparent, checkedContainerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface,
-                checkedContentColor = MaterialTheme.colorScheme.primary), content = content)
+        FilledIconToggleButton(
+            checked,
+            onCheckedChange,
+            enabled = enabled,
+            colors =
+                IconButtonDefaults.filledIconToggleButtonColors(
+                    containerColor = Color.Transparent,
+                    checkedContainerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    checkedContentColor = MaterialTheme.colorScheme.primary,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -85,11 +114,20 @@ fun LiquidGlassFilledTonalIconToggleButton(
     content: @Composable () -> Unit,
 ) {
     LiquidGlassSurface(modifier, CircleShape, PaddingValues(0.dp)) {
-        FilledTonalIconToggleButton(checked, onCheckedChange, enabled = enabled,
-            colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
-                containerColor = Color.Transparent, checkedContainerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface,
-                checkedContentColor = MaterialTheme.colorScheme.primary), content = content)
+        FilledTonalIconToggleButton(
+            checked,
+            onCheckedChange,
+            enabled = enabled,
+            colors =
+                IconButtonDefaults.filledTonalIconToggleButtonColors(
+                    containerColor = Color.Transparent,
+                    checkedContainerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    checkedContentColor = MaterialTheme.colorScheme.primary,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -102,10 +140,19 @@ fun LiquidGlassOutlinedIconToggleButton(
     content: @Composable () -> Unit,
 ) {
     LiquidGlassSurface(modifier, CircleShape, PaddingValues(0.dp)) {
-        OutlinedIconToggleButton(checked, onCheckedChange, enabled = enabled,
-            colors = IconButtonDefaults.outlinedIconToggleButtonColors(
-                containerColor = Color.Transparent, checkedContainerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface,
-                checkedContentColor = MaterialTheme.colorScheme.primary), content = content)
+        OutlinedIconToggleButton(
+            checked,
+            onCheckedChange,
+            enabled = enabled,
+            colors =
+                IconButtonDefaults.outlinedIconToggleButtonColors(
+                    containerColor = Color.Transparent,
+                    checkedContainerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    checkedContentColor = MaterialTheme.colorScheme.primary,
+                ),
+            content = content,
+        )
     }
 }
