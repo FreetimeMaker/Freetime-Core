@@ -19,7 +19,7 @@ val releaseVersion = providers.gradleProperty("releaseVersion")
     .orElse(libs.versions.freetime)
     .map { it.removePrefix("v") }
 val pythonExecutable = providers.gradleProperty("pythonExecutable").orElse("python3")
-val libraryModules = listOf("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications")
+val libraryModules = listOf("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater")
 
 allprojects {
     group = "com.freetime"
@@ -162,14 +162,6 @@ subprojects {
 
 tasks.register("stagePublications") {
     group = "publishing"
-    description = "Stages six complete single-coordinate KMP libraries locally without credentials."
+    description = "Stages complete single-coordinate KMP libraries locally without credentials."
     dependsOn(libraryModules.map { ":$it:publishUnifiedPublicationToPublicStagingRepository" })
-}
-
-tasks.register("publishPublic") {
-    group = "publishing"
-    description = "Rejects the legacy AAR-only uploader; it cannot publish KMP variant metadata."
-    doLast {
-        throw GradleException("Remote publishing is disabled. Use stagePublications to stage KMP .module metadata locally.")
-    }
 }

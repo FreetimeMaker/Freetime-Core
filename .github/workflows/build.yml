@@ -51,14 +51,14 @@ jobs:
               run: |
                   set -euo pipefail
                   chmod +x ./gradlew
-                  ./gradlew :Design:checkTemplates :Core:testAndroidHostTest :Browser:testAndroidHostTest :Donations:testAndroidHostTest :FreetimeWarn:testAndroidHostTest :Notifications:testAndroidHostTest :Sample-android:assembleDebug :Sample-android:assembleRelease stagePublications
-                  ./gradlew -Djava.awt.headless=true :Core:desktopTest :Design:desktopTest :Browser:desktopTest :Donations:desktopTest :FreetimeWarn:desktopTest :Notifications:desktopTest :Sample:compileKotlinDesktop
+                  ./gradlew :Design:checkTemplates :Core:testAndroidHostTest :Browser:testAndroidHostTest :Donations:testAndroidHostTest :FreetimeWarn:testAndroidHostTest :Notifications:testAndroidHostTest :Store:testAndroidHostTest :Updater:testAndroidHostTest :Sample-android:assembleDebug :Sample-android:assembleRelease stagePublications
+                  ./gradlew -Djava.awt.headless=true :Core:desktopTest :Design:desktopTest :Browser:desktopTest :Donations:desktopTest :FreetimeWarn:desktopTest :Notifications:desktopTest :Store:desktopTest :Updater:desktopTest :Sample:compileKotlinDesktop
 
             - name: Validate staged unified publications
               shell: bash
               run: |
                   set -euo pipefail
-                  python3 .github/scripts/verify_gemfury_release.py "${{ steps.version.outputs.version }}" --staging build/public-maven --local-only
+                  python3 .github/scripts/verify_staged_maven.py "${{ steps.version.outputs.version }}" --staging build/public-maven
 
     tag:
         needs: build

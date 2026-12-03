@@ -3,14 +3,13 @@ import io
 import json
 import tempfile
 import unittest
-import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
-import verify_gemfury_release as verify
+import verify_staged_maven as verify
 
 
-class GemfuryReleaseTests(unittest.TestCase):
+class StagedMavenTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
@@ -90,39 +89,18 @@ class GemfuryReleaseTests(unittest.TestCase):
         self.metadata.write_text(json.dumps(data))
 
     def assert_local_failure(self, message):
-        with patch.object(verify.urllib.request, "urlopen") as request:
-            with self.assertRaisesRegex(ValueError, message):
-                verify.verify_release(self.staging, "1.0.0", attempts=1)
-            request.assert_not_called()
+        with self.assertRaisesRegex(ValueError, message):
+            verify.release_files(self.staging, "1.0.0")
 
-    def test_six_root_publications(self):
+    def test_all_root_publications(self):
         files = verify.release_files(self.staging, "1.0.0")
-        self.assertEqual(48, len(files))
+        self.assertEqual(8 * len(verify.MODULES), len(files))
         self.assertEqual(set(verify.MODULES), {p.parts[2] for p in files})
 
-    def test_anonymous_exact_downloads_optional_extras_ignored(self):
-        self.metadata.with_name("Core-1.0.0-tooling-metadata.json").write_text("{}")
+    def test_optional_extras_ignored(self):
+        expected = verify.release_files(self.staging, "1.0.0")
         self.metadata.with_name("Core-1.0.0-extra.zip").write_bytes(b"extra")
-        files = verify.release_files(self.staging, "1.0.0")
-
-        def download(url, timeout):
-            return io.BytesIO(
-                (self.staging / url.removeprefix(verify.REPOSITORY)).read_bytes()
-            )
-
-        with patch.object(
-            verify.urllib.request, "urlopen", side_effect=download
-        ) as request:
-            with contextlib.redirect_stdout(io.StringIO()):
-                verify.verify_release(self.staging, "1.0.0", attempts=1)
-            self.assertEqual(48, request.call_count)
-            self.assertEqual(
-                set(files),
-                {
-                    Path(c.args[0].removeprefix(verify.REPOSITORY))
-                    for c in request.call_args_list
-                },
-            )
+        self.assertEqual(expected, verify.release_files(self.staging, "1.0.0"))
 
     def test_required_files(self):
         for suffix, message in (
@@ -223,48 +201,13 @@ class GemfuryReleaseTests(unittest.TestCase):
         )
         self.assert_local_failure("platform/usage")
 
-    def test_bad_version(self):
-        with patch.object(verify.urllib.request, "urlopen") as request:
-            with self.assertRaisesRegex(ValueError, "Invalid release version"):
-                verify.verify_release(self.staging, "../1.0.0")
-            request.assert_not_called()
-
-    def test_bad_remote_content(self):
-        for content in (b"login-page", b"changed-artifact"):
-            with patch.object(
-                verify.urllib.request, "urlopen", return_value=io.BytesIO(content)
-            ):
-                with self.assertRaisesRegex(ValueError, "Published content differs"):
-                    verify.verify_release(self.staging, "1.0.0", attempts=1)
-
-    def test_http_error_preserves_status_and_type(self):
-        def download(url, timeout):
-            if url.endswith(".module"):
-                error = urllib.error.HTTPError(url, 404, "Not Found", {}, None)
-                self.addCleanup(error.close)
-                raise error
-            return io.BytesIO(
-                (self.staging / url.removeprefix(verify.REPOSITORY)).read_bytes()
-            )
-
-        with patch.object(verify.urllib.request, "urlopen", side_effect=download):
-            with contextlib.redirect_stdout(io.StringIO()):
-                with self.assertRaisesRegex(
-                    ValueError, "module metadata.*HTTP Error 404: Not Found"
-                ):
-                    verify.verify_release(self.staging, "1.0.0", attempts=1)
-
-    def test_local_only_cli(self):
+    def test_cli_validates_staging(self):
         with (
-            patch(
-                "sys.argv",
-                ["verify", "1.0.0", "--staging", str(self.staging), "--local-only"],
-            ),
-            patch.object(verify.urllib.request, "urlopen") as request,
+            patch("sys.argv", ["verify", "1.0.0", "--staging", str(self.staging)]),
+            contextlib.redirect_stdout(io.StringIO()) as stdout,
         ):
-            with contextlib.redirect_stdout(io.StringIO()):
-                verify.main()
-            request.assert_not_called()
+            verify.main()
+        self.assertIn("Validated", stdout.getvalue())
 
     def test_cli_error_no_traceback(self):
         with (

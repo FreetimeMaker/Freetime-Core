@@ -17,5 +17,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Freetime Core KMP"
-include(":Core", ":Design", ":Browser", ":Donations", ":FreetimeWarn", ":Notifications", ":Sample", ":Sample-android")
+include(":Core", ":Design", ":Browser", ":Donations", ":FreetimeWarn", ":Notifications", ":Store", ":Updater", ":Sample", ":Sample-android")
 project(":Sample-android").projectDir = file("Sample/androidApp")

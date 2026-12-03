@@ -31,7 +31,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TimeInput
-import androidx.compose.material3.TimePickerDefaults
+import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.TimePickerState
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -297,7 +297,7 @@ fun LiquidGlassVerticalDivider(
 }
 
 /**
- * Native time editor with caller-owned [state], using the shared TimePickerColors overload. Selected AM/PM fill and all foregrounds remain Material; only the
+ * Native time editor with caller-owned [state], using Material time input colors. The selected AM/PM fill and foregrounds remain Material; the
  * unselected period fill and field containers are transparent. Native TimeInput exposes no enabled,
  * readOnly, isError or keyboard configuration parameters; this wrapper does not simulate them.
  */
@@ -312,11 +312,10 @@ fun LiquidGlassTimeInput(
     LiquidGlassSurface(modifier, shape, contentPadding) {
         TimeInput(
             state = state, modifier = controlModifier,
-            colors = TimePickerDefaults.colors(
+            colors = TimeInputDefaults.colors(
                 containerColor = Color.Transparent,
-                periodSelectorUnselectedContainerColor = Color.Transparent,
-                timeSelectorSelectedContainerColor = Color.Transparent,
-                timeSelectorUnselectedContainerColor = Color.Transparent,
+                periodSelectorContainerColor = Color.Transparent,
+                timeTextFieldColors = transparentInputContainers(TimeInputDefaults.colors().timeTextFieldColors),
             ),
         )
     }

@@ -275,7 +275,7 @@ fun LiquidGlassToggleButton(
             checked = checked,
             onCheckedChange = onCheckedChange,
             enabled = enabled,
-            colors = ToggleButtonDefaults.toggleButtonColors(
+            colors = ToggleButtonDefaults.colors(
                 containerColor = Color.Transparent,
                 checkedContainerColor = Color.Transparent,
                 disabledContainerColor = Color.Transparent,

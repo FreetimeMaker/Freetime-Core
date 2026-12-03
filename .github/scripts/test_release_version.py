@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications")
+MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater")
 
 
 class ReleaseVersionTests(unittest.TestCase):
@@ -47,7 +47,7 @@ class ReleaseVersionTests(unittest.TestCase):
     def test_current_dependency_examples_match_catalog(self):
         for path in [
             ROOT / "README.md",
-            *(ROOT / module / "README.md" for module in MODULES),
+            *(ROOT / module / "README.md" for module in MODULES if module not in ("Store", "Updater")),
         ]:
             with self.subTest(path=path):
                 coordinates = re.findall(

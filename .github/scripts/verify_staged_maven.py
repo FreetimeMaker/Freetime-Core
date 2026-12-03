@@ -1,15 +1,11 @@
-"""Verify anonymous access to unified Maven publications before tagging a release."""
+"""Validate staged unified Maven publications without network access."""
 
 import argparse
-import hashlib
 import json
 import re
-import time
-import urllib.request
 from pathlib import Path
 
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications")
-REPOSITORY = "https://repo.free-time.me/maven/"
+MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater")
 
 
 def release_files(staging, version):
@@ -123,55 +119,16 @@ def release_files(staging, version):
     return sorted(files)
 
 
-def verify_release(staging, version, attempts=3):
-    staging = Path(staging)
-    files = release_files(staging, version)
-    for relative in files:
-        expected = hashlib.sha256((staging / relative).read_bytes()).digest()
-        url = REPOSITORY + relative.as_posix()
-        for attempt in range(attempts):
-            try:
-                # No token: consumers must resolve the same bytes anonymously.
-                with urllib.request.urlopen(url, timeout=60) as response:
-                    actual = hashlib.sha256(response.read()).digest()
-                if actual != expected:
-                    raise ValueError(f"Published content differs from staging: {url}")
-                break
-            except (OSError, ValueError) as error:
-                if attempt + 1 == attempts:
-                    kind = (
-                        "module metadata"
-                        if relative.suffix == ".module"
-                        else "artifact"
-                    )
-                    raise ValueError(
-                        f"Anonymous {kind} verification failed: {url}: {error}. "
-                        "Check repository routing/visibility; upload success does not prove public access."
-                    ) from error
-                time.sleep(5)
-        print(f"Verified: {url}")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version")
     parser.add_argument("--staging", type=Path, default=Path("build/public-maven"))
-    parser.add_argument(
-        "--local-only",
-        action="store_true",
-        help="Validate staging without network access",
-    )
     args = parser.parse_args()
     try:
-        if args.local_only:
-            files = release_files(args.staging, args.version)
-            print(
-                f"Validated {len(files)} files across {len(MODULES)} root publications"
-            )
-        else:
-            verify_release(args.staging, args.version)
+        files = release_files(args.staging, args.version)
     except ValueError as error:
         parser.error(str(error))
+    print(f"Validated {len(files)} files across {len(MODULES)} root publications")
 
 
 if __name__ == "__main__":

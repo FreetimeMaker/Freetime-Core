@@ -184,7 +184,7 @@ class ConsolidationTests(unittest.TestCase):
             if p.is_file()
         }
         paths = self.run_consolidate()
-        self.assertEqual(len(paths), 42)
+        self.assertEqual(len(paths), 7 * len(MODULES))
         self.assertEqual(set(paths), {p for p in self.output.rglob("*") if p.is_file()})
         for module in MODULES:
             directory = self.output / "com/freetime" / module / VERSION
@@ -325,7 +325,7 @@ class ConsolidationTests(unittest.TestCase):
 
     def test_attribute_fallback(self):
         self.alter("Core-desktop", lambda d: d["variants"][0].update(name="renamedApi"))
-        self.assertEqual(len(self.run_consolidate()), 42)
+        self.assertEqual(len(self.run_consolidate()), 7 * len(MODULES))
 
     def test_missing_sources_variant(self):
         self.alter("Core", lambda d: d["variants"].pop(1))

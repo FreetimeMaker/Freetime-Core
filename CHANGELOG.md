@@ -6,7 +6,7 @@ The project follows semantic versioning. Versions below **v4.0.1** are available
 
 ## Unreleased
 
-No unreleased changes yet.
+- Integrated the Kotlin Multiplatform `Store` and `Updater` modules from Luma Libraries for Android and desktop JVM. Existing `Core` and `Donations` modules are unchanged.
 
 ## 4.0.2 - 2026-11-24
 
