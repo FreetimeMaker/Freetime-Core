@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater")
+MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater", "Games")
 
 
 def release_files(staging, version):

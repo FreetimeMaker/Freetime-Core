@@ -19,7 +19,7 @@ val releaseVersion = providers.gradleProperty("releaseVersion")
     .orElse(libs.versions.freetime)
     .map { it.removePrefix("v") }
 val pythonExecutable = providers.gradleProperty("pythonExecutable").orElse("python3")
-val libraryModules = listOf("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater")
+val libraryModules = listOf("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater", "Games")
 
 allprojects {
     group = "com.freetime"

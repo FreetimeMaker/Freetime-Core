@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater")
+MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater", "Games")
 GROUP = "com.freetime"
 _NUM = r"(?:0|[1-9][0-9]*)"
 _PRE = r"(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"

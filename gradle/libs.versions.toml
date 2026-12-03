@@ -1,6 +1,7 @@
 [versions]
 freetime = "4.0.2"
 compileSdk = "37"
+compileSdkMinor = "2"
 minSdk = "24"
 agp = "9.5.3"
 kotlin = "2.5.0"

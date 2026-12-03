@@ -43,6 +43,14 @@ jobs:
 
             - uses: gradle/actions/setup-gradle@v6
 
+            - name: Install Android compile SDK
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  SDK=$(python3 -c 'import tomllib; v = tomllib.load(open("gradle/libs.versions.toml", "rb"))["versions"]; print(v["compileSdk"] + "." + v["compileSdkMinor"])')
+                  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --channel=3 "platforms;android-$SDK"
+                  test -f "$ANDROID_HOME/platforms/android-$SDK/android.jar"
+
             - name: Test publishing scripts
               run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
@@ -51,8 +59,8 @@ jobs:
               run: |
                   set -euo pipefail
                   chmod +x ./gradlew
-                  ./gradlew :Design:checkTemplates :Core:testAndroidHostTest :Browser:testAndroidHostTest :Donations:testAndroidHostTest :FreetimeWarn:testAndroidHostTest :Notifications:testAndroidHostTest :Store:testAndroidHostTest :Updater:testAndroidHostTest :Sample-android:assembleDebug :Sample-android:assembleRelease stagePublications
-                  ./gradlew -Djava.awt.headless=true :Core:desktopTest :Design:desktopTest :Browser:desktopTest :Donations:desktopTest :FreetimeWarn:desktopTest :Notifications:desktopTest :Store:desktopTest :Updater:desktopTest :Sample:compileKotlinDesktop
+                  ./gradlew :Design:checkTemplates :Core:testAndroidHostTest :Browser:testAndroidHostTest :Donations:testAndroidHostTest :FreetimeWarn:testAndroidHostTest :Notifications:testAndroidHostTest :Store:testAndroidHostTest :Updater:testAndroidHostTest :Games:testAndroidHostTest :Sample-android:assembleDebug :Sample-android:assembleRelease stagePublications
+                  ./gradlew -Djava.awt.headless=true :Core:desktopTest :Design:desktopTest :Browser:desktopTest :Donations:desktopTest :FreetimeWarn:desktopTest :Notifications:desktopTest :Store:desktopTest :Updater:desktopTest :Games:desktopTest :Sample:compileKotlinDesktop
 
             - name: Validate staged unified publications
               shell: bash

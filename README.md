@@ -33,6 +33,7 @@ Versions below **v4.0.1** are available only through [JitPack](https://jitpack.i
 | `Notifications`  | Local GitHub/F-Droid update detection, GitHub release notes and developer blog messages ([guide](Notifications/README.md)) |
 | `Store`          | Public Luma Store catalog, app details and ratings ([guide](Store/README.md))                                              |
 | `Updater`        | Check Luma Store for newer Android app releases ([guide](Updater/README.md))                                               |
+| `Games`          | Per-game player services with a pluggable backend ([guide](Games/README.md))                                               |
 | `Sample`         | Shared sample UI and desktop entry point                                                                                   |
 | `Sample-android` | Android sample application host in `Sample/androidApp`                                                                     |
 
@@ -83,7 +84,7 @@ dependencies {
 
 ## Project layout and verification
 
-Root settings map `:Core`, `:Design`, `:Browser`, `:Donations`, `:FreetimeWarn`, `:Notifications`, `:Store`, `:Updater` and `:Sample` to their existing unsuffixed directories. The Android sample application is `:Sample-android` at `Sample/androidApp`; `:Sample` contains shared UI and the desktop entry point.
+Root settings map `:Core`, `:Design`, `:Browser`, `:Donations`, `:FreetimeWarn`, `:Notifications`, `:Store`, `:Updater`, `:Games` and `:Sample` to their existing unsuffixed directories. The Android sample application is `:Sample-android` at `Sample/androidApp`; `:Sample` contains shared UI and the desktop entry point.
 
 ```sh
 ./gradlew desktopTest :Sample:desktopJar :Sample-android:assembleDebug :Design:checkTemplates
