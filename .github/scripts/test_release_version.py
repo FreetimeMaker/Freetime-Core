@@ -6,7 +6,17 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater", "Games")
+MODULES = (
+    "Core",
+    "Design",
+    "Browser",
+    "Donations",
+    "FreetimeWarn",
+    "Notifications",
+    "Store",
+    "Updater",
+    "Games",
+)
 
 
 class ReleaseVersionTests(unittest.TestCase):
@@ -27,18 +37,18 @@ class ReleaseVersionTests(unittest.TestCase):
         self.assertIn("version = releaseVersion.get()", script)
         self.assertRegex(
             script,
-            r'commandLine\(\s*pythonExecutable\.get\(\),\s*'
+            r"commandLine\(\s*pythonExecutable\.get\(\),\s*"
             r'"\.github/scripts/consolidate_kmp_publications\.py",\s*'
-            r'releaseVersion\.get\(\)\s*,?\s*\)',
+            r"releaseVersion\.get\(\)\s*,?\s*\)",
         )
 
     def test_maven_local_uses_only_the_unified_publication(self):
         script = (ROOT / "build.gradle.kts").read_text(encoding="utf-8")
         self.assertRegex(
             script,
-            r'tasks\.withType<PublishToMavenLocal>\(\)\.configureEach\s*\{'
+            r"tasks\.withType<PublishToMavenLocal>\(\)\.configureEach\s*\{"
             r'[^}]*if\s*\(name != "publishUnifiedPublicationToMavenLocal"\)'
-            r'\s*enabled\s*=\s*false\s*\}',
+            r"\s*enabled\s*=\s*false\s*\}",
         )
 
     def test_platform_sdk_versions_match_catalog(self):
@@ -53,7 +63,11 @@ class ReleaseVersionTests(unittest.TestCase):
     def test_current_dependency_examples_match_catalog(self):
         for path in [
             ROOT / "README.md",
-            *(ROOT / module / "README.md" for module in MODULES if module not in ("Store", "Updater", "Games")),
+            *(
+                ROOT / module / "README.md"
+                for module in MODULES
+                if module not in ("Store", "Updater", "Games")
+            ),
         ]:
             with self.subTest(path=path):
                 coordinates = re.findall(
@@ -95,7 +109,11 @@ class ReleaseVersionTests(unittest.TestCase):
     def test_latest_changelog_matches_catalog(self):
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
-        releases = re.findall(r"^## (\d+\.\d+\.\d+) -", changelog, re.MULTILINE)
+        releases = re.findall(
+            r"^## (\d+\.\d+\.\d+)(?: - \d{4}-\d{2}-\d{2}| \(unreleased\))$",
+            changelog,
+            re.MULTILINE,
+        )
         self.assertTrue(releases)
         self.assertEqual(self.version, releases[0])
 

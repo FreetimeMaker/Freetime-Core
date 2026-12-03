@@ -15,7 +15,7 @@ android {
         applicationId = "com.freetime.sample"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
-        versionCode = 7
+        versionCode = 8
         versionName = project.version.toString()
     }
     buildFeatures { compose = true }

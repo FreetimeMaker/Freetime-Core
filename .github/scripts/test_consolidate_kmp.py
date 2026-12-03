@@ -18,7 +18,7 @@ from consolidate_kmp_publications import (
     consolidate,
 )
 
-VERSION = "4.0.1"
+VERSION = "4.1.0"
 
 
 class ConsolidationTests(unittest.TestCase):

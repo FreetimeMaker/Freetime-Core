@@ -4,9 +4,12 @@ All notable changes to Freetime Core are documented here.
 
 The project follows semantic versioning. Versions below **v4.0.1** are available only through [JitPack](https://jitpack.io/) and are no longer supported.
 
-## Unreleased
+## 4.1.0 (unreleased)
 
 - Integrated the Kotlin Multiplatform `Store` and `Updater` modules from Luma Libraries for Android and desktop JVM. Existing `Core` and `Donations` modules are unchanged.
+
+- Added the `Games` KMP API for game-scoped services and in-game notifications.
+- Updated the Android compile SDK to 37.2 for current dependencies.
 
 ## 4.0.2 - 2026-11-24
 
