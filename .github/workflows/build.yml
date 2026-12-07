@@ -25,16 +25,20 @@ jobs:
               shell: bash
               run: |
                   set -euo pipefail
-                  VERSION="$(sed -n 's/^freetime = "\([^"]*\)"/\1/p' gradle/libs.versions.toml | head -n1)"
-                  if [[ -z "$VERSION" ]]; then
-                    echo "Missing [versions].freetime in gradle/libs.versions.toml"
-                    exit 1
-                  fi
-                  if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
-                    echo "Invalid Freetime Core version: $VERSION"
-                    exit 1
-                  fi
-                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+                  python3 - <<'PY'
+                  import os
+                  import re
+                  import tomllib
+
+                  with open("gradle/libs.versions.toml", "rb") as catalog:
+                      version = tomllib.load(catalog).get("versions", {}).get("freetime")
+                  if not version:
+                      raise SystemExit("Missing [versions].freetime in gradle/libs.versions.toml")
+                  if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?", version):
+                      raise SystemExit(f"Invalid Freetime Core version: {version}")
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                      output.write(f"version={version}\n")
+                  PY
 
             - uses: actions/setup-java@v6
               with:
