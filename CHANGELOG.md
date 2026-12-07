@@ -4,7 +4,7 @@ All notable changes to Freetime Core are documented here.
 
 The project follows semantic versioning. Versions below **v4.0.1** are available only through [JitPack](https://jitpack.io/) and are no longer supported.
 
-## 4.1.0 (unreleased)
+## 4.1.0 - 2026-12-03
 
 - Integrated the Kotlin Multiplatform `Store` and `Updater` modules from Luma Libraries for Android and desktop JVM. Existing `Core` and `Donations` modules are unchanged.
 
