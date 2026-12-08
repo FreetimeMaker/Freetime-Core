@@ -7,14 +7,14 @@ package com.freetime.sample
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -35,14 +35,16 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.freetime.browser.BrowserMode
 import com.freetime.browser.BrowserOptions
@@ -51,9 +53,13 @@ import com.freetime.browser.FreetimeBrowserScreen
 import com.freetime.browser.rememberBrowserLauncher
 import com.freetime.core.FreetimeCore
 import com.freetime.design.AppTheme
+import com.freetime.design.DesignAccessibilitySettings
+import com.freetime.design.DesignAdaptiveNavigation
+import com.freetime.design.DesignNavigationDestination
 import com.freetime.design.FloatingBottomNavigationBar
 import com.freetime.design.FloatingBottomNavigationGlassRoot
 import com.freetime.design.FloatingBottomNavigationItem
+import com.freetime.design.ProvideDesignAccessibility
 import com.freetime.design.ThemeMode
 import com.freetime.donations.DonationTarget
 import com.freetime.donations.FreetimeDonationScreen
@@ -65,7 +71,41 @@ fun SampleApp() {
     var floatingBottomNavigationGlassEnabled by remember {
         mutableStateOf(true)
     }
-    var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedTab by rememberSaveable { mutableStateOf("design") }
+    var themeName by rememberSaveable {
+        mutableStateOf(ThemeMode.AUTO_TIME.name)
+    }
+    var reduceMotion by rememberSaveable { mutableStateOf(false) }
+    var reduceTransparency by rememberSaveable { mutableStateOf(false) }
+    var highContrast by rememberSaveable { mutableStateOf(false) }
+    val destinations =
+        listOf(
+            DesignNavigationDestination(
+                "design",
+                "Design",
+                { Icon(Icons.Default.Home, null) },
+            ),
+            DesignNavigationDestination(
+                "settings",
+                "Settings",
+                { Icon(Icons.Default.Settings, null) },
+            ),
+            DesignNavigationDestination(
+                "browser",
+                "Browser",
+                { Icon(Icons.Default.Search, null) },
+            ),
+            DesignNavigationDestination(
+                "donate",
+                "Donate",
+                { Icon(Icons.Default.Add, null) },
+            ),
+            DesignNavigationDestination(
+                "catalog",
+                "Catalog",
+                { Icon(Icons.Default.Home, null) },
+            ),
+        )
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -74,146 +114,159 @@ fun SampleApp() {
     }
 
     AppTheme(
-        themeMode = ThemeMode.AUTO_TIME,
+        themeMode = ThemeMode.valueOf(themeName),
         lightHour = 7,
         darkHour = 19,
         floatingBottomNavigationGlassEnabled =
             floatingBottomNavigationGlassEnabled,
     ) {
-        FloatingBottomNavigationGlassRoot(
-            modifier = Modifier.fillMaxSize(),
-            source = {
-                Box(
-                    Modifier.fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(
-                                    MaterialTheme.colorScheme.background,
-                                    MaterialTheme.colorScheme.primaryContainer
-                                        .copy(alpha = 0.35f),
-                                    MaterialTheme.colorScheme.tertiaryContainer
-                                        .copy(alpha = 0.25f),
+        ProvideDesignAccessibility(
+            DesignAccessibilitySettings(
+                reduceTransparency,
+                reduceMotion,
+                highContrast,
+            ),
+        ) {
+            FloatingBottomNavigationGlassRoot(
+                modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+                source = {
+                    Box(
+                        Modifier.fillMaxSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(
+                                        MaterialTheme.colorScheme.background,
+                                        MaterialTheme.colorScheme
+                                            .primaryContainer
+                                            .copy(alpha = 0.35f),
+                                        MaterialTheme.colorScheme
+                                            .tertiaryContainer
+                                            .copy(alpha = 0.25f),
+                                    ),
                                 ),
                             ),
-                        ),
-                )
-            },
-        ) {
-            Scaffold(
-                containerColor = Color.Transparent,
-                snackbarHost = { SnackbarHost(snackbarHostState) },
-                topBar = {
-                    Row(
-                        modifier =
-                            Modifier.fillMaxWidth()
-                                .background(
-                                    MaterialTheme.colorScheme.surfaceContainer,
-                                )
-                                .padding(horizontal = 18.dp, vertical = 14.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            "Freetime Core",
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                        Text(
-                            FreetimeCore.SDK_VERSION,
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-                },
-                bottomBar = {
-                    val barItems =
-                        listOf(
-                            FloatingBottomNavigationItem(
-                                label = "Design",
-                                icon = {
-                                    Icon(
-                                        Icons.Default.Home,
-                                        contentDescription = "Design",
-                                    )
-                                },
-                            ),
-                            FloatingBottomNavigationItem(
-                                label = "Settings",
-                                icon = {
-                                    Icon(
-                                        Icons.Default.Settings,
-                                        contentDescription = "Settings",
-                                    )
-                                },
-                            ),
-                            FloatingBottomNavigationItem(
-                                label = "Donate",
-                                icon = {
-                                    Icon(
-                                        Icons.Default.Add,
-                                        contentDescription = "Donate",
-                                    )
-                                },
-                            ),
-                        )
-
-                    FloatingBottomNavigationBar(
-                        items = barItems,
-                        selectedItemIndex =
-                            when (selectedTab) {
-                                0 -> 0
-                                1 -> 1
-                                3 -> 2
-                                else -> 0
-                            },
-                        onItemSelected = { position ->
-                            selectedTab =
-                                when (position) {
-                                    0 -> 0
-                                    1 -> 1
-                                    else -> 3
-                                }
-                        },
-                        searchItem =
-                            FloatingBottomNavigationItem(
-                                label = "Browser",
-                                icon = {
-                                    Icon(
-                                        Icons.Default.Search,
-                                        contentDescription = "Browser",
-                                    )
-                                },
-                            ),
-                        searchSelected = selectedTab == 2,
-                        onSearchSelected = { selectedTab = 2 },
                     )
                 },
-            ) { innerPadding ->
-                when (selectedTab) {
-                    0 ->
-                        DesignSample(
-                            modifier = Modifier.padding(innerPadding),
-                            showMessage = showMessage,
-                        )
-                    1 ->
-                        SettingsSample(
-                            modifier = Modifier.padding(innerPadding),
-                            floatingBottomNavigationGlassEnabled =
-                                floatingBottomNavigationGlassEnabled,
-                            onFloatingBottomNavigationGlassEnabledChange = {
-                                floatingBottomNavigationGlassEnabled = it
-                            },
-                        )
-                    2 ->
-                        BrowserSample(
-                            modifier = Modifier.padding(innerPadding),
-                            showMessage = showMessage,
-                        )
-                    else ->
-                        DonationSample(
-                            modifier = Modifier.padding(innerPadding),
-                            showMessage = showMessage,
-                        )
+            ) {
+                Scaffold(
+                    containerColor = Color.Transparent,
+                    snackbarHost = { SnackbarHost(snackbarHostState) },
+                    topBar = {
+                        Row(
+                            modifier =
+                                Modifier.fillMaxWidth()
+                                    .background(
+                                        MaterialTheme.colorScheme
+                                            .surfaceContainer,
+                                    )
+                                    .padding(
+                                        horizontal = 18.dp,
+                                        vertical = 14.dp,
+                                    ),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                "Freetime Core",
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                            Text(
+                                FreetimeCore.SDK_VERSION,
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                        }
+                    },
+                ) { innerPadding ->
+                    BoxWithConstraints(
+                        Modifier.fillMaxSize().padding(innerPadding),
+                    ) {
+                        DesignAdaptiveNavigation(
+                            destinations,
+                            selectedTab,
+                            { selectedTab = it },
+                            maxWidth,
+                            Modifier.fillMaxSize(),
+                        ) {
+                            when (selectedTab) {
+                                "design" -> DesignSample(Modifier, showMessage)
+                                "settings" ->
+                                    Column(
+                                        Modifier.fillMaxSize()
+                                            .verticalScroll(
+                                                rememberScrollState(),
+                                            )
+                                            .padding(16.dp),
+                                        verticalArrangement =
+                                            Arrangement.spacedBy(12.dp),
+                                    ) {
+                                        Text("Theme mode: " + themeName)
+                                        ThemeMode.entries.forEach { mode ->
+                                            Button(
+                                                onClick = {
+                                                    themeName = mode.name
+                                                },
+                                            ) {
+                                                Text(mode.name)
+                                            }
+                                        }
+                                        AppearanceToggle(
+                                            "Floating navigation glass",
+                                            floatingBottomNavigationGlassEnabled,
+                                        ) {
+                                            floatingBottomNavigationGlassEnabled =
+                                                it
+                                        }
+                                        AppearanceToggle(
+                                            "Reduce motion",
+                                            reduceMotion,
+                                        ) {
+                                            reduceMotion = it
+                                        }
+                                        AppearanceToggle(
+                                            "Reduce transparency",
+                                            reduceTransparency,
+                                        ) {
+                                            reduceTransparency = it
+                                        }
+                                        AppearanceToggle(
+                                            "High contrast",
+                                            highContrast,
+                                        ) {
+                                            highContrast = it
+                                        }
+                                        Text(
+                                            "Session preferences; accessibility controls affect participating Design components, not every Material animation or color. AUTO_TIME: light 07:00 to 19:00.",
+                                        )
+                                    }
+                                "browser" ->
+                                    BrowserSample(Modifier, showMessage)
+                                "donate" ->
+                                    DonationSample(Modifier, showMessage)
+                                "catalog" -> CatalogSample(showMessage)
+                            }
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun AppearanceToggle(
+    label: String,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(label, Modifier.weight(1f))
+        Switch(
+            checked,
+            onChange,
+            modifier = Modifier.semantics { contentDescription = label },
+        )
     }
 }
 
@@ -276,60 +329,31 @@ private fun DesignSample(
             placeholder = { Text("Material 3 Expressive…") },
         )
 
+        FloatingBottomNavigationBar(
+            items =
+                listOf(
+                    FloatingBottomNavigationItem(
+                        "Preview",
+                        { Icon(Icons.Default.Home, null) },
+                    ),
+                    FloatingBottomNavigationItem(
+                        "Action",
+                        { Icon(Icons.Default.Add, null) },
+                    ),
+                ),
+            selectedItemIndex = 0,
+            onItemSelected = { showMessage("Glass preview action: $it") },
+            searchItem =
+                FloatingBottomNavigationItem(
+                    "Search",
+                    { Icon(Icons.Default.Search, null) },
+                ),
+            onSearchSelected = { showMessage("Glass preview search") },
+        )
+
         ExpressiveButton(
             "Show message",
             { showMessage("Hello from Material 3 Expressive") },
-        )
-    }
-}
-
-@Composable
-private fun SettingsSample(
-    modifier: Modifier,
-    floatingBottomNavigationGlassEnabled: Boolean,
-    onFloatingBottomNavigationGlassEnabledChange: (Boolean) -> Unit,
-) {
-    Column(
-        modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(
-            "Global appearance",
-            style = MaterialTheme.typography.headlineMedium,
-        )
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Row(
-                Modifier.fillMaxWidth().padding(18.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        "Bottom navigation Liquid Glass",
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        "Only the floating bottom navigation uses Liquid Glass.",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(Modifier.width(16.dp))
-                Switch(
-                    checked = floatingBottomNavigationGlassEnabled,
-                    onCheckedChange =
-                        onFloatingBottomNavigationGlassEnabledChange,
-                )
-            }
-        }
-
-        Text(
-            "Theme mode defaults to light from 07:00 and dark from 19:00.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

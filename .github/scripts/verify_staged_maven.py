@@ -5,11 +5,24 @@ import json
 import re
 from pathlib import Path
 
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater", "Games")
+MODULES = (
+    "Core",
+    "Design",
+    "Browser",
+    "Donations",
+    "FreetimeWarn",
+    "Notifications",
+    "Store",
+    "Updater",
+    "Games"
+)
 
 
 def release_files(staging, version):
-    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[.-][0-9A-Za-z.-]+)?", version):
+    if not re.fullmatch(
+        r"[0-9]+\.[0-9]+\.[0-9]+(?:[.-][0-9A-Za-z.-]+)?",
+        version
+    ):
         raise ValueError(f"Invalid release version: {version}")
     staging = Path(staging)
     files = set()
@@ -36,7 +49,10 @@ def release_files(staging, version):
             raise ValueError(
                 f"Invalid module JSON: {metadata_path}: {error}"
             ) from error
-        if not isinstance(metadata, dict) or metadata.get("formatVersion") != "1.1":
+        if not isinstance(
+            metadata,
+            dict
+        ) or metadata.get("formatVersion") != "1.1":
             raise ValueError(
                 f"Invalid module formatVersion (expected 1.1): {metadata_path}"
             )
@@ -66,7 +82,11 @@ def release_files(staging, version):
                 raise ValueError(f"Missing variant attributes: {metadata_path}")
             platform = attributes.get("org.jetbrains.kotlin.platform.type")
             usage = attributes.get("org.gradle.usage")
-            if platform not in ("common", "androidJvm", "jvm") or not isinstance(
+            if platform not in (
+                "common",
+                "androidJvm",
+                "jvm"
+            ) or not isinstance(
                 usage, str
             ):
                 raise ValueError(
@@ -97,7 +117,12 @@ def release_files(staging, version):
             common_metadata = platform == "common" and usage == "kotlin-metadata"
             if attributes.get("org.gradle.category") != "documentation" and (
                 common_metadata
-                or usage in ("kotlin-api", "java-api", "kotlin-runtime", "java-runtime")
+                or usage in (
+                    "kotlin-api",
+                    "java-api",
+                    "kotlin-runtime",
+                    "java-runtime"
+                )
             ):
                 if expected not in urls:
                     raise ValueError(
@@ -122,7 +147,11 @@ def release_files(staging, version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version")
-    parser.add_argument("--staging", type=Path, default=Path("build/public-maven"))
+    parser.add_argument(
+        "--staging",
+        type=Path,
+        default=Path("build/public-maven")
+    )
     args = parser.parse_args()
     try:
         files = release_files(args.staging, args.version)

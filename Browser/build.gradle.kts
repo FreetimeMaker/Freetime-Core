@@ -5,6 +5,14 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+// The Compose plugin leaves this device-test-only task's output unconfigured.
+// Browser's device tests have no Compose resources; revisit when adding any.
+tasks
+    .matching {
+        it.name == "copyAndroidDeviceTestComposeResourcesToAndroidAssets"
+    }
+    .configureEach { enabled = false }
+
 kotlin {
     androidLibrary {
         namespace = "com.freetime.browser"
@@ -15,7 +23,14 @@ kotlin {
                 }
         }
         minSdk = libs.versions.minSdk.get().toInt()
+        testNamespace = "com.freetime.browser.test"
         withHostTestBuilder {}.configure {}
+        withDeviceTestBuilder {}
+            .configure {
+                applicationId = "com.freetime.browser.test"
+                instrumentationRunner =
+                    "androidx.test.runner.AndroidJUnitRunner"
+            }
     }
     jvm("desktop")
     jvmToolchain(17)
@@ -27,6 +42,18 @@ kotlin {
             implementation(compose.foundation)
             implementation(project(":Design"))
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.activity.compose)
+        }
         commonTest.dependencies { implementation(kotlin("test")) }
+        getByName("androidDeviceTest").dependencies {
+            implementation(libs.androidx.test.runner)
+            implementation(libs.androidx.test.ext.junit)
+            implementation(
+                project.dependencies.platform(libs.androidx.compose.bom),
+            )
+            implementation("androidx.compose.ui:ui-test-junit4")
+            implementation("androidx.compose.ui:ui-test-manifest")
+        }
     }
 }

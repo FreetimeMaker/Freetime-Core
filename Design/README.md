@@ -4,6 +4,153 @@ Material 3 Expressive, Material You, floating Liquid Glass navigation and an opt
 
 The default app theme uses Liquid Glass only for the floating bottom navigation. The opt-in full-glass templates additionally provide refracting content surfaces; normal app UI remains Material 3 Expressive unless these components are chosen explicitly.
 
+## Shared status UI (Android and Desktop)
+
+`com.freetime.design.DesignStatusContent(status, title, modifier, message,
+actionLabel, onAction)` renders Material3 typography, a loading indicator and an
+optional native text button. `DesignStatus` has `Loading`, `Empty`, `Offline`
+and `Error`. The host supplies **all** strings, including translated titles,
+messages and action labels; there is no exception-to-message mapping or network
+monitor. `actionLabel` and `onAction` must both be present or both absent.
+
+```kotlin
+DesignStatusContent(
+    status = DesignStatus.Offline,
+    title = strings.offlineTitle,
+    message = strings.offlineMessage,
+    actionLabel = strings.retry,
+    onAction = ::retry,
+)
+```
+
+The title is a semantic heading and the status region is a polite live region.
+The action has a minimum 48dp height. With reduced motion, loading remains a
+static host-owned title rather than an indeterminate animation. Non-loading
+states intentionally share the same neutral presentation: their meaning comes
+from host text, not only color or an unlabelled icon. This is inline content,
+not a full-screen replacement: keep navigation, filters and back controls outside
+it. The host resolves loading/empty/error precedence and provides scrolling if
+needed for large font sizes or small heights.
+
+## Adaptive navigation
+
+All APIs are in `com.freetime.design` and work under an app-owned Material3 or
+Expressive theme. No navigation dependency or route/back-stack ownership is added.
+
+```kotlin
+val destinations =
+    listOf(
+        DesignNavigationDestination("home", strings.home) {
+            Icon(homeIcon, contentDescription = null)
+        },
+        DesignNavigationDestination("settings", strings.settings) {
+            Icon(settingsIcon, contentDescription = null)
+        },
+    )
+
+DesignAdaptiveNavigation(
+    destinations = destinations,
+    selectedId = selectedDestinationId,
+    onDestinationSelected = { selectedDestinationId = it },
+    windowWidth = windowWidthDp,
+    modifier = Modifier.fillMaxSize(),
+) {
+    // Render the host's selected route here.
+}
+```
+
+`designNavigationType(windowWidth)` chooses bottom navigation below 600dp,
+`NavigationRail` from 600dp, and a 280dp `PermanentDrawerSheet` from 840dp.
+Compact navigation reads `LocalFloatingBottomNavigationGlassEnabled`: when true,
+it uses the existing `FloatingBottomNavigationBar` capsule with **all** destinations
+in their original order, without a separate search action. Index/ID conversion is
+confined to this boundary; null or missing selected IDs remain `-1`, with no
+selected semantics or visible indicator on the first destination. When false,
+it uses native `NavigationBar`. Accessibility flags still override glass optics
+with the opaque floating fallback. Rail and drawer remain native Material3;
+they do not render Liquid Glass, regardless of the flag.
+
+For refraction, wrap the shell in `FloatingBottomNavigationGlassRoot(source =
+{ AppBackground() }) { DesignAdaptiveNavigation(/* host arguments */) { /* route */ } }`.
+The source must be a sibling background, never the shell/content itself. Without
+that root, the enabled compact capsule uses its existing Material fallback.
+The new capsule-only `FloatingBottomNavigationBar(items, selectedItemIndex,
+onItemSelected, modifier)` overload also works independently; it leaves system
+and IME insets to its host. The original search-enabled overload is unchanged.
+Supply the **full available window width**, not the remaining content width;
+width must be finite and non-negative. Give the shell bounded height. The host
+owns system-bar, display-cutout and IME insets (the new surfaces use zero insets),
+state saving, routing and back handling. Content has one composition location
+across width changes; resizing does not itself invoke selection callbacks.
+Rail and drawer destinations scroll vertically for short windows.
+
+IDs must be unique, non-blank, stable and independent of translated labels or list
+position. Selection is completely hoisted. `designNavigationSelectedIndex(ids,
+selectedId)` returns `-1` for null/removed IDs; no destination is silently selected
+and no callback fires. Hosts must choose a route fallback when removing the active
+destination. An empty list hides navigation. Native components retain selection,
+click, focus and accessibility semantics and at least 48dp-high hit areas; use
+unlabelled decorative icons because labels already name each destination.
+Bottom bars are intended for a small top-level set (typically 3–5); there is no
+custom overflow menu. Native Material3 rendering deliberately reuses the current
+theme rather than adding another component framework. The original standalone
+floating Liquid Glass API retains its optional-at-call-site search split; the
+adaptive shell never infers a search destination from a label or position.
+
+## Central accessibility policy
+
+```kotlin
+ProvideDesignAccessibility(
+    DesignAccessibilitySettings(
+        reduceTransparency = settings.reduceTransparency,
+        reduceMotion = settings.reduceMotion,
+        highContrast = settings.highContrast,
+    ),
+) {
+    AppTheme { AppContent() }
+}
+```
+
+`LocalDesignAccessibilitySettings` defaults to all flags false, preserving opt-in
+glass behavior. The host loads/persists preferences and combines OS preferences;
+this library does not detect system settings. Each of the three flags disables
+`glassEffectsEnabled`: existing floating navigation and the full-glass
+`LiquidGlassSurface` primitive use opaque Material surfaces with no blur,
+refraction or backdrop sampling in that surface. Full-glass foregrounds use
+`onSurface`; floating selection uses `secondaryContainer/onSecondaryContainer`.
+No theme wrapper signature has changed. The provider also works with app-owned
+themes and should wrap every separately rooted window.
+
+`reduceMotion` additionally removes floating-navigation indicator travel,
+scale/squash, decorative press animations and drag-to-select; ordinary clicks and
+keyboard/accessibility actions still work, selection changes immediately, and
+floating geometry stays unchanged. `DesignStatusContent` omits its animated
+spinner. The policy is **not** a global animation override: native Material
+animations, custom host animation and full-glass adapters' native foreground
+animations still follow Compose/OS behavior. `highContrast` enforces opaque,
+paired Material roles, not a WCAG guarantee for arbitrary host color schemes or
+icon slot colors. Supply an accessible host color scheme and test large text,
+TalkBack/Desktop screen readers and keyboard traversal in the actual app.
+Backdrop roots may still record the host background; disabled surfaces never
+sample it. Existing floating navigation expects enough width for its tabs and
+separate search action; the adaptive compact capsule omits that separate action
+but still requires enough width for its destination set. Disable the floating
+glass flag to use the native compact bar in especially narrow windows. Its search button now exposes its host label and selection semantics,
+and floating tabs expose selected semantics as well.
+
+### Validation
+
+Pure common tests cover width boundaries/invalid widths, ID reorder/removal,
+invalid IDs, and all combinations of accessibility flags:
+
+```sh
+sh gradlew :Design:desktopTest
+sh gradlew :Design:checkTemplates
+```
+
+There is no Compose UI-test harness in this module; screen-reader output,
+minimum target geometry and visual contrast require host/device UI checks.
+
 ## Dependency
 
 Version **4.1.0** becomes available here once it is published.

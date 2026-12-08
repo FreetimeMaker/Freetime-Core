@@ -63,6 +63,9 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -154,11 +157,56 @@ fun FloatingBottomNavigationBar(
     modifier: Modifier = Modifier,
     searchSelected: Boolean = false,
 ) {
+    FloatingBottomNavigationBarContent(
+        items,
+        selectedItemIndex,
+        onItemSelected,
+        searchItem,
+        onSearchSelected,
+        modifier,
+        searchSelected,
+        applyWindowInsets = true,
+    )
+}
+
+/** Capsule-only variant. The host owns system and IME insets. */
+@Composable
+fun FloatingBottomNavigationBar(
+    items: List<FloatingBottomNavigationItem>,
+    selectedItemIndex: Int,
+    onItemSelected: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FloatingBottomNavigationBarContent(
+        items,
+        selectedItemIndex,
+        onItemSelected,
+        null,
+        null,
+        modifier,
+        searchSelected = false,
+        applyWindowInsets = false,
+    )
+}
+
+@Composable
+private fun FloatingBottomNavigationBarContent(
+    items: List<FloatingBottomNavigationItem>,
+    selectedItemIndex: Int,
+    onItemSelected: (Int) -> Unit,
+    searchItem: FloatingBottomNavigationItem?,
+    onSearchSelected: (() -> Unit)?,
+    modifier: Modifier,
+    searchSelected: Boolean,
+    applyWindowInsets: Boolean,
+) {
     if (items.isEmpty()) return
 
     val backdrop = LocalFloatingBottomNavigationBackdrop.current
     val glassEnabled =
-        LocalFloatingBottomNavigationGlassEnabled.current && backdrop != null
+        LocalFloatingBottomNavigationGlassEnabled.current &&
+            backdrop != null &&
+            LocalDesignAccessibilitySettings.current.glassEffectsEnabled
     val isDark = LocalIsDarkTheme.current
     val layer = rememberGraphicsLayer()
     val barPress = rememberNavigationGlassPress()
@@ -209,9 +257,15 @@ fun FloatingBottomNavigationBar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(WindowInsets.navigationBars.asPaddingValues())
-                .padding(bottom = 8.dp)
-                .imePadding(),
+                .then(
+                    if (applyWindowInsets)
+                        Modifier.padding(
+                                WindowInsets.navigationBars.asPaddingValues(),
+                            )
+                            .imePadding()
+                    else Modifier,
+                )
+                .padding(bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
@@ -235,19 +289,21 @@ fun FloatingBottomNavigationBar(
                 )
             }
 
-            Spacer(Modifier.size(SearchGap))
+            if (searchItem != null && onSearchSelected != null) {
+                Spacer(Modifier.size(SearchGap))
 
-            FloatingNavigationSearchButton(
-                item = searchItem,
-                selected = searchSelected,
-                onClick = onSearchSelected,
-                backdrop = backdrop,
-                glassEnabled = glassEnabled,
-                isDark = isDark,
-                layer = layer,
-                luminance = luminance.value,
-                press = searchPress,
-            )
+                FloatingNavigationSearchButton(
+                    item = searchItem,
+                    selected = searchSelected,
+                    onClick = onSearchSelected,
+                    backdrop = backdrop,
+                    glassEnabled = glassEnabled,
+                    isDark = isDark,
+                    layer = layer,
+                    luminance = luminance.value,
+                    press = searchPress,
+                )
+            }
         }
     }
 }
@@ -265,6 +321,7 @@ private fun FloatingNavigationCapsule(
     luminance: Float,
     press: NavigationGlassPress,
 ) {
+    val reduceMotion = LocalDesignAccessibilitySettings.current.reduceMotion
     val density = LocalDensity.current
     val count = items.size
     val tabWidth =
@@ -284,8 +341,8 @@ private fun FloatingNavigationCapsule(
             )
         }
 
-    LaunchedEffect(selectedItemIndex, count) {
-        if (selectedItemIndex in 0 until count) {
+    LaunchedEffect(selectedItemIndex, count, reduceMotion) {
+        if (!reduceMotion && selectedItemIndex in 0 until count) {
             motion.animateTo(selectedItemIndex)
         }
     }
@@ -294,7 +351,9 @@ private fun FloatingNavigationCapsule(
         modifier =
             Modifier.height(NavigationBarHeight)
                 .width(tabWidth * count + NavigationInset * 2)
-                .pointerInput(press) { observeNavigationPress(press) },
+                .pointerInput(press, reduceMotion) {
+                    if (!reduceMotion) observeNavigationPress(press)
+                },
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(
@@ -311,7 +370,7 @@ private fun FloatingNavigationCapsule(
                     ),
         )
 
-        val indicatorPress = motion.pressProgress
+        val indicatorPress = if (reduceMotion) 0f else motion.pressProgress
         val indicatorVelocity = motion.velocity
 
         Box(
@@ -324,14 +383,21 @@ private fun FloatingNavigationCapsule(
                         alpha =
                             if (selectedItemIndex in items.indices) 1f else 0f
                         val value =
-                            if (ltr) motion.position
+                            if (reduceMotion) {
+                                if (ltr) selectedItemIndex.toFloat()
+                                else (count - 1 - selectedItemIndex).toFloat()
+                            } else if (ltr) motion.position
                             else (count - 1) - motion.position
                         translationX = value * tabWidthPx + insetPx
 
                         val velocityWarp =
                             (indicatorVelocity / 10f).coerceIn(-0.2f, 0.2f)
-                        scaleX = motion.scale / (1f - velocityWarp * 0.75f)
-                        scaleY = motion.scale * (1f - velocityWarp * 0.25f)
+                        scaleX =
+                            if (reduceMotion) 1f
+                            else motion.scale / (1f - velocityWarp * 0.75f)
+                        scaleY =
+                            if (reduceMotion) 1f
+                            else motion.scale * (1f - velocityWarp * 0.25f)
 
                         // Keep the composited selection layer capsule-shaped
                         // while it
@@ -354,7 +420,8 @@ private fun FloatingNavigationCapsule(
             modifier =
                 Modifier.matchParentSize()
                     .padding(horizontal = NavigationInset)
-                    .pointerInput(motion, tabWidthPx, ltr) {
+                    .pointerInput(motion, tabWidthPx, ltr, reduceMotion) {
+                        if (reduceMotion) return@pointerInput
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             motion.press(scope)
@@ -415,7 +482,12 @@ private fun FloatingNavigationCapsule(
                 val selected = index == selectedItemIndex
                 val contentColor =
                     if (selected) {
-                        MaterialTheme.colorScheme.primary
+                        if (
+                            !LocalDesignAccessibilitySettings.current
+                                .glassEffectsEnabled
+                        )
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        else MaterialTheme.colorScheme.primary
                     } else {
                         MaterialTheme.colorScheme.onSurface
                     }
@@ -424,13 +496,15 @@ private fun FloatingNavigationCapsule(
                     modifier =
                         Modifier.width(tabWidth)
                             .fillMaxHeight()
+                            .semantics { this.selected = selected }
                             .clip(NavigationCapsuleShape)
                             .clickable(
                                 interactionSource = null,
                                 indication = null,
                                 role = Role.Tab,
                             ) {
-                                motion.animateTo(scope, index)
+                                if (!reduceMotion)
+                                    motion.animateTo(scope, index)
                                 onItemSelected(index)
                             },
                     verticalArrangement =
@@ -466,6 +540,7 @@ private fun FloatingNavigationSearchButton(
     luminance: Float,
     press: NavigationGlassPress,
 ) {
+    val reduceMotion = LocalDesignAccessibilitySettings.current.reduceMotion
     val color =
         if (selected) MaterialTheme.colorScheme.primary
         else MaterialTheme.colorScheme.onSurface
@@ -482,7 +557,13 @@ private fun FloatingNavigationSearchButton(
                     shape = CircleShape,
                     press = press,
                 )
-                .pointerInput(press) { observeNavigationPress(press) }
+                .pointerInput(press, reduceMotion) {
+                    if (!reduceMotion) observeNavigationPress(press)
+                }
+                .semantics {
+                    this.selected = selected
+                    contentDescription = item.label
+                }
                 .clickable(
                     interactionSource = null,
                     indication = null,
@@ -511,7 +592,13 @@ private fun Modifier.navigationGlass(
         return clip(shape)
             .background(
                 MaterialTheme.colorScheme.surfaceContainerHighest.copy(
-                    alpha = 0.8f,
+                    alpha =
+                        if (
+                            LocalDesignAccessibilitySettings.current
+                                .glassEffectsEnabled
+                        )
+                            0.8f
+                        else 1f,
                 ),
             )
     }
@@ -593,7 +680,17 @@ private fun Modifier.selectionGlass(
     if (!enabled || backdrop == null) {
         return clip(NavigationCapsuleShape)
             .background(
-                MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f),
+                if (
+                    !LocalDesignAccessibilitySettings.current
+                        .glassEffectsEnabled
+                )
+                    MaterialTheme.colorScheme.secondaryContainer.copy(
+                        alpha = 1f,
+                    )
+                else
+                    MaterialTheme.colorScheme.surfaceContainer.copy(
+                        alpha = 0.88f,
+                    ),
             )
     }
 

@@ -3,5 +3,10 @@
     tabWidth: 4,
     semi: false,
     singleQuote: true,
-    plugins: [prettier-android],
+    plugins:
+        [
+            prettier-android,
+            prettier-py,
+            prettier-plugin-markdown-compact-tables,
+        ],
 }

@@ -203,7 +203,10 @@ class StagedMavenTests(unittest.TestCase):
 
     def test_cli_validates_staging(self):
         with (
-            patch("sys.argv", ["verify", "1.0.0", "--staging", str(self.staging)]),
+            patch(
+                "sys.argv",
+                ["verify", "1.0.0", "--staging", str(self.staging)]
+            ),
             contextlib.redirect_stdout(io.StringIO()) as stdout,
         ):
             verify.main()

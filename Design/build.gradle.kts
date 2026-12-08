@@ -20,6 +20,9 @@ kotlin {
     jvmToolchain(17)
 
     sourceSets {
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
         commonMain.dependencies {
             api(compose.ui)
             api(compose.foundation)

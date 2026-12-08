@@ -97,9 +97,13 @@ fun LiquidGlassSurface(
             alpha = if (dark) 0.65f else 0.72f,
         )
     val paint =
-        if (backdrop == null) {
+        if (
+            backdrop == null ||
+                !com.freetime.design.LocalDesignAccessibilitySettings.current
+                    .glassEffectsEnabled
+        ) {
             Modifier.background(
-                MaterialTheme.colorScheme.surfaceContainerHigh,
+                MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 1f),
                 shape,
             )
         } else {

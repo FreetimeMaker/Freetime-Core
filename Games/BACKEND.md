@@ -8,23 +8,23 @@ The base path is `/v1/games/{gameId}`. Authenticate each request, for example wi
 
 URL-encode each path parameter and send JSON fields in lower camel case as named in `LumaGames.kt`. The API returns the corresponding model or a JSON array for list operations, and no body for `204`. Keep cursors opaque and bound to their game, player and endpoint. Encode all Kotlin `Long` fields as decimal JSON strings to preserve signed 64-bit precision across runtimes; nullable fields may be `null`.
 
-| Method and path (relative to the game)              | Request and success response                                                                              |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `GET /achievements`                                 | `200` with achievement list                                                                               |
-| `PUT /achievements/{achievementId}/unlock`          | `200` with unlocked achievement; repeat calls return the same state                                       |
-| `GET /saves/{slotId}`                               | `200` with save; `404 NOT_FOUND` for an empty slot **after** authorization                                |
-| `PUT /saves/{slotId}`                               | `{ "payload": "…", "expectedRevision": null }`; `200` with saved state and fresh revision                 |
-| `GET /currency/balances`                            | `200` with balance list                                                                                   |
-| `POST /currency/transactions`                       | `{ "actionId": "…" }` with `Idempotency-Key` header; `200` with transaction, including successful retries |
-| `POST /analytics/events`                            | `AnalyticsEvent`; `204` once stored or accepted                                                           |
-| `GET /notifications?cursor=…`                       | `200` with `{ "items": [...], "nextCursor": null }` or a continuation token                               |
-| `PUT /notifications/{notificationId}/read`          | `204` once read, including repeats; `404` if not visible to this player                                   |
-| `GET /live-ops/events`                              | `200` with events the player may see; use server time                                                     |
-| `GET /player-links`                                 | `200` with the authenticated player's links                                                               |
-| `PUT /player-links/{provider}`                      | `{ "proof": "…" }`; `200` with verified link                                                              |
-| `DELETE /player-links/{provider}`                   | `204` including when already absent                                                                       |
-| `POST /leaderboards/{leaderboardId}/scores`         | `{ "score": "123" }`; `200` with accepted score/rank                                                      |
-| `GET /leaderboards/{leaderboardId}/scores?cursor=…` | `200` with `{ "items": [...], "nextCursor": null }` or a continuation token                               |
+| Method and path (relative to the game) | Request and success response |
+| --- | --- |
+| `GET /achievements` | `200` with achievement list |
+| `PUT /achievements/{achievementId}/unlock` | `200` with unlocked achievement; repeat calls return the same state |
+| `GET /saves/{slotId}` | `200` with save; `404 NOT_FOUND` for an empty slot **after** authorization |
+| `PUT /saves/{slotId}` | `{ "payload": "…", "expectedRevision": null }`; `200` with saved state and fresh revision |
+| `GET /currency/balances` | `200` with balance list |
+| `POST /currency/transactions` | `{ "actionId": "…" }` with `Idempotency-Key` header; `200` with transaction, including successful retries |
+| `POST /analytics/events` | `AnalyticsEvent`; `204` once stored or accepted |
+| `GET /notifications?cursor=…` | `200` with `{ "items": [...], "nextCursor": null }` or a continuation token |
+| `PUT /notifications/{notificationId}/read` | `204` once read, including repeats; `404` if not visible to this player |
+| `GET /live-ops/events` | `200` with events the player may see; use server time |
+| `GET /player-links` | `200` with the authenticated player's links |
+| `PUT /player-links/{provider}` | `{ "proof": "…" }`; `200` with verified link |
+| `DELETE /player-links/{provider}` | `204` including when already absent |
+| `POST /leaderboards/{leaderboardId}/scores` | `{ "score": "123" }`; `200` with accepted score/rank |
+| `GET /leaderboards/{leaderboardId}/scores?cursor=…` | `200` with `{ "items": [...], "nextCursor": null }` or a continuation token |
 
 ## SQL implementation rules
 
@@ -40,16 +40,16 @@ URL-encode each path parameter and send JSON fields in lower camel case as named
 
 Return a non-2xx status with `{ "code": "SAVE_CONFLICT" }` (optional human-readable `message`; clients must not branch on it). Map the code to `GamesServiceException` in the adapter; map unrecognized codes to `UNKNOWN`. Translate an authorized missing-save response to `null`, not a failed authentication or forbidden request. Map transport failures to `UNAVAILABLE` without converting coroutine cancellation into a service failure.
 
-| HTTP status | Code                                      |
-| ----------- | ----------------------------------------- |
-| `400`       | `INVALID_REQUEST`                         |
-| `401`       | `UNAUTHENTICATED`                         |
-| `403`       | `FORBIDDEN`                               |
-| `404`       | `NOT_FOUND`                               |
-| `409`       | `SAVE_CONFLICT` or `IDEMPOTENCY_CONFLICT` |
-| `422`       | `ACTION_REJECTED` or `SCORE_REJECTED`     |
-| `429`       | `RATE_LIMITED`                            |
-| `503`       | `UNAVAILABLE`                             |
+| HTTP status | Code |
+| --- | --- |
+| `400` | `INVALID_REQUEST` |
+| `401` | `UNAUTHENTICATED` |
+| `403` | `FORBIDDEN` |
+| `404` | `NOT_FOUND` |
+| `409` | `SAVE_CONFLICT` or `IDEMPOTENCY_CONFLICT` |
+| `422` | `ACTION_REJECTED` or `SCORE_REJECTED` |
+| `429` | `RATE_LIMITED` |
+| `503` | `UNAVAILABLE` |
 
 For `429` or `503`, the server may send `Retry-After` in seconds. Respect it, and retry only reads and writes with explicitly defined idempotency. In particular, retry a currency request with the **same** key and action; do not automatically retry analytics or score submissions.
 

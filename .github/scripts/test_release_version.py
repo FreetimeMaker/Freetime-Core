@@ -58,7 +58,10 @@ class ReleaseVersionTests(unittest.TestCase):
                 / f"Core/src/{target}Main/kotlin/com/freetime/core/FreetimeCore.{target}.kt"
             )
             with self.subTest(target=target):
-                self.assertIn(f'SDK_VERSION = "{self.version}"', path.read_text())
+                self.assertIn(
+                    f'SDK_VERSION = "{self.version}"',
+                    path.read_text()
+                )
 
     def test_current_dependency_examples_match_catalog(self):
         for path in [
@@ -73,7 +76,10 @@ class ReleaseVersionTests(unittest.TestCase):
                 coordinates = re.findall(
                     r"com\.freetime:([\w-]+):([\d.]+)", path.read_text()
                 )
-                self.assertTrue(coordinates, f"No dependency examples in {path}")
+                self.assertTrue(
+                    coordinates,
+                    f"No dependency examples in {path}"
+                )
                 for artifact, version in coordinates:
                     self.assertIn(artifact, MODULES)
                     self.assertEqual(self.version, version)
@@ -84,9 +90,15 @@ class ReleaseVersionTests(unittest.TestCase):
             self.assertIn(f'":{module}"', settings)
         for script in [
             ROOT / "build.gradle.kts",
-            *(ROOT / module / "build.gradle.kts" for module in (*MODULES, "Sample")),
+            *(ROOT / module / "build.gradle.kts" for module in (
+                *MODULES,
+                "Sample"
+            )),
         ]:
-            self.assertNotRegex(script.read_text(), r'project\(":[^\"]+-kmp"\)')
+            self.assertNotRegex(
+                script.read_text(),
+                r'project\(":[^\"]+-kmp"\)'
+            )
         self.assertIn(
             'implementation(project(":Sample"))',
             (ROOT / "Sample/androidApp/build.gradle.kts").read_text(),

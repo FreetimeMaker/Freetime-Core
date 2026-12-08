@@ -24,12 +24,22 @@ kotlin {
             implementation(project(":Design"))
             implementation(project(":Browser"))
             implementation(project(":Donations"))
+            implementation(project(":Store"))
+            implementation(project(":Updater"))
+            implementation(project(":Games"))
+            implementation(project(":Notifications"))
+            implementation(project(":FreetimeWarn"))
             implementation(compose.runtime)
             implementation(compose.ui)
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.materialIconsExtended)
         }
+        val jvmSharedMain by creating {
+            dependsOn(commonMain.get())
+        }
+        androidMain.get().dependsOn(jvmSharedMain)
+        getByName("desktopMain").dependsOn(jvmSharedMain)
         getByName("desktopMain").dependencies {
             implementation(compose.desktop.currentOs)
         }

@@ -23,33 +23,33 @@ Versions below **v4.0.1** are available only through [JitPack](https://jitpack.i
 
 ## Modules
 
-| Module           | Purpose                                                                                                                    |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `Core`           | Shared models, results, SDK metadata and lightweight Android helpers                                                       |
-| `Design`         | Material 3 Expressive / Material You theme helpers plus floating bottom-navigation Liquid Glass                            |
-| `Browser`        | External and in-app URL routing plus reusable browser UI                                                                   |
-| `Donations`      | Donation targets, wallet helpers and Compose donation UI                                                                   |
-| `FreetimeWarn`   | Reusable acknowledgement/warning flow for Compose apps                                                                     |
-| `Notifications`  | Local GitHub/F-Droid update detection, GitHub release notes and developer blog messages ([guide](Notifications/README.md)) |
-| `Store`          | Public Luma Store catalog, app details and ratings ([guide](Store/README.md))                                              |
-| `Updater`        | Check Luma Store for newer Android app releases ([guide](Updater/README.md))                                               |
-| `Games`          | Per-game player services with a pluggable backend ([guide](Games/README.md))                                               |
-| `Sample`         | Shared sample UI and desktop entry point                                                                                   |
-| `Sample-android` | Android sample application host in `Sample/androidApp`                                                                     |
+| Module | Purpose |
+| --- | --- |
+| `Core` | Shared models, results, SDK metadata and lightweight Android helpers |
+| `Design` | Material 3 Expressive / Material You theme helpers plus floating bottom-navigation Liquid Glass |
+| `Browser` | External and in-app URL routing plus reusable browser UI |
+| `Donations` | Donation targets, wallet helpers and Compose donation UI |
+| `FreetimeWarn` | Reusable acknowledgement/warning flow for Compose apps |
+| `Notifications` | Local GitHub/F-Droid update detection, GitHub release notes and developer blog messages ([guide](Notifications/README.md)) |
+| `Store` | Public Luma Store catalog, app details and ratings ([guide](Store/README.md)) |
+| `Updater` | Check Luma Store for newer Android app releases ([guide](Updater/README.md)) |
+| `Games` | Per-game player services with a pluggable backend ([guide](Games/README.md)) |
+| `Sample` | Shared sample UI and desktop entry point |
+| `Sample-android` | Android sample application host in `Sample/androidApp` |
 
 ## Android and desktop capability matrix
 
 Only **Android and desktop JVM** are supported. There are no supported iOS or web targets. “Supported” here describes implemented APIs, not a claim that every OS has passed runtime testing.
 
-| Capability                   | Android                                                           | Desktop JVM                                                                   |
-| ---------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Core models and preferences  | SharedPreferences; `appName(context)` helper                      | Java Preferences; no Android Context helper                                   |
-| Design themes and Compose UI | Material You on Android 12+, regular schemes otherwise            | Regular light/dark schemes; no Material You                                   |
-| Browser screen               | Embedded WebView, opt-in JavaScript                               | External browser action only; no embedded HTML engine                         |
-| URL routing                  | Context-bound intents or remembered launcher                      | AWT `Desktop.browse`; host IN_APP callback or permitted external fallback     |
-| Donations                    | Clipboard and wallet intents                                      | AWT clipboard and registered wallet URI handlers                              |
-| Warning acknowledgements     | SharedPreferences                                                 | Java Preferences                                                              |
-| Notifications                | WorkManager, DataStore, native channels; host requests permission | In-process polling, atomic JSON storage, AWT tray; no OS background scheduler |
+| Capability | Android | Desktop JVM |
+| --- | --- | --- |
+| Core models and preferences | SharedPreferences; `appName(context)` helper | Java Preferences; no Android Context helper |
+| Design themes and Compose UI | Material You on Android 12+, regular schemes otherwise | Regular light/dark schemes; no Material You |
+| Browser screen | Embedded WebView, opt-in JavaScript | External browser action only; no embedded HTML engine |
+| URL routing | Context-bound intents or remembered launcher | AWT `Desktop.browse`; host IN_APP callback or permitted external fallback |
+| Donations | Clipboard and wallet intents | AWT clipboard and registered wallet URI handlers |
+| Warning acknowledgements | SharedPreferences | Java Preferences |
+| Notifications | WorkManager, DataStore, native channels; host requests permission | In-process polling, atomic JSON storage, AWT tray; no OS background scheduler |
 
 Desktop browser/wallet/clipboard/tray integrations depend on a graphical session and OS support. Handle returned failures. QR encoding is supplied by the host on both platforms. Notifications uses JVM-shared Java/`org.json` code, not portable Native/JS common code.
 

@@ -19,7 +19,17 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications", "Store", "Updater", "Games")
+MODULES = (
+    "Core",
+    "Design",
+    "Browser",
+    "Donations",
+    "FreetimeWarn",
+    "Notifications",
+    "Store",
+    "Updater",
+    "Games"
+)
 GROUP = "com.freetime"
 _NUM = r"(?:0|[1-9][0-9]*)"
 _PRE = r"(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
@@ -100,7 +110,10 @@ def _remap(variant, modules):
         for dep in variant.get(key, []):
             if dep.get("group") == GROUP:
                 for module in modules:
-                    if dep.get("module") in (module + "-android", module + "-desktop"):
+                    if dep.get("module") in (
+                        module + "-android",
+                        module + "-desktop"
+                    ):
                         dep["module"] = module
                         break
 
@@ -124,7 +137,10 @@ def consolidate(staging: Path, output: Path, version: str, modules=MODULES):
         relative = Path("com/freetime") / module / version
         directory = staging / relative
         root = _load(
-            directory / "{}-{}.module".format(module, version), staging, module, version
+            directory / "{}-{}.module".format(
+                module,
+                version
+            ), staging, module, version
         )
         root = copy.deepcopy(root)
         root["component"].pop("url", None)
@@ -180,7 +196,11 @@ def consolidate(staging: Path, output: Path, version: str, modules=MODULES):
             if "available-at" in variant:
                 raise ValueError("Nested available-at is unsupported")
             attrs = variant.get("attributes", {})
-            expected_type = {None: "common", "android": "androidJvm", "desktop": "jvm"}[
+            expected_type = {
+                None: "common",
+                "android": "androidJvm",
+                "desktop": "jvm"
+            }[
                 platform
             ]
             sources = attrs.get("org.gradle.docstype") == "sources"
@@ -197,7 +217,10 @@ def consolidate(staging: Path, output: Path, version: str, modules=MODULES):
                 )
             ):
                 raise ValueError("Unknown variant: {}".format(variant["name"]))
-            role = (platform, "sources" if sources else attrs.get("org.gradle.usage"))
+            role = (
+                platform,
+                "sources" if sources else attrs.get("org.gradle.usage")
+            )
             if role in roles:
                 raise ValueError("Duplicate variant role: {}".format(variant["name"]))
             roles.add(role)
@@ -226,7 +249,12 @@ def consolidate(staging: Path, output: Path, version: str, modules=MODULES):
             if filename in artifacts and artifacts[filename] != payload:
                 raise ValueError("Conflicting artifact: {}".format(filename))
             artifacts[filename] = payload
-            file.update(name=filename, url=filename, size=len(payload), **digests)
+            file.update(
+                name=filename,
+                url=filename,
+                size=len(payload),
+                **digests
+            )
             _remap(variant, MODULES)
             variants.append(variant)
         expected_names = {
@@ -277,8 +305,16 @@ def consolidate(staging: Path, output: Path, version: str, modules=MODULES):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", metavar="VERSION")
-    parser.add_argument("--staging", type=Path, default=Path("build/native-maven"))
-    parser.add_argument("--output", type=Path, default=Path("build/unified-inputs"))
+    parser.add_argument(
+        "--staging",
+        type=Path,
+        default=Path("build/native-maven")
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("build/unified-inputs")
+    )
     args = parser.parse_args()
     try:
         paths = consolidate(args.staging, args.output, args.version)

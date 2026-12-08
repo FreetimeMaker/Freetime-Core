@@ -13,6 +13,7 @@ internal actual fun BrowserContent(
     onState: (FreetimeBrowserState) -> Unit,
     onBackHandler: (() -> Unit) -> Unit,
     onExternalNavigation: ((String) -> Unit)?,
+    load: BrowserLoadState,
 ) {
     ExternalBrowserContent(
         initialUrl,

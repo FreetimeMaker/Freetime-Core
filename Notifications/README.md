@@ -214,10 +214,10 @@ class MainActivity : ComponentActivity() {
 
 On Android 8+, each category has a stable channel:
 
-| Category             | Channel ID                                  |
-| -------------------- | ------------------------------------------- |
-| `UPDATES`            | `freetime.notifications.updates`            |
-| `CHANGELOGS`         | `freetime.notifications.changelogs`         |
+| Category | Channel ID |
+| --- | --- |
+| `UPDATES` | `freetime.notifications.updates` |
+| `CHANGELOGS` | `freetime.notifications.changelogs` |
 | `DEVELOPER_MESSAGES` | `freetime.notifications.developer_messages` |
 
 Supply localized `NotificationChannelOptions` through `category(...)`. Importance accepts 1 (minimum), 2 (low), 3 (default) or 4 (high). Android channel settings and user choices take precedence: importance cannot be changed programmatically once the channel exists. Reinitializing is not a way to override a user's channel settings. Built-in fallback channel labels and the changelog title prefix are English.

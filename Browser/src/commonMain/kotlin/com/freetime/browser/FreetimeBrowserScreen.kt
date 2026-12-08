@@ -43,6 +43,9 @@ fun FreetimeBrowserScreen(
         remember(initialUrl) {
             mutableStateOf(FreetimeBrowserState(initialUrl))
         }
+    val load = remember(initialUrl) { BrowserLoadState() }
+    val launcher = rememberBrowserLauncher()
+    var externalError by remember(initialUrl) { mutableStateOf<String?>(null) }
     var back by remember { mutableStateOf<() -> Unit>({}) }
 
     Column(modifier.fillMaxSize()) {
@@ -75,6 +78,28 @@ fun FreetimeBrowserScreen(
             }
         }
 
+        TextButton(
+            enabled = FreetimeBrowser.isAllowed(state.url, options),
+            onClick = {
+                externalError =
+                    launcher.openExternal(state.url).exceptionOrNull()?.let {
+                        it.message ?: it.toString()
+                    }
+            },
+        ) {
+            Text("Open in browser")
+        }
+        externalError?.let { Text(it, Modifier.padding(8.dp)) }
+        if (state.loading) {
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { load.progress / 100f },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        load.error?.let {
+            Text(it, Modifier.padding(16.dp))
+            TextButton(onClick = { load.retry() }) { Text("Retry") }
+        }
         BrowserContent(
             initialUrl,
             Modifier.weight(1f).fillMaxWidth(),
@@ -84,6 +109,7 @@ fun FreetimeBrowserScreen(
             { state = it },
             { back = it },
             onExternalNavigation,
+            load,
         )
     }
 }
@@ -110,4 +136,28 @@ internal expect fun BrowserContent(
     onState: (FreetimeBrowserState) -> Unit,
     onBackHandler: (() -> Unit) -> Unit,
     onExternalNavigation: ((String) -> Unit)?,
+    load: BrowserLoadState,
 )
+
+internal class BrowserLoadState {
+    var progress by mutableStateOf(0)
+        private set
+
+    var error by mutableStateOf<String?>(null)
+        private set
+
+    var retry: () -> Unit = {}
+
+    fun start() {
+        progress = 0
+        error = null
+    }
+
+    fun advance(value: Int) {
+        progress = value.coerceIn(0, 100)
+    }
+
+    fun fail(message: String) {
+        error = message
+    }
+}

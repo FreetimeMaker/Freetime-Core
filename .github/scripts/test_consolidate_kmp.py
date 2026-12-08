@@ -74,7 +74,11 @@ class ConsolidationTests(unittest.TestCase):
                     f"../../{module}/{VERSION}/{module}-{VERSION}.module"
                 )
             for kind in (
-                ("Api", "Sources") if not platform else ("Api", "Runtime", "Sources")
+                ("Api", "Sources") if not platform else (
+                    "Api",
+                    "Runtime",
+                    "Sources"
+                )
             ):
                 sources = kind == "Sources"
                 attrs = {
@@ -187,7 +191,10 @@ class ConsolidationTests(unittest.TestCase):
         }
         paths = self.run_consolidate()
         self.assertEqual(len(paths), 7 * len(MODULES))
-        self.assertEqual(set(paths), {p for p in self.output.rglob("*") if p.is_file()})
+        self.assertEqual(
+            set(paths),
+            {p for p in self.output.rglob("*") if p.is_file()}
+        )
         for module in MODULES:
             directory = self.output / "com/freetime" / module / VERSION
             data = json.loads((directory / f"{module}-{VERSION}.module").read_text())
@@ -203,11 +210,17 @@ class ConsolidationTests(unittest.TestCase):
                     self.assertEqual(file["name"], file["url"])
                     self.assertEqual(file["size"], len(payload))
                     for h in ("md5", "sha1", "sha256", "sha512"):
-                        self.assertEqual(file[h], hashlib.new(h, payload).hexdigest())
+                        self.assertEqual(
+                            file[h],
+                            hashlib.new(h, payload).hexdigest()
+                        )
                     with zipfile.ZipFile(io.BytesIO(payload)) as archive:
                         self.assertIn("content.txt", archive.namelist())
                 if "dependencies" in variant:
-                    self.assertEqual(variant["dependencies"][0]["module"], "Core")
+                    self.assertEqual(
+                        variant["dependencies"][0]["module"],
+                        "Core"
+                    )
                     self.assertEqual(
                         variant["dependencies"][1],
                         {
@@ -258,15 +271,25 @@ class ConsolidationTests(unittest.TestCase):
             )
             if isinstance(node, ast.Attribute):
                 self.assertNotIn(
-                    node.attr, ("is_relative_to", "removeprefix", "removesuffix")
+                    node.attr, (
+                        "is_relative_to",
+                        "removeprefix",
+                        "removesuffix"
+                    )
                 )
 
     def test_path_helpers_preserve_boundary_checks_for_missing_outputs(self):
         boundary = _resolve(self.base / "not-created")
         self.assertTrue(_inside(_resolve(boundary / "child"), boundary))
         self.assertTrue(_inside(boundary, boundary))
-        self.assertFalse(_inside(_resolve(self.base / "not-created-sibling"), boundary))
-        self.assertFalse(_inside(_resolve(boundary / ".." / "outside"), boundary))
+        self.assertFalse(_inside(
+            _resolve(self.base / "not-created-sibling"),
+            boundary
+        ))
+        self.assertFalse(_inside(
+            _resolve(boundary / ".." / "outside"),
+            boundary
+        ))
         self.assertFalse(boundary.exists())
 
     def test_suffix_helper_removes_only_the_exact_suffix(self):
@@ -274,7 +297,10 @@ class ConsolidationTests(unittest.TestCase):
         self.assertEqual(
             "published-api", _without_suffix("published-api", "-published")
         )
-        self.assertEqual("api-publishe", _without_suffix("api-publishe", "-published"))
+        self.assertEqual(
+            "api-publishe",
+            _without_suffix("api-publishe", "-published")
+        )
 
     def test_missing_target_metadata(self):
         self.metadata("Notifications-desktop").unlink()
@@ -313,7 +339,10 @@ class ConsolidationTests(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_version_mismatch(self):
-        self.alter("Core-android", lambda d: d["component"].update(version="4.0.0"))
+        self.alter(
+            "Core-android",
+            lambda d: d["component"].update(version="4.0.0")
+        )
         self.assert_invalid()
 
     def test_unknown_variant(self):
@@ -326,7 +355,10 @@ class ConsolidationTests(unittest.TestCase):
         self.assert_invalid()
 
     def test_attribute_fallback(self):
-        self.alter("Core-desktop", lambda d: d["variants"][0].update(name="renamedApi"))
+        self.alter(
+            "Core-desktop",
+            lambda d: d["variants"][0].update(name="renamedApi")
+        )
         self.assertEqual(len(self.run_consolidate()), 7 * len(MODULES))
 
     def test_missing_sources_variant(self):
