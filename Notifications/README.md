@@ -65,7 +65,7 @@ Add `https://repo.free-time.me/maven/` to your app's `settings.gradle.kts` as sh
 
 ```kotlin
 dependencies {
-    implementation("com.freetime:Notifications:4.1.0")
+    implementation("com.freetime:Notifications:4.2.0")
 }
 ```
 

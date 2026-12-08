@@ -4,6 +4,28 @@ All notable changes to Freetime Core are documented here.
 
 The project follows semantic versioning. Versions below **v4.0.1** are available only through [JitPack](https://jitpack.io/) and are no longer supported.
 
+## 4.2.0 - 2026-12-08
+
+### Browser reliability
+
+- Added visible loading failures, retry and external-browser actions, page progress, and Android WebView history handling.
+- Hardened WebView lifecycle and renderer recovery, and guarded callbacks against replaced views and stale documents.
+- Added deterministic Android UI regression tests for errors, retry, closing and reopening; device execution remains a separate verification step.
+
+### Shared UI and local diagnostics
+
+- Added shared Loading, Empty, Offline and Error content with host-owned text and optional actions.
+- Added adaptive bottom-bar, rail and drawer navigation using stable destination IDs, with optional compact Liquid Glass navigation.
+- Added reduced-transparency, reduced-motion and high-contrast settings for participating Design components, including opaque glass fallbacks.
+- Added explicit local-only diagnostic reports with SDK version, platform and whitelisted module statuses; no automatic collection or upload.
+
+### Sample and build tooling
+
+- Expanded the sample into an adaptive module catalog with appearance controls, status examples, explicit diagnostic generation/copy and safe local module demonstrations.
+- Parse the CI release version using TOML rather than quote-sensitive text matching, and removed the release-version Python test script.
+- Updated current SDK constants and dependency examples to `4.2.0`; the Android sample uses version code `9` and derives its version name from the shared project version.
+- This is local release preparation only; no tag or remote publication is created by these changes. GUI, screenreader and real-device WebView behavior still require runtime verification.
+
 ## 4.1.0 - 2026-12-03
 
 - Integrated the Kotlin Multiplatform `Store` and `Updater` modules from Luma Libraries for Android and desktop JVM. Existing `Core` and `Donations` modules are unchanged.

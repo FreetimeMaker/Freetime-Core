@@ -4,10 +4,10 @@ Reusable Compose donation UI built with Material 3 Expressive-compatible compone
 
 ## Dependency
 
-Version **4.1.0** becomes available here once it is published.
+Version **4.2.0** becomes available here once it is published.
 
 ```kotlin
-implementation("com.freetime:Donations:4.1.0")
+implementation("com.freetime:Donations:4.2.0")
 ```
 
 Add `https://repo.free-time.me/maven/` to your repositories. See the root [installation and JitPack migration guide](../README.md#installation) for repository setup and access requirements. Anonymous access and complete KMP metadata must be verified before release. See the [publishing requirements](../README.md#publishing); the historical AAR-only public uploader is not suitable for KMP.

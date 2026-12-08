@@ -10,7 +10,7 @@ class FreetimeDiagnosticsTest {
     fun reportHasExactWhitelistedFormat() {
         assertEquals(
             "freetime-diagnostics: 1\n" +
-                "sdk-version: 4.1.0\n" +
+                "sdk-version: 4.2.0\n" +
                 "platform: ${FreetimeDiagnostics.platform.name}\n" +
                 "module.core: Unknown\n" +
                 "module.browser: Unknown\n" +

@@ -4,10 +4,10 @@ Small, dependency-light base module shared by the other Freetime Core libraries.
 
 ## Dependency
 
-Version **4.1.0** becomes available here once it is published.
+Version **4.2.0** becomes available here once it is published.
 
 ```kotlin
-implementation("com.freetime:Core:4.1.0")
+implementation("com.freetime:Core:4.2.0")
 ```
 
 Add `https://repo.free-time.me/maven/` to your repositories. See the root [installation and JitPack migration guide](../README.md#installation) for repository setup and access requirements. Anonymous access and complete KMP metadata must be verified before release. See the [publishing requirements](../README.md#publishing); the historical AAR-only public uploader is not suitable for KMP.
@@ -77,7 +77,7 @@ and one line per module. Example prefix on desktop:
 
 ```text
 freetime-diagnostics: 1
-sdk-version: 4.1.0
+sdk-version: 4.2.0
 platform: Desktop
 module.core: Available
 module.browser: Unavailable
