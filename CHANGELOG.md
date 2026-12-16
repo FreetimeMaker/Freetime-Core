@@ -4,6 +4,10 @@ All notable changes to Freetime Core are documented here.
 
 The project follows semantic versioning. Versions below **v4.0.1** are available only through [JitPack](https://jitpack.io/) and are no longer supported.
 
+## Unreleased
+
+- Removed the `Games` module (`LumaGames`, `GameServices`, backend contract) and the `games` diagnostics module ID. Diagnostic reports no longer contain a `module.games` line.
+
 ## 4.2.0 - 2026-12-08
 
 ### Browser reliability

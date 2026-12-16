@@ -11,7 +11,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.freetime.core.*
 import com.freetime.design.*
-import com.freetime.games.Achievement
 import com.freetime.store.LumaStoreRating
 import com.freetime.updater.*
 import com.freetime.warn.FreetimeWarnDialog
@@ -136,16 +135,6 @@ internal fun CatalogSample(showMessage: (String) -> Unit) {
             },
         ) {
             Text("Updater: compare local release")
-        }
-        Text(
-            "Games: local achievement model only. GameServices requires a host-supplied authenticated backend; no server or analytics is configured. See Games/README.md and Games/BACKEND.md.",
-        )
-        Button(
-            onClick = {
-                result = Achievement("sample-first-step", true).toString()
-            },
-        ) {
-            Text("Games: sample achievement")
         }
         Text(
             "Notifications: construct configuration only; no permission request, worker, polling, OS notification or persistence. See Notifications/README.md.",

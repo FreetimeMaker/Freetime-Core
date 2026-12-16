@@ -32,7 +32,6 @@ val libraryModules =
         "Notifications",
         "Store",
         "Updater",
-        "Games",
     )
 
 allprojects {

@@ -13,8 +13,7 @@ MODULES = (
     "FreetimeWarn",
     "Notifications",
     "Store",
-    "Updater",
-    "Games"
+    "Updater"
 )
 
 

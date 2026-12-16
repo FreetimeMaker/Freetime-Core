@@ -18,7 +18,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Freetime Core KMP"
+rootProject.name = "Freetime Core"
 
 include(
     ":Core",
@@ -29,7 +29,6 @@ include(
     ":Notifications",
     ":Store",
     ":Updater",
-    ":Games",
     ":Sample",
     ":Sample-android",
 )

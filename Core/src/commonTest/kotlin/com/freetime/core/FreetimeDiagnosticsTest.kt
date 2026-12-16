@@ -17,7 +17,6 @@ class FreetimeDiagnosticsTest {
                 "module.design: Unknown\n" +
                 "module.donations: Unknown\n" +
                 "module.freetime-warn: Unknown\n" +
-                "module.games: Unknown\n" +
                 "module.notifications: Unknown\n" +
                 "module.store: Unknown\n" +
                 "module.updater: Unknown\n",
@@ -59,7 +58,6 @@ class FreetimeDiagnosticsTest {
                 "design",
                 "donations",
                 "freetime-warn",
-                "games",
                 "notifications",
                 "store",
                 "updater",

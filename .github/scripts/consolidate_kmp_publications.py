@@ -27,8 +27,7 @@ MODULES = (
     "FreetimeWarn",
     "Notifications",
     "Store",
-    "Updater",
-    "Games"
+    "Updater"
 )
 GROUP = "com.freetime"
 _NUM = r"(?:0|[1-9][0-9]*)"

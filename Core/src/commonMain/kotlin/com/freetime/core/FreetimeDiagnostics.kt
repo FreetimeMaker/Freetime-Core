@@ -24,7 +24,6 @@ enum class FreetimeModule(val id: String) {
     Design("design"),
     Donations("donations"),
     FreetimeWarn("freetime-warn"),
-    Games("games"),
     Notifications("notifications"),
     Store("store"),
     Updater("updater");

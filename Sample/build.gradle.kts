@@ -26,7 +26,6 @@ kotlin {
             implementation(project(":Donations"))
             implementation(project(":Store"))
             implementation(project(":Updater"))
-            implementation(project(":Games"))
             implementation(project(":Notifications"))
             implementation(project(":FreetimeWarn"))
             implementation(compose.runtime)

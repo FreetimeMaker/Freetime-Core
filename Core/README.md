@@ -65,9 +65,9 @@ Public API:
 - `FreetimeModuleStatus`: `Available`, `Unavailable`, `Unknown`. These are host
   assertions, not probes; omitted modules are always `Unknown`, including Core.
 - `FreetimeModule`: `Core`, `Browser`, `Design`, `Donations`, `FreetimeWarn`,
-  `Games`, `Notifications`, `Store`, `Updater`. The stable `id` strings are
-  `core`, `browser`, `design`, `donations`, `freetime-warn`, `games`,
-  `notifications`, `store`, `updater`.
+  `Notifications`, `Store`, `Updater`. The stable `id` strings are `core`,
+  `browser`, `design`, `donations`, `freetime-warn`, `notifications`, `store`,
+  `updater`.
 - `FreetimeModule.fromId(id)` validates an exact whitelist ID and throws
   `IllegalArgumentException` with a fixed message for any other input. There
   are no custom module IDs or free-text status fields.

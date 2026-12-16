@@ -38,9 +38,6 @@ Donate remain available; Catalog contains the additional module examples.
   request. Live list/details/rating APIs are deliberately not invoked.
 - **Updater:** actual `AppUpdater.check` against an in-memory release source;
   no network check, download or installation. No platform installer integration.
-- **Games:** executable local Achievement model, not a GameServices backend.
-  Authentication, cloud saves, balances, leaderboards and analytics are not
-  configured or simulated as successful remote operations.
 - **Notifications:** constructs a real default NotificationConfiguration via a
   JVM-shared bridge (the module exposes its configuration in jvmSharedMain).
   No scheduler, persistence, permission prompt or OS notification is started.
@@ -51,7 +48,6 @@ These are selected examples, **not coverage of every public API**. Further API
 contracts live in [Core](../Core/README.md), [Design](../Design/README.md),
 [Browser](../Browser/README.md), [Donations](../Donations/README.md),
 [Store](../Store/README.md), [Updater](../Updater/README.md),
-[Games](../Games/README.md), [Games backend](../Games/BACKEND.md),
 [Notifications](../Notifications/README.md), and
 [Warn](../FreetimeWarn/README.md). Optional full-glass catalog source:
 [LiquidGlassCatalog.kt](../Design/src/commonMain/kotlin/com/freetime/design/templates/fullglass/LiquidGlassCatalog.kt).
