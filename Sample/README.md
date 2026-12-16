@@ -1,6 +1,6 @@
 # Android and desktop sample catalog
 
-The project release version is **4.2.0**. The Android sample uses version code **9**;
+The project release version is **5.0.0**. The Android sample uses version code **10**;
 its version name follows the shared project release version.
 
 Both Android `androidApp/` (`:Sample-android`) and the desktop Compose Window

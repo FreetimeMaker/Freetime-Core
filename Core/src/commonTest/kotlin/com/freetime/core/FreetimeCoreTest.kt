@@ -9,7 +9,7 @@ class FreetimeCoreTest {
     @Test
     fun sdkIdentityMatchesRelease() {
         assertEquals("Freetime Core", FreetimeCore.SDK_NAME)
-        assertEquals("4.2.0", FreetimeCore.SDK_VERSION)
+        assertEquals("5.0.0", FreetimeCore.SDK_VERSION)
     }
 
     @Test

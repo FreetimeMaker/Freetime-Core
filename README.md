@@ -68,18 +68,18 @@ dependencyResolutionManagement {
 }
 ```
 
-Once `4.2.0` is published, add only the modules your app needs:
+Once `5.0.0` is published, add only the modules your app needs:
 
 ```kotlin
 dependencies {
-    implementation("com.freetime:Core:4.2.0")
-    implementation("com.freetime:Design:4.2.0")
-    implementation("com.freetime:Browser:4.2.0")
-    implementation("com.freetime:Donations:4.2.0")
-    implementation("com.freetime:FreetimeWarn:4.2.0")
-    implementation("com.freetime:Notifications:4.2.0")
-    implementation("com.freetime:Store:4.2.0")
-    implementation("com.freetime:Updater:4.2.0")
+    implementation("com.freetime:Core:5.0.0")
+    implementation("com.freetime:Design:5.0.0")
+    implementation("com.freetime:Browser:5.0.0")
+    implementation("com.freetime:Donations:5.0.0")
+    implementation("com.freetime:FreetimeWarn:5.0.0")
+    implementation("com.freetime:Notifications:5.0.0")
+    implementation("com.freetime:Store:5.0.0")
+    implementation("com.freetime:Updater:5.0.0")
 }
 ```
 

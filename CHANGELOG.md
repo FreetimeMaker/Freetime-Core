@@ -4,9 +4,10 @@ All notable changes to Freetime Core are documented here.
 
 The project follows semantic versioning. Versions below **v4.0.1** are available only through [JitPack](https://jitpack.io/) and are no longer supported.
 
-## Unreleased
+## 5.0.0 - 2026-12-16
 
 - Removed the `Games` module (`LumaGames`, `GameServices`, backend contract) and the `games` diagnostics module ID. Diagnostic reports no longer contain a `module.games` line.
+- Updated current SDK constants and dependency examples to `5.0.0`; the Android sample uses version code `10`.
 
 ## 4.2.0 - 2026-12-08
 
